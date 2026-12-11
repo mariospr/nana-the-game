@@ -5,6 +5,7 @@ import { demoScene } from '../levels/demo';
 import { allLevels, CHAPTERS } from '../levels/index';
 import type { Level } from '../levels/types';
 import { Nana } from '../mascot/nana';
+import { pawPrints } from '../mascot/sprites';
 import { CanvasRenderer } from '../render/canvas';
 import { h } from './dom';
 import { settings } from './settings';
@@ -42,6 +43,13 @@ export class TitleScreen implements Screen {
         { class: 'title-card' },
         h('h1', {}, 'N.A.N.A.'),
         h('p', { class: 'subtitle' }, t('Nifty Apparatus for Needless Automation')),
+        h(
+          'p',
+          { class: 'slogan' },
+          t('Powered by physics. Approved by a beagle.'),
+          ' ',
+          h('img', { class: 'paws', src: pawPrints(), alt: '🐾', draggable: 'false' }),
+        ),
         h(
           'nav',
           {},

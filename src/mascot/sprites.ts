@@ -195,6 +195,29 @@ export function nanaFrame(pose: Pose, tail: TailPose, dir: 1 | -1): HTMLCanvasEl
   return c;
 }
 
+/** Nana's paw prints (the slogan's 🐾), in pixel art so they look the same on every system. */
+const PAWS = [
+  '........G.G.',
+  '.......G...G',
+  '........GGG.',
+  '........GGG.',
+  '............',
+  '.G.G........',
+  'G...G.......',
+  '.GGG........',
+  '.GGG........',
+];
+
+export function pawPrints(): string {
+  const c = document.createElement('canvas');
+  c.width = PAWS[0].length;
+  c.height = PAWS.length;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#ffcd75';
+  PAWS.forEach((row, y) => [...row].forEach((ch, x) => ch === 'G' && g.fillRect(x, y, 1, 1)));
+  return c.toDataURL();
+}
+
 /** Little floating icons: a heart, sleep "z"s, a "!" and a "?". */
 const ICONS = {
   heart: ['.HH.HH.', 'HHHHHHH', 'HHHHHHH', '.HHHHH.', '..HHH..', '...H...'],
