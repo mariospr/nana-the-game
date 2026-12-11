@@ -56,10 +56,7 @@ export class TitleScreen implements Screen {
                   type: 'button',
                   class: 'big',
                   onclick: () => {
-                    void document.documentElement
-                      .requestFullscreen()
-                      .then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.('landscape'))
-                      .catch(() => {});
+                    void document.documentElement.requestFullscreen().catch(() => {});
                   },
                 },
                 t('Fullscreen'),
