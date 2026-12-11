@@ -87,7 +87,7 @@ export class CanvasRenderer implements Renderer {
   }
 }
 
-/** Banded 90s-style sky with a faint block grid. Painted once. */
+/** Banded 90s-style sky with distant hills, clouds and a faint block grid. Painted once. */
 function paintBackground(bw: number, bh: number): HTMLCanvasElement {
   const bg = document.createElement('canvas');
   bg.width = bw * TEXELS;
@@ -99,6 +99,42 @@ function paintBackground(bw: number, bh: number): HTMLCanvasElement {
     ctx.fillStyle = c;
     ctx.fillRect(0, i * bandH, bg.width, bandH);
   });
+
+  // Deterministic scenery, so every board looks the same every time.
+  let seed = 7;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const px = TEXELS / 2; // scenery "pixels" are half a block: big and soft
+
+  // Two layers of far hills, stepped like stacked blocks.
+  for (const [color, base, amp] of [
+    ['#a3d3e6', 5.5, 2.5],
+    ['#98cbe0', 3.5, 1.8],
+  ] as const) {
+    ctx.fillStyle = color;
+    let h: number = base;
+    for (let x = 0; x < bg.width; x += px * 2) {
+      h = Math.max(base - amp, Math.min(base + amp, h + (rnd() - 0.5) * 1.5));
+      const top = bg.height - Math.round(h) * TEXELS;
+      ctx.fillRect(x, top, px * 2, bg.height - top);
+    }
+  }
+
+  // Chunky clouds in the upper half.
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  for (let i = 0; i < 6; i++) {
+    const cx = Math.floor(rnd() * bw) * TEXELS;
+    const cy = Math.floor(1 + rnd() * bh * 0.4) * TEXELS;
+    const w = 3 + Math.floor(rnd() * 4);
+    for (let k = 0; k < w; k++) {
+      const hgt = k === 0 || k === w - 1 ? 1 : 2;
+      ctx.fillRect(cx + k * px, cy - hgt * px, px, hgt * px);
+    }
+    ctx.fillRect(cx - px, cy - px / 2, (w + 2) * px, px / 2);
+  }
+
   ctx.fillStyle = 'rgba(255,255,255,0.12)';
   for (let x = 0; x < bw; x++) ctx.fillRect(x * TEXELS, 0, 1, bg.height);
   for (let y = 0; y < bh; y++) ctx.fillRect(0, y * TEXELS, bg.width, 1);
