@@ -1,4 +1,5 @@
 import type { Simulation } from '../core/sim';
+import './decorations';
 import { WorldPainter, type Overlay } from './painter';
 import type { Renderer } from './renderer';
 import { TEXELS } from './textures';

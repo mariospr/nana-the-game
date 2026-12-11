@@ -1,5 +1,6 @@
 import { Circle, Polygon, type Body, type Fixture } from 'planck';
 import type { Zone } from '../core/goals';
+import { linkPath } from '../core/links';
 import type { PartInstance, Simulation } from '../core/sim';
 import type { BodyTag, FixtureTag, Material } from '../parts/types';
 import { buildPatterns, OUTLINE, TEXELS } from './textures';
@@ -17,7 +18,27 @@ export interface Overlay {
   handles?: readonly Handle[];
   /** Goal zones; `met` zones are drawn in green. */
   zones?: readonly { zone: Zone; met: boolean }[];
+  /** Connection points shown while making a link. */
+  ports?: readonly PortMarker[];
+  /** The link being made: from its first port, over pulleys, to the pointer. */
+  pending?: readonly { x: number; y: number }[];
 }
+
+export interface PortMarker {
+  x: number;
+  y: number;
+  kind: string;
+  /** Can be clicked now. */
+  active: boolean;
+}
+
+const PORT_COLORS: Record<string, string> = {
+  hook: '#feae34',
+  pulley: '#feae34',
+  wheel: '#0099db',
+  plug: '#e43b44',
+  socket: '#63c74d',
+};
 
 /**
  * Extra per-part drawing (flames, light, ropes...), in block units with y up,
@@ -67,6 +88,36 @@ export class WorldPainter {
     }
     for (const layer of layers) layer(ctx, sim);
 
+    if (overlay.selected) {
+      const link = sim.links.get(overlay.selected);
+      if (link) {
+        const pts = linkPath(link);
+        ctx.save();
+        ctx.strokeStyle = SELECT;
+        ctx.lineWidth = 3 * T;
+        ctx.beginPath();
+        pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    if (overlay.pending && overlay.pending.length > 1) {
+      ctx.save();
+      ctx.strokeStyle = SELECT;
+      ctx.lineWidth = 2 * T;
+      ctx.setLineDash([4 * T, 3 * T]);
+      ctx.beginPath();
+      overlay.pending.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      ctx.stroke();
+      ctx.restore();
+    }
+    for (const m of overlay.ports ?? []) {
+      const r = m.active ? 5 * T : 3 * T;
+      ctx.fillStyle = '#1a1c2c';
+      ctx.fillRect(m.x - r - T, m.y - r - T, 2 * r + 2 * T, 2 * r + 2 * T);
+      ctx.fillStyle = m.active ? (PORT_COLORS[m.kind] ?? SELECT) : '#5a6988';
+      ctx.fillRect(m.x - r, m.y - r, 2 * r, 2 * r);
+    }
     if (overlay.invalid) {
       for (const id of overlay.invalid) this.outlinePart(ctx, sim, id, INVALID, true);
     }

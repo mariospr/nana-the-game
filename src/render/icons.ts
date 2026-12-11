@@ -1,6 +1,7 @@
 import { Simulation } from '../core/sim';
 import { partBounds } from '../editor/geometry';
 import { getPart } from '../parts/registry';
+import './decorations';
 import { WorldPainter } from './painter';
 import { TEXELS } from './textures';
 
