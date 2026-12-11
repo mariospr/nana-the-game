@@ -12,7 +12,7 @@ export const demoScene: SceneDesc = {
 
     // Heavy ball on a shelf, rolling down a ramp
     { id: 'shelf', type: 'wall.stone', x: 4, y: 18, w: 6, h: 1, angle: -6, fixed: true },
-    { id: 'heavy', type: 'ball.bowling', x: 2.5, y: 19, fixed: true },
+    { id: 'heavy', type: 'ball.bowling', x: 2.5, y: 19.25, fixed: true },
     { id: 'ramp1', type: 'ramp.wood', x: 9.3, y: 16.2, w: 5.5, angle: -25 },
 
     // Dominoes on a ledge

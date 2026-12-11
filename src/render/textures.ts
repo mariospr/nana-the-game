@@ -1,4 +1,4 @@
-import type { Material } from '../parts/registry';
+import type { Material } from '../parts/types';
 
 /** Texture resolution: texels per block. Also the board's internal render resolution. */
 export const TEXELS = 16;
@@ -77,6 +77,57 @@ const PAINTERS: Record<Material, Painter> = {
     const base: RGB = [44, 48, 92];
     for (let y = 0; y < TEXELS; y++) for (let x = 0; x < TEXELS; x++) px(x, y, rnd() < 0.08 ? [90, 100, 170] : base);
   },
+  brick(px, rnd) {
+    const mortar: RGB = [200, 190, 176];
+    const base: RGB = [168, 72, 56];
+    for (let y = 0; y < TEXELS; y++) {
+      for (let x = 0; x < TEXELS; x++) {
+        const row = Math.floor(y / 4);
+        const offset = row % 2 ? 4 : 0;
+        const joint = y % 4 === 3 || (x + offset) % 8 === 7;
+        px(x, y, joint ? noisy(mortar, rnd, 0.05) : noisy(base, rnd, 0.1));
+      }
+    }
+  },
+  tennis(px, rnd) {
+    const base: RGB = [206, 224, 64];
+    for (let y = 0; y < TEXELS; y++) {
+      for (let x = 0; x < TEXELS; x++) {
+        const seam = Math.abs(y - 8 - Math.round(4 * Math.sin((x / TEXELS) * Math.PI * 2))) < 1;
+        px(x, y, seam ? [244, 244, 236] : noisy(base, rnd, 0.06));
+      }
+    }
+  },
+  bounce(px, rnd) {
+    for (let y = 0; y < TEXELS; y++) {
+      for (let x = 0; x < TEXELS; x++) px(x, y, (x >> 2) % 2 ? noisy([56, 112, 220], rnd, 0.05) : noisy([240, 240, 248], rnd, 0.03));
+    }
+  },
+  dark(px, rnd) {
+    const base: RGB = [52, 44, 40];
+    for (let y = 0; y < TEXELS; y++) {
+      for (let x = 0; x < TEXELS; x++) {
+        const pip = (x === 3 || x === 12) && (y === 3 || y === 12);
+        px(x, y, pip ? [236, 228, 210] : noisy(base, rnd, 0.1));
+      }
+    }
+  },
+  cloth(px, rnd) {
+    const base: RGB = [226, 72, 120];
+    for (let y = 0; y < TEXELS; y++) for (let x = 0; x < TEXELS; x++) px(x, y, (x + y) % 6 === 0 ? shade(base, 1.15) : noisy(base, rnd, 0.05));
+  },
+  glass(px, rnd) {
+    const base: RGB = [196, 228, 240];
+    for (let y = 0; y < TEXELS; y++) for (let x = 0; x < TEXELS; x++) px(x, y, x === y || x === y + 1 ? [250, 252, 255] : noisy(base, rnd, 0.03));
+  },
+  copper(px, rnd) {
+    const base: RGB = [198, 118, 64];
+    for (let y = 0; y < TEXELS; y++) for (let x = 0; x < TEXELS; x++) px(x, y, y % 4 === 0 ? shade(base, 1.2) : noisy(base, rnd, 0.07));
+  },
+  wax(px, rnd) {
+    const base: RGB = [244, 236, 214];
+    for (let y = 0; y < TEXELS; y++) for (let x = 0; x < TEXELS; x++) px(x, y, noisy(base, rnd, 0.04));
+  },
   steel(px, rnd) {
     const base: RGB = [176, 184, 196];
     for (let y = 0; y < TEXELS; y++) {
@@ -97,6 +148,14 @@ export const OUTLINE: Record<Material, string> = {
   basket: '#5a2a08',
   bowling: '#0c0e24',
   steel: '#44484e',
+  brick: '#4a1e16',
+  tennis: '#4a5a10',
+  bounce: '#1a2c5a',
+  dark: '#100c0a',
+  cloth: '#5a1030',
+  glass: '#4a6c7c',
+  copper: '#5a2e10',
+  wax: '#8a7e64',
 };
 
 /**

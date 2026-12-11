@@ -17,7 +17,7 @@ describe('Simulation', () => {
       parts: allParts().map((p, i) => ({ id: `p${i}`, type: p.type, x: 3 + i * 4, y: 10 })),
     };
     const sim = new Simulation(scene);
-    expect(sim.bodies.size).toBe(allParts().length);
+    expect(sim.parts.size).toBe(allParts().length);
   });
 
   it('is deterministic: two runs of the same scene match bit for bit', () => {
@@ -26,7 +26,7 @@ describe('Simulation', () => {
 
   it('actually moves things (the heavy ball leaves its shelf)', () => {
     const sim = run(600);
-    const heavy = sim.bodies.get('heavy')![0].getPosition();
+    const heavy = sim.parts.get('heavy')!.bodies[0].getPosition();
     expect(heavy.x).toBeGreaterThan(6);
   });
 });
