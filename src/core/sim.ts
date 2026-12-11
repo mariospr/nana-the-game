@@ -27,6 +27,8 @@ export interface PartInstance {
 export interface Flame {
   x: number;
   y: number;
+  /** The part burning (a candle never relights itself). */
+  source?: string;
 }
 
 /** Two things hit each other hard enough to hear. */
@@ -74,6 +76,8 @@ export class Simulation {
   readonly impacts: Impact[] = [];
   tick = 0;
   private readonly doomed = new Set<Body>();
+  /** Joints to destroy once the world is unlocked (cuts made during a step). */
+  private readonly doomedJoints: Joint[] = [];
   private readonly removed = new WeakSet<Body>();
 
   constructor(scene: SceneDesc) {
@@ -150,7 +154,9 @@ export class Simulation {
     if (!link || link.cut) return;
     link.cut = true;
     if (link.joint) {
-      this.world.destroyJoint(link.joint);
+      // Planck ignores destroyJoint while the world is stepping: defer it.
+      if (this.world.isLocked()) this.doomedJoints.push(link.joint);
+      else this.world.destroyJoint(link.joint);
       link.joint = null;
     }
   }
@@ -221,6 +227,7 @@ export class Simulation {
   }
 
   private flushRemovals(): void {
+    for (const j of this.doomedJoints.splice(0)) this.world.destroyJoint(j);
     if (this.doomed.size === 0) return;
     for (const b of this.doomed) {
       // Joints attached to a removed body go with it; forget them in links too.

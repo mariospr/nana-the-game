@@ -72,6 +72,8 @@ describe('ropes', () => {
     );
     expect(s.parts.get('scissors')!.state.snipped).toBe(true);
     expect(s.links.get('r')!.cut).toBe(true);
+    // The joint really goes: the crate falls (cuts made during a step are deferred).
+    expect(pos(s, 'crate').y).toBeLessThan(2);
   });
 });
 
@@ -213,6 +215,21 @@ describe('fire', () => {
     );
     expect(s.parts.get('tnt')!.state.exploded).toBe(true);
     expect(pos(s, 'crate').x).toBeGreaterThan(14);
+  });
+
+  it('fans placed after a candle still blow it out (a candle never relights itself)', () => {
+    const s = run(
+      sim(
+        [
+          { id: 'candle', type: 'candle', x: 9, y: 1.5 },
+          { id: 'battery', type: 'battery', x: 2, y: 1.5 },
+          { id: 'fan', type: 'fan', x: 5, y: 1.7 },
+        ],
+        [{ id: 'w', kind: 'wire', a: { part: 'fan', port: 'plug' }, b: { part: 'battery', port: 'socket' } }],
+      ),
+      0.5,
+    );
+    expect(s.parts.get('candle')!.state.lit).toBe(false);
   });
 
   it('unlit candles catch fire from lit ones', () => {

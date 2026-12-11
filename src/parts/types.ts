@@ -47,6 +47,9 @@ export interface FixtureTag {
   hidden?: boolean;
   /** Pops balloons on contact. */
   sharp?: boolean;
+  /** A sensor that something placed on it would set off (switch levers,
+   * scissors buttons): counts as solid when checking placement. */
+  trigger?: boolean;
 }
 
 export type PortKind = 'hook' | 'wheel' | 'plug' | 'socket' | 'pulley';

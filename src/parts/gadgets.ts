@@ -16,7 +16,9 @@ const BLAST_RADIUS = 6;
 const BLAST_IMPULSE = 45;
 
 const isSolid = (f: Fixture) => !f.isSensor();
-const near = (sim: Simulation, x: number, y: number, r: number) => sim.flames.some((f) => Math.hypot(f.x - x, f.y - y) < r);
+/** Whether a flame (other than `self`'s own) burns within r of a point. */
+const near = (sim: Simulation, x: number, y: number, r: number, self?: string) =>
+  sim.flames.some((f) => f.source !== self && Math.hypot(f.x - x, f.y - y) < r);
 
 function worldOf(d: PartDesc, x: number, y: number): Vec2 {
   const p = partToWorld(d, { x, y });
@@ -123,7 +125,7 @@ export const GADGET_PARTS: PartDef[] = [
       const body = staticBody(world, d);
       body.createFixture(new Box(0.5, 0.25, Vec2(0, -0.25)), { friction: 0.5 });
       const lever = body.createFixture(new Box(0.3, 0.3, Vec2(0, 0.3)), { isSensor: true });
-      tagFixture(lever, { hidden: true });
+      tagFixture(lever, { hidden: true, trigger: true });
       const state = { on: d.on ?? false, flipped: false };
       return {
         bodies: [tagBody(body, d, 'steel')],
@@ -272,12 +274,12 @@ export const GADGET_PARTS: PartDef[] = [
           beforeStep(sim) {
             if (!state.lit || sim.isRemoved(body)) return;
             const w = body.getWorldPoint(Vec2(0, 0.62));
-            sim.flames.push({ x: w.x, y: w.y });
+            sim.flames.push({ x: w.x, y: w.y, source: d.id });
           },
           afterStep(sim) {
             if (state.lit || sim.isRemoved(body)) return;
             const w = body.getWorldPoint(Vec2(0, 0.55));
-            if (near(sim, w.x, w.y, FLAME_REACH)) state.lit = true;
+            if (near(sim, w.x, w.y, FLAME_REACH, d.id)) state.lit = true;
           },
         },
       };
@@ -300,7 +302,7 @@ export const GADGET_PARTS: PartDef[] = [
           beforeStep(sim) {
             if (!state.lit || state.exploded || sim.isRemoved(body)) return;
             const fuse = body.getWorldPoint(Vec2(0, 0.55));
-            sim.flames.push({ x: fuse.x, y: fuse.y });
+            sim.flames.push({ x: fuse.x, y: fuse.y, source: d.id });
           },
           afterStep(sim) {
             if (state.exploded || sim.isRemoved(body)) return;
@@ -332,7 +334,7 @@ export const GADGET_PARTS: PartDef[] = [
       const body = staticBody(world, d);
       body.createFixture(new Box(0.35, 0.25, Vec2(fx(d, -0.6), -0.1)), { friction: 0.5 });
       const button = body.createFixture(new Box(0.25, 0.12, Vec2(fx(d, -0.6), 0.27)), { isSensor: true });
-      tagFixture(button, { material: 'rubber' });
+      tagFixture(button, { material: 'rubber', trigger: true });
       const state = { snipped: false };
       return {
         bodies: [tagBody(body, d, 'steel')],

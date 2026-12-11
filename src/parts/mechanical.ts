@@ -207,6 +207,12 @@ export const MECHANICAL_PARTS: PartDef[] = [
           },
           afterStep() {
             state.speed = rimSpeed(roller, 0.25);
+            // A belt starting later must also move things that have gone to sleep on it.
+            if (Math.abs(state.speed) > 0.05) {
+              for (let e = belt.getContactList(); e; e = e.next ?? null) {
+                if (e.contact.isTouching()) e.other?.setAwake(true);
+              }
+            }
           },
           preSolve(_sim, ownFixture, _other, contact) {
             if (ownFixture !== surface) return;

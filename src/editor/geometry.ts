@@ -38,6 +38,11 @@ function isSolid(f: Fixture): boolean {
   return !f.isSensor() && !(f.getUserData() as FixtureTag | null)?.hidden;
 }
 
+/** Solid for placement: also sensors that a part placed on them would trigger. */
+function blocksPlacement(f: Fixture): boolean {
+  return isSolid(f) || !!(f.getUserData() as FixtureTag | null)?.trigger;
+}
+
 /** Bounding box of all of a part's fixtures. */
 export function partBounds(p: PartInstance): Rect | null {
   let r: Rect | null = null;
@@ -81,7 +86,7 @@ export function findInvalidParts(sim: Simulation): Set<string> {
     }
     for (const b of p.bodies) {
       for (let f = b.getFixtureList(); f; f = f.getNext()) {
-        if (!isSolid(f)) continue;
+        if (!blocksPlacement(f)) continue;
         const shape = shrink(f.getShape());
         if (shape) prints.push({ part: id, dynamic: b.isDynamic(), shape, fixture: f });
       }
