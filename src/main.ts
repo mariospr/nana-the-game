@@ -13,6 +13,7 @@ import { PlayScreen } from './ui/play';
 import { LevelsScreen, levelLabel, TitleScreen, type Screen } from './ui/screens';
 import { saveCustomLevel, type CustomLevel } from './ui/custom';
 import { saveAttempt, type Attempt } from './ui/storage';
+import { startGamepadCursor } from './ui/gamepad';
 import { SettingsScreen } from './ui/settings-screen';
 import { WorkshopScreen } from './ui/workshop';
 
@@ -25,6 +26,7 @@ const wake = () => {
 };
 window.addEventListener('pointerdown', wake);
 window.addEventListener('keydown', wake);
+startGamepadCursor();
 document.addEventListener('click', (e) => {
   if ((e.target as Element | null)?.closest?.('button:not(.bin-item)')) sfx.click();
 });

@@ -276,3 +276,17 @@ input[type='range']::-webkit-slider-thumb { appearance: none; width: 18px; heigh
 @media (prefers-reduced-motion: reduce) {
   .toast { animation: none; }
 }
+
+/* Gamepad cursor: a chunky pixel arrow. */
+.pad-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  z-index: 100;
+  pointer-events: none;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 55%, 55% 60%, 45% 100%);
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
