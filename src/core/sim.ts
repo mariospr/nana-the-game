@@ -1,6 +1,6 @@
 import { Body, Joint, Vec2, World, type Contact, type Fixture } from 'planck';
 import { getPart } from '../parts/registry';
-import type { Behavior, BodyTag, PartDef } from '../parts/types';
+import type { Behavior, BodyTag, FixtureTag, Material, PartDef } from '../parts/types';
 import { buildLinks, burnRopes, type LinkInstance } from './links';
 import { solvePower } from './power';
 import type { PartDesc, SceneDesc } from './scene';
@@ -29,6 +29,21 @@ export interface Flame {
   y: number;
 }
 
+/** Two things hit each other hard enough to hear. */
+export interface Impact {
+  tick: number;
+  /** Closing speed along the contact normal, in blocks per second. */
+  speed: number;
+  materials: [Material, Material];
+  x: number;
+  y: number;
+}
+
+/** Slowest collision worth a sound, in blocks per second. */
+const AUDIBLE_SPEED = 2;
+/** Impacts kept per step (the loudest win). */
+const MAX_IMPACTS_PER_STEP = 6;
+
 /** A short-lived visual effect (explosion flash, pop), drawn by the renderer. */
 export interface Effect {
   kind: 'boom' | 'pop' | 'snip';
@@ -55,6 +70,8 @@ export class Simulation {
   /** Flames burning this step (rebuilt every step by the parts that burn). */
   flames: Flame[] = [];
   readonly effects: Effect[] = [];
+  /** Collisions loud enough to hear, for the sound layer (most recent last). */
+  readonly impacts: Impact[] = [];
   tick = 0;
   private readonly doomed = new Set<Body>();
   private readonly removed = new WeakSet<Body>();
@@ -78,7 +95,10 @@ export class Simulation {
     }
     this.links = buildLinks(this);
     this.powered = solvePower(this);
-    this.world.on('begin-contact', (c) => this.dispatch(c, 'onContact'));
+    this.world.on('begin-contact', (c) => {
+      this.dispatch(c, 'onContact');
+      this.recordImpact(c);
+    });
     this.world.on('pre-solve', (c) => this.dispatch(c, 'preSolve'));
   }
 
@@ -160,6 +180,25 @@ export class Simulation {
       }
     }
     return out;
+  }
+
+  private recordImpact(c: Contact): void {
+    const fa = c.getFixtureA();
+    const fb = c.getFixtureB();
+    if (fa.isSensor() || fb.isSensor()) return;
+    const wm = c.getWorldManifold(null);
+    if (!wm || c.getManifold().pointCount === 0) return;
+    const p = wm.points[0];
+    const va = fa.getBody().getLinearVelocityFromWorldPoint(p);
+    const vb = fb.getBody().getLinearVelocityFromWorldPoint(p);
+    const speed = Math.abs((vb.x - va.x) * wm.normal.x + (vb.y - va.y) * wm.normal.y);
+    if (speed < AUDIBLE_SPEED) return;
+    const material = (f: Fixture): Material =>
+      (f.getUserData() as FixtureTag | null)?.material ?? (f.getBody().getUserData() as BodyTag | null)?.material ?? 'stone';
+    const thisStep = this.impacts.filter((i) => i.tick === this.tick);
+    if (thisStep.length >= MAX_IMPACTS_PER_STEP) return;
+    this.impacts.push({ tick: this.tick, speed, materials: [material(fa), material(fb)], x: p.x, y: p.y });
+    if (this.impacts.length > 64) this.impacts.splice(0, this.impacts.length - 64);
   }
 
   private dispatch(c: Contact, hook: 'onContact' | 'preSolve'): void {
