@@ -11,6 +11,9 @@ dynamite and more. Put them in the right places, press **Start**, and watch.
   your own puzzles (export/import as text).
 - Crisp, blocky pixel look; synthesized sound effects and music.
 - Mouse, keyboard, touch and gamepad. English and Spanish.
+- **Nana**, a small beagle, keeps you company: she supervises while you
+  build, watches your machines run and cheers when they work, without ever
+  getting in the way (Settings can hide her).
 
 The game is a web application (TypeScript, Canvas2D, Planck.js physics)
 packaged for Linux with a small native launcher built on WPE WebKit's
