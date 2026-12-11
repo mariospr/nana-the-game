@@ -1,8 +1,10 @@
+import { distToLink, LINK_ENDS } from '../core/links';
+import type { LinkKind, PortRef } from '../core/scene';
 import { partAt } from '../editor/geometry';
 import { GRID, snap, type EditorModel } from '../editor/model';
 import { getPart } from '../parts/registry';
 import { angleOf, partToWorld, sizeOf } from '../parts/types';
-import type { Handle } from '../render/painter';
+import type { Handle, PortMarker } from '../render/painter';
 import type { Renderer } from '../render/renderer';
 
 type Axis = 'w' | 'h';
@@ -20,6 +22,20 @@ type Drag =
 
 /** Handle grab radius, in blocks. */
 const HANDLE_RADIUS = 0.45;
+/** How close a click must be to a port or a link to pick it, in blocks. */
+const PORT_RADIUS = 0.6;
+const LINK_PICK = 0.3;
+
+interface LinkTool {
+  kind: LinkKind;
+  from: PortRef | null;
+  via: string[];
+}
+
+interface PortTarget extends PortMarker {
+  ref: PortRef;
+  pulley: boolean;
+}
 
 /**
  * Pointer and keyboard editing of the board: drag to move, drag handles to
@@ -27,6 +43,8 @@ const HANDLE_RADIUS = 0.45;
  */
 export class BoardInput {
   private drag: Drag = { kind: 'none' };
+  private tool: LinkTool | null = null;
+  private pointer = { x: 0, y: 0 };
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -35,6 +53,8 @@ export class BoardInput {
     private readonly enabled: () => boolean,
     /** Element where dropping a part removes it (the bin). */
     private readonly dropTarget: () => HTMLElement,
+    /** Called when the link tool's state changes (for the help text). */
+    private readonly toolChanged: () => void = () => {},
   ) {
     canvas.addEventListener('pointerdown', (e) => this.onPointerDown(e));
     window.addEventListener('pointermove', (e) => this.onPointerMove(e));
@@ -58,6 +78,81 @@ export class BoardInput {
     return out;
   }
 
+  /** The connector tool in use, if any. */
+  get linkTool(): Readonly<LinkTool> | null {
+    return this.tool;
+  }
+
+  /** Picks the rope, belt or wire tool: next clicks choose what to join. */
+  startLink(kind: LinkKind): void {
+    if (!this.enabled()) return;
+    this.tool = { kind, from: null, via: [] };
+    this.model().select(null);
+    this.canvas.focus();
+    this.toolChanged();
+  }
+
+  cancelLink(): void {
+    this.tool = null;
+    this.toolChanged();
+  }
+
+  /** Ports relevant to the current tool, and whether each can be clicked now. */
+  portMarkers(): PortTarget[] {
+    const t = this.tool;
+    if (!t) return [];
+    const m = this.model();
+    const [ka, kb] = LINK_ENDS[t.kind];
+    const out: PortTarget[] = [];
+    for (const part of m.sim.parts.values()) {
+      for (const port of part.def.ports?.(part.desc) ?? []) {
+        const pulley = t.kind === 'rope' && port.kind === 'pulley';
+        if (!pulley && port.kind !== ka && port.kind !== kb) continue;
+        const ref = { part: part.desc.id, port: port.name };
+        let active: boolean;
+        if (pulley) active = !!t.from && !t.via.includes(ref.part) && t.from.part !== ref.part;
+        else if (!t.from) active = !m.portInUse(ref) && (t.kind !== 'belt' || port.joint !== undefined);
+        else active = m.canLink(t.kind, t.from, ref);
+        const w = partToWorld(part.desc, port);
+        out.push({ ref, x: w.x, y: w.y, kind: port.kind, active, pulley });
+      }
+    }
+    return out;
+  }
+
+  /** The link being made, from its first port over its pulleys to the pointer. */
+  pendingPath(): { x: number; y: number }[] {
+    const t = this.tool;
+    if (!t?.from) return [];
+    const markers = this.portMarkers();
+    const at = (ref: PortRef) => markers.find((mk) => mk.ref.part === ref.part && mk.ref.port === ref.port);
+    const start = at(t.from);
+    if (!start) return [];
+    const via = t.via.map((id) => markers.find((mk) => mk.ref.part === id && mk.pulley)).filter((mk) => !!mk);
+    return [start, ...via, this.pointer];
+  }
+
+  private linkClick(b: { x: number; y: number }): void {
+    const t = this.tool!;
+    const m = this.model();
+    const hit = this.portMarkers()
+      .filter((mk) => mk.active)
+      .map((mk) => ({ mk, d: Math.hypot(mk.x - b.x, mk.y - b.y) }))
+      .filter((c) => c.d < PORT_RADIUS)
+      .sort((p, q) => p.d - q.d)[0]?.mk;
+    if (!hit) return;
+    if (!t.from) {
+      t.from = hit.ref;
+    } else if (hit.pulley) {
+      t.via.push(hit.ref.part);
+    } else {
+      m.checkpoint();
+      if (m.addLink(t.kind, t.from, hit.ref, t.via)) this.tool = null;
+      else m.cancelCheckpoint();
+    }
+    this.toolChanged();
+  }
+
   /** Starts dragging a new part out of the bin. */
   startNew(type: string, e: PointerEvent): void {
     if (!this.enabled()) return;
@@ -78,6 +173,13 @@ export class BoardInput {
   onKey(e: KeyboardEvent): boolean {
     if (!this.enabled()) return false;
     const m = this.model();
+    if (this.tool) {
+      if (e.key === 'Escape') {
+        this.cancelLink();
+        return true;
+      }
+      return false;
+    }
     const ctrl = e.ctrlKey || e.metaKey;
     if (ctrl && e.key.toLowerCase() === 'z') {
       if (e.shiftKey) m.redo();
@@ -94,6 +196,18 @@ export class BoardInput {
     }
     const id = m.selected;
     if (!id || !m.canEdit(id)) return false;
+    if (m.link(id)) {
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        m.checkpoint();
+        m.remove(id);
+        return true;
+      }
+      if (e.key === 'Escape') {
+        m.select(null);
+        return true;
+      }
+      return false;
+    }
     const p = m.part(id)!;
     const step = e.shiftKey ? 1 : GRID;
     const act = (fn: () => void) => {
@@ -149,10 +263,20 @@ export class BoardInput {
   }
 
   private onPointerDown(e: PointerEvent): void {
-    if (!this.enabled() || e.button !== 0) return;
+    if (!this.enabled()) return;
+    if (this.tool && e.button === 2) {
+      this.cancelLink();
+      return;
+    }
+    if (e.button !== 0) return;
     this.canvas.focus();
     const m = this.model();
     const b = this.renderer.toBoard(e.clientX, e.clientY);
+    if (this.tool) {
+      this.linkClick(b);
+      e.preventDefault();
+      return;
+    }
 
     const handle = this.handles().find((hd) => Math.hypot(hd.x - b.x, hd.y - b.y) < HANDLE_RADIUS);
     if (handle && m.selected) {
@@ -175,11 +299,17 @@ export class BoardInput {
       this.drag = { kind: 'move', id, dx: p.x - b.x, dy: p.y - b.y, isNew: false, moved: false };
       e.preventDefault();
     } else {
-      m.select(null);
+      // Not on a part: maybe on a rope, belt or wire.
+      const link = [...m.sim.links.values()]
+        .filter((l) => m.canEdit(l.desc.id))
+        .map((l) => ({ id: l.desc.id, d: distToLink(l, b.x, b.y) }))
+        .sort((p, q) => p.d - q.d)[0];
+      m.select(link && link.d < LINK_PICK ? link.id : null);
     }
   }
 
   private onPointerMove(e: PointerEvent): void {
+    this.pointer = this.renderer.toBoard(e.clientX, e.clientY);
     const d = this.drag;
     if (d.kind === 'none') return;
     const m = this.model();
@@ -246,6 +376,11 @@ export class BoardInput {
     }
     const m = this.model();
     const b = this.renderer.toBoard(e.clientX, e.clientY);
+    if (this.tool) {
+      const over = this.portMarkers().some((mk) => mk.active && Math.hypot(mk.x - b.x, mk.y - b.y) < PORT_RADIUS);
+      this.canvas.style.cursor = over ? 'pointer' : 'crosshair';
+      return;
+    }
     if (this.handles().some((hd) => Math.hypot(hd.x - b.x, hd.y - b.y) < HANDLE_RADIUS)) {
       this.canvas.style.cursor = 'ew-resize';
       return;

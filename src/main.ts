@@ -1,4 +1,5 @@
 import { demoScene } from './levels/demo';
+import { showcaseScene } from './levels/showcase';
 import { findLevel, nextLevel } from './levels/index';
 import type { Level } from './levels/types';
 import { allParts } from './parts/registry';
@@ -22,16 +23,16 @@ function show(screen: Screen): void {
 }
 
 function title(): void {
-  show(new TitleScreen({ puzzles: levels, freePlay }));
+  show(new TitleScreen({ puzzles: levels, freePlay: () => freePlay() }));
 }
 
 function levels(): void {
   show(new LevelsScreen({ back: title, open: play }, unlockAll));
 }
 
-function freePlay(): void {
-  const bin = new Map(allParts().map((p) => [p.type, Infinity]));
-  show(new PlayScreen({ title: 'Free play', scene: demoScene, bin, onExit: title }));
+function freePlay(scene = demoScene): void {
+  const bin = new Map([...allParts().map((p) => p.type), 'link.rope', 'link.belt', 'link.wire'].map((t) => [t, Infinity]));
+  show(new PlayScreen({ title: 'Free play', scene, bin, onExit: title }));
 }
 
 function play(level: Level): void {
@@ -50,7 +51,9 @@ function play(level: Level): void {
 // Development: ?level=<id> opens a level directly; add &solution to load its known solution.
 const devLevel = import.meta.env.DEV && params.get('level');
 const level = devLevel ? findLevel(devLevel) : undefined;
-if (level) {
+if (import.meta.env.DEV && params.get('scene') === 'showcase') {
+  freePlay(showcaseScene);
+} else if (level) {
   if (params.has('solution')) saveAttempt(level.id, { parts: level.solution.parts, links: level.solution.links ?? [] });
   play(level);
 } else {

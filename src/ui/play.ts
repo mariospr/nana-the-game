@@ -1,4 +1,5 @@
 import { GoalTracker, isMet, type Goal } from '../core/goals';
+import { LINK_NAMES, linkBinKey } from '../core/links';
 import { cloneScene, type SceneDesc } from '../core/scene';
 import { Simulation, STEP } from '../core/sim';
 import { EditorModel, type Bin } from '../editor/model';
@@ -42,7 +43,14 @@ function startingPoint(o: PlayOptions): { scene: SceneDesc; bin: Bin } {
     bin.set(p.type, left - 1);
     scene.parts.push({ ...p, fixed: undefined });
   }
-  scene.links = [...(scene.links ?? []), ...(attempt?.links ?? [])];
+  for (const l of attempt?.links ?? []) {
+    const key = linkBinKey(l.kind);
+    const left = bin.get(key) ?? 0;
+    const ends = [l.a.part, l.b.part, ...(l.via ?? [])];
+    if (left <= 0 || !ends.every((id) => scene.parts.some((p) => p.id === id))) continue;
+    bin.set(key, left - 1);
+    (scene.links ??= []).push({ ...l, fixed: undefined });
+  }
   return { scene, bin };
 }
 
@@ -87,6 +95,7 @@ export class PlayScreen {
     this.bin = new PartsBin(() => this.model, {
       onDragStart: (type, e) => this.input.startNew(type, e),
       onActivate: (type) => this.input.addAtCentre(type),
+      onLinkTool: (kind) => this.input.startLink(kind),
     });
     this.stage = h('main', { id: 'stage' }, this.canvas);
     const level = this.level;
@@ -119,7 +128,14 @@ export class PlayScreen {
       this.ui.help,
     );
     this.renderer = new CanvasRenderer(this.canvas, start.scene.width, start.scene.height);
-    this.input = new BoardInput(this.canvas, this.renderer, () => this.model, () => !this.running && !this.modalOpen, () => this.bin.element);
+    this.input = new BoardInput(
+      this.canvas,
+      this.renderer,
+      () => this.model,
+      () => !this.running && !this.modalOpen,
+      () => this.bin.element,
+      () => this.updateUi(),
+    );
 
     this.cleanup.push(
       this.model.onChange(() => {
@@ -127,6 +143,7 @@ export class PlayScreen {
         this.saveAttempt();
       }),
     );
+    this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     const onKey = (e: KeyboardEvent) => this.onKey(e);
     const onResize = () => this.renderer.resize();
     window.addEventListener('keydown', onKey);
@@ -200,7 +217,7 @@ export class PlayScreen {
   private onKey(e: KeyboardEvent): void {
     if (this.modalOpen) return;
     const target = e.target as HTMLElement | null;
-    if (e.key === 'Escape' && !this.model.selected && !this.running) {
+    if (e.key === 'Escape' && !this.model.selected && !this.running && !this.input.linkTool) {
       this.options.onExit();
       return;
     }
@@ -210,7 +227,10 @@ export class PlayScreen {
       return;
     }
     if (target instanceof HTMLButtonElement && (e.key === 'Enter' || e.key === ' ')) return;
-    if (this.input.onKey(e)) e.preventDefault();
+    if (this.input.onKey(e)) {
+      e.preventDefault();
+      this.updateUi();
+    }
   }
 
   private toggleRun(): void {
@@ -236,7 +256,7 @@ export class PlayScreen {
   private saveAttempt(): void {
     if (!this.level) return;
     const parts = this.model.scene.parts.filter((p) => !p.fixed);
-    saveAttempt(this.level.id, { parts, links: this.model.scene.links ?? [] });
+    saveAttempt(this.level.id, { parts, links: (this.model.scene.links ?? []).filter((l) => !l.fixed) });
   }
 
   private updateUi(): void {
@@ -255,10 +275,19 @@ export class PlayScreen {
 
   private helpText(): string {
     if (this.running) return 'Running… press Space or Stop to go back and change your machine.';
+    const tool = this.input.linkTool;
+    if (tool) {
+      const what = { rope: ['hook', 'another hook'], belt: ['wheel', 'another wheel'], wire: ['plug or socket', 'the other end'] }[tool.kind];
+      const name = LINK_NAMES[tool.kind];
+      if (!tool.from) return `${name}: click a ${what[0]} to start (the coloured squares). Esc cancels.`;
+      return `${name}: ${tool.kind === 'rope' ? 'click pulleys to run over them, then ' : 'now click '}${what[1]}. Esc cancels.`;
+    }
     if (!this.model.isValid) return 'Parts shown in red overlap something or stick out of the board: move them before starting.';
     const id = this.model.selected;
+    const link = id ? this.model.link(id) : undefined;
+    if (link) return `${LINK_NAMES[link.kind]}: Del removes it.`;
     const p = id ? this.model.part(id) : undefined;
-    if (!p) return 'Drag parts from the bin onto the board. Click a part to select it. Space starts the machine.';
+    if (!p) return 'Drag parts from the bin onto the board, click a part to select it, or pick a rope, belt or wire to join things. Space starts the machine.';
     const def = getPart(p.type);
     const tips = ['Drag to move', 'arrows nudge'];
     if (def.rotateStep) tips.push('R / Shift+R or wheel rotates');
@@ -303,6 +332,8 @@ export class PlayScreen {
         invalid: this.model.invalid,
         handles: this.input.handles(),
         zones: this.zones(this.model.sim, false),
+        ports: this.input.portMarkers(),
+        pending: this.input.pendingPath(),
       });
     }
     this.frameHandle = requestAnimationFrame((t) => this.frame(t));
