@@ -1,4 +1,5 @@
 import type { Simulation } from '../core/sim';
+import type { Overlay } from './painter';
 
 /**
  * Anything that can draw a simulation. The game logic only talks to this
@@ -7,5 +8,11 @@ import type { Simulation } from '../core/sim';
 export interface Renderer {
   /** Re-fit to the current container size. */
   resize(): void;
-  draw(sim: Simulation): void;
+  draw(sim: Simulation, overlay?: Overlay): void;
+  /** Converts a pointer position (client CSS pixels) to board coordinates in blocks. */
+  toBoard(clientX: number, clientY: number): { x: number; y: number };
+  /** Converts board coordinates to a client CSS pixel position. */
+  toClient(x: number, y: number): { x: number; y: number };
+  /** Size of one block on screen, in CSS pixels. */
+  readonly blockSize: number;
 }
