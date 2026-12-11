@@ -15,4 +15,12 @@ export interface Renderer {
   toClient(x: number, y: number): { x: number; y: number };
   /** Size of one block on screen, in CSS pixels. */
   readonly blockSize: number;
+  /** Whether the view is zoomed in. */
+  readonly zoomed: boolean;
+  /** Zooms by a factor around a client position. */
+  zoomAt(factor: number, clientX: number, clientY: number): void;
+  /** Moves the view by client pixels. */
+  panBy(dx: number, dy: number): void;
+  /** Shows the whole board again. */
+  resetView(): void;
 }

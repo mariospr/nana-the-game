@@ -117,26 +117,34 @@ export function findInvalidParts(sim: Simulation): Set<string> {
   return invalid;
 }
 
+/** Offsets tried around a point, as fractions of the grab tolerance. */
 const PROBES = [
   [0, 0],
-  [0.15, 0],
-  [-0.15, 0],
-  [0, 0.15],
-  [0, -0.15],
-  [0.25, 0.25],
-  [-0.25, 0.25],
-  [0.25, -0.25],
-  [-0.25, -0.25],
+  [0.6, 0],
+  [-0.6, 0],
+  [0, 0.6],
+  [0, -0.6],
+  [1, 1],
+  [-1, 1],
+  [1, -1],
+  [-1, -1],
 ] as const;
 
 /**
  * The topmost part under a board point. Thin parts get a small tolerance so
  * they are easy to grab. Later parts are on top.
  */
-export function partAt(sim: Simulation, x: number, y: number, accept: (id: string) => boolean = () => true): string | null {
+export function partAt(
+  sim: Simulation,
+  x: number,
+  y: number,
+  accept: (id: string) => boolean = () => true,
+  /** How far from a part a point still grabs it, in blocks (bigger for fingers on small screens). */
+  tolerance = 0.25,
+): string | null {
   const parts = [...sim.parts.values()].reverse();
   for (const [dx, dy] of PROBES) {
-    const p = Vec2(x + dx, y + dy);
+    const p = Vec2(x + dx * tolerance, y + dy * tolerance);
     for (const inst of parts) {
       if (!accept(inst.desc.id)) continue;
       for (const b of inst.bodies) {

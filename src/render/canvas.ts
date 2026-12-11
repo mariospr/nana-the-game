@@ -4,6 +4,9 @@ import { WorldPainter, type Overlay } from './painter';
 import type { Renderer } from './renderer';
 import { TEXELS } from './textures';
 
+/** Furthest the view zooms in, relative to the whole board. */
+const MAX_ZOOM = 5;
+
 /**
  * Canvas2D renderer with a "chunky pixel" look: the board is drawn into a
  * small off-screen buffer (TEXELS pixels per block) and then scaled up to the
@@ -21,6 +24,12 @@ export class CanvasRenderer implements Renderer {
   private offsetX = 0;
   private offsetY = 0;
   private dpr = 1;
+  /** Scale that fits the whole board, before zooming. */
+  private fit = 1;
+  /** View: zoom factor (1 = whole board) and the board point at the centre of the screen. */
+  private zoom = 1;
+  private cx: number;
+  private cy: number;
 
   constructor(screen: HTMLCanvasElement, boardWidth: number, boardHeight: number) {
     this.screen = screen;
@@ -31,11 +40,18 @@ export class CanvasRenderer implements Renderer {
     this.bctx = this.buffer.getContext('2d')!;
     this.painter = new WorldPainter(this.bctx);
     this.background = paintBackground(boardWidth, boardHeight);
+    this.cx = boardWidth / 2;
+    this.cy = boardHeight / 2;
     this.resize();
   }
 
   get blockSize(): number {
     return (TEXELS * this.scale) / this.dpr;
+  }
+
+  /** Whether the view is zoomed in (so panning makes sense). */
+  get zoomed(): boolean {
+    return this.zoom > 1.001;
   }
 
   resize(): void {
@@ -47,12 +63,63 @@ export class CanvasRenderer implements Renderer {
     this.screen.height = h;
     this.screen.style.width = `${w / this.dpr}px`;
     this.screen.style.height = `${h / this.dpr}px`;
-    const fit = Math.min(w / this.buffer.width, h / this.buffer.height);
+    this.fit = Math.min(w / this.buffer.width, h / this.buffer.height);
+    this.layout();
+  }
+
+  /** Zooms by a factor, keeping the board point under a client position where it is. */
+  zoomAt(factor: number, clientX: number, clientY: number): void {
+    const r = this.screen.getBoundingClientRect();
+    const b = this.toBoard(clientX, clientY);
+    this.zoom = Math.min(MAX_ZOOM, Math.max(1, this.zoom * factor));
+    this.layout();
+    // Put b back under the anchor by moving the centre.
+    const ax = (clientX - r.left) * this.dpr;
+    const ay = (clientY - r.top) * this.dpr;
+    const k = TEXELS * this.scale;
+    this.cx = b.x + (this.screen.width / 2 - ax) / k;
+    this.cy = b.y - (this.screen.height / 2 - ay) / k;
+    this.layout();
+  }
+
+  /** Moves the view by a distance in client pixels (dragging the board along). */
+  panBy(dx: number, dy: number): void {
+    const k = (TEXELS * this.scale) / this.dpr;
+    this.cx -= dx / k;
+    this.cy += dy / k;
+    this.layout();
+  }
+
+  /** Back to the whole board. */
+  resetView(): void {
+    this.zoom = 1;
+    this.cx = this.buffer.width / TEXELS / 2;
+    this.cy = this.buffer.height / TEXELS / 2;
+    this.layout();
+  }
+
+  /** Works out scale and offsets from the window size and the view. */
+  private layout(): void {
+    const w = this.screen.width;
+    const h = this.screen.height;
+    const s = this.fit * this.zoom;
     // Whole-number scaling keeps every texel the same size. Below 2x, dropping to 1x
     // would waste most of the window, so use the fractional fit (still unsmoothed).
-    this.scale = fit >= 2 ? Math.floor(fit) : fit;
-    this.offsetX = Math.floor((w - this.buffer.width * this.scale) / 2);
-    this.offsetY = Math.floor((h - this.buffer.height * this.scale) / 2);
+    // On dense screens (phones, HiDPI laptops) a texel spans several device pixels
+    // and a one-pixel difference is invisible, so fill the space instead.
+    this.scale = s >= 2 && this.dpr < 2 ? Math.floor(s) : s;
+    const bw = this.buffer.width * this.scale;
+    const bh = this.buffer.height * this.scale;
+    const k = TEXELS * this.scale;
+    // Centre the board on an axis where it fits; otherwise follow the view, without
+    // ever showing past the board's edges.
+    const place = (screen: number, size: number, centrePx: number) =>
+      size <= screen ? Math.floor((screen - size) / 2) : Math.round(Math.min(0, Math.max(screen - size, screen / 2 - centrePx)));
+    this.offsetX = place(w, bw, this.cx * k);
+    this.offsetY = place(h, bh, (this.buffer.height / TEXELS - this.cy) * k);
+    // Keep the stored centre in step with the clamped view.
+    this.cx = (w / 2 - this.offsetX) / k;
+    this.cy = this.buffer.height / TEXELS - (h / 2 - this.offsetY) / k;
   }
 
   toBoard(clientX: number, clientY: number): { x: number; y: number } {
