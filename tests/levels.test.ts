@@ -25,11 +25,11 @@ describe('levels', () => {
       });
 
       it('starts with a valid board', () => {
-        expect(runLevel(level, []).invalid).toEqual([]);
+        expect(runLevel(level, [], []).invalid).toEqual([]);
       });
 
       it('is not solved without the player', () => {
-        expect(runLevel(level, []).solved).toBe(false);
+        expect(runLevel(level, [], []).solved).toBe(false);
       });
 
       it('is solved by its solution, within the time limit', () => {

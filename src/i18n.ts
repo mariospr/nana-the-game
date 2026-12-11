@@ -155,6 +155,13 @@ const ES: Record<string, string> = {
     'Se olvidarán todos los puzles resueltos y las máquinas guardadas. Los puzles de tu Taller se quedan.',
   Reset: 'Borrar',
 
+  // Chapters
+  'First contraptions': 'Primeros artilugios',
+  'Strings attached': 'Con cuerdas',
+  'Power up': 'Con energía',
+  'Hot air': 'Aire caliente',
+  'Grand contraptions': 'Grandes artilugios',
+
   // Part categories and names
   Balls: 'Pelotas',
   Building: 'Construcción',
