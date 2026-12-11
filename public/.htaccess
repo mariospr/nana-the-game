@@ -1,0 +1,42 @@
+# Apache settings for the N.A.N.A. web build. Works at the site root or in a
+# subfolder. Needs mod_mime and, for the optional parts, mod_headers and
+# mod_deflate (or mod_brotli). If your vhost disallows overrides
+# ("AllowOverride None"), copy these lines into the vhost instead.
+
+# Correct types: browsers refuse JavaScript modules served with the wrong one.
+AddType text/javascript .js .mjs
+AddType text/css .css
+AddType font/woff2 .woff2
+AddType font/woff .woff
+AddType image/svg+xml .svg
+AddCharset utf-8 .html .js .css .svg
+
+DirectoryIndex index.html
+Options -Indexes
+
+# Compress text (the game's script shrinks to about a quarter).
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript image/svg+xml
+</IfModule>
+<IfModule !mod_brotli.c>
+  <IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript image/svg+xml
+  </IfModule>
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Files under assets/ carry a hash of their content in their name: cache forever.
+  <FilesMatch "-[A-Za-z0-9_-]{8,}\.(js|css|woff2?|svg|png)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # The page itself must be revalidated, so players get new versions.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # The game only loads its own files (the parts bin icons are data: images).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), gamepad=(self), fullscreen=(self)"
+</IfModule>

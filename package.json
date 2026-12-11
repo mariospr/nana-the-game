@@ -12,7 +12,8 @@
     "test": "vitest run",
     "launcher:build": "meson setup build --reconfigure >/dev/null && meson compile -C build",
     "play": "npm run build && npm run launcher:build && ./build/launcher/nana --dir dist",
-    "play:dev": "npm run launcher:build && ./build/launcher/nana --dev --url http://localhost:5173/"
+    "play:dev": "npm run launcher:build && ./build/launcher/nana --dev --url http://localhost:5173/",
+    "package:web": "sh tools/package-web.sh"
   },
   "dependencies": {
     "@fontsource/silkscreen": "^5.3.1",
