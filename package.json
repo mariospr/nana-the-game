@@ -9,7 +9,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "launcher:build": "meson setup launcher/build launcher --reconfigure >/dev/null && meson compile -C launcher/build",
+    "play": "npm run build && npm run launcher:build && ./launcher/build/nana --dir dist",
+    "play:dev": "npm run launcher:build && ./launcher/build/nana --dev --url http://localhost:5173/"
   },
   "dependencies": {
     "planck": "^1.5.1"
