@@ -1,4 +1,5 @@
 import { Circle, Polygon, type Body, type Fixture } from 'planck';
+import type { Zone } from '../core/goals';
 import type { PartInstance, Simulation } from '../core/sim';
 import type { BodyTag, FixtureTag, Material } from '../parts/types';
 import { buildPatterns, OUTLINE, TEXELS } from './textures';
@@ -14,6 +15,8 @@ export interface Overlay {
   selected?: string | null;
   invalid?: ReadonlySet<string>;
   handles?: readonly Handle[];
+  /** Goal zones; `met` zones are drawn in green. */
+  zones?: readonly { zone: Zone; met: boolean }[];
 }
 
 /**
@@ -52,6 +55,7 @@ export class WorldPainter {
   }
 
   paint(ctx: CanvasRenderingContext2D, sim: Simulation, overlay: Overlay = {}): void {
+    for (const z of overlay.zones ?? []) this.paintZone(ctx, z.zone, z.met);
     ctx.lineWidth = T;
     ctx.lineJoin = 'miter';
     for (const part of sim.parts.values()) {
@@ -75,6 +79,30 @@ export class WorldPainter {
       ctx.fillStyle = SELECT;
       ctx.fillRect(h.x - 3 * T, h.y - 3 * T, 6 * T, 6 * T);
     }
+  }
+
+  /** Goal zone: tinted area with a dashed, pixel-stepped border and corner flags. */
+  private paintZone(ctx: CanvasRenderingContext2D, z: Zone, met: boolean): void {
+    const color = met ? '56,183,100' : '255,205,117';
+    ctx.save();
+    ctx.fillStyle = `rgba(${color},0.16)`;
+    ctx.fillRect(z.x, z.y, z.w, z.h);
+    ctx.fillStyle = `rgba(${color},0.95)`;
+    const dash = 4 * T;
+    for (let x = z.x; x < z.x + z.w; x += dash * 2) {
+      const len = Math.min(dash, z.x + z.w - x);
+      ctx.fillRect(x, z.y, len, T);
+      ctx.fillRect(x, z.y + z.h - T, len, T);
+    }
+    for (let y = z.y; y < z.y + z.h; y += dash * 2) {
+      const len = Math.min(dash, z.y + z.h - y);
+      ctx.fillRect(z.x, y, T, len);
+      ctx.fillRect(z.x + z.w - T, y, T, len);
+    }
+    // A little flag in the top-left corner.
+    ctx.fillRect(z.x + 2 * T, z.y + z.h - 10 * T, T, 8 * T);
+    ctx.fillRect(z.x + 3 * T, z.y + z.h - 5 * T, 4 * T, 3 * T);
+    ctx.restore();
   }
 
   private paintBody(ctx: CanvasRenderingContext2D, body: Body): void {

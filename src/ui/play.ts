@@ -1,19 +1,49 @@
+import { GoalTracker, isMet, type Goal } from '../core/goals';
 import { cloneScene, type SceneDesc } from '../core/scene';
 import { Simulation, STEP } from '../core/sim';
 import { EditorModel, type Bin } from '../editor/model';
+import { DEFAULT_TIME_LIMIT, puzzleScene, type Level } from '../levels/types';
 import { getPart } from '../parts/registry';
 import { CanvasRenderer } from '../render/canvas';
+import type { Overlay } from '../render/painter';
 import { PartsBin } from './bin';
 import { h } from './dom';
 import { BoardInput } from './input';
+import { showModal, toast } from './modal';
+import { loadAttempt, markSolved, saveAttempt } from './storage';
 
 /** Never simulate more than this many steps per frame (avoids a spiral after a stall). */
 const MAX_STEPS_PER_FRAME = 12;
 
 export interface PlayOptions {
+  /** Shown in the toolbar. */
   title: string;
-  scene: SceneDesc;
-  bin: Bin;
+  /** Free play: the starting board and bin. Ignored for puzzles. */
+  scene?: SceneDesc;
+  bin?: Bin;
+  /** Puzzle mode. */
+  level?: Level;
+  /** Label like "1-3" shown before the title. */
+  label?: string;
+  onExit(): void;
+  /** Go to the next puzzle (shown after solving, if given). */
+  onNext?(): void;
+}
+
+/** The board the player starts with: for a puzzle, its parts plus the saved attempt. */
+function startingPoint(o: PlayOptions): { scene: SceneDesc; bin: Bin } {
+  if (!o.level) return { scene: o.scene!, bin: o.bin ?? new Map() };
+  const scene = puzzleScene(o.level);
+  const bin: Bin = new Map(Object.entries(o.level.bin));
+  const attempt = loadAttempt(o.level.id);
+  for (const p of attempt?.parts ?? []) {
+    const left = bin.get(p.type) ?? 0;
+    if (left <= 0) continue; // the level changed since this was saved
+    bin.set(p.type, left - 1);
+    scene.parts.push({ ...p, fixed: undefined });
+  }
+  scene.links = [...(scene.links ?? []), ...(attempt?.links ?? [])];
+  return { scene, bin };
 }
 
 /**
@@ -28,21 +58,29 @@ export class PlayScreen {
   private readonly input: BoardInput;
   private readonly bin: PartsBin;
   private readonly canvas: HTMLCanvasElement;
+  private readonly stage: HTMLElement;
   private readonly ui: Record<'run' | 'undo' | 'redo' | 'clear' | 'status' | 'help', HTMLElement>;
+  private readonly level?: Level;
   private running: Simulation | null = null;
+  private tracker: GoalTracker | null = null;
+  private warnedSlow = false;
   private accumulator = 0;
   private lastTime = 0;
   private frameHandle = 0;
+  private modalOpen = false;
   private readonly cleanup: (() => void)[] = [];
 
-  constructor(options: PlayOptions) {
-    this.model = new EditorModel(options.scene, options.bin);
+  constructor(private readonly options: PlayOptions) {
+    this.level = options.level;
+    const start = startingPoint(options);
+    this.model = new EditorModel(start.scene, start.bin);
     this.canvas = h('canvas', { id: 'screen', tabindex: 0, 'aria-label': 'Board' });
+    const button = (label: string, title: string, onclick: () => void) => h('button', { type: 'button', title, onclick }, label);
     this.ui = {
       run: h('button', { type: 'button', id: 'run', class: 'go', title: 'Start / Stop (Space)', onclick: () => this.toggleRun() }),
-      undo: h('button', { type: 'button', title: 'Undo (Ctrl+Z)', onclick: () => this.model.undo() }, 'Undo'),
-      redo: h('button', { type: 'button', title: 'Redo (Ctrl+Shift+Z)', onclick: () => this.model.redo() }, 'Redo'),
-      clear: h('button', { type: 'button', title: 'Put all your parts back in the bin', onclick: () => this.clear() }, 'Clear'),
+      undo: button('Undo', 'Undo (Ctrl+Z)', () => this.model.undo()),
+      redo: button('Redo', 'Redo (Ctrl+Shift+Z)', () => this.model.redo()),
+      clear: button('Clear', 'Put all your parts back in the bin', () => this.clear()),
       status: h('span', { id: 'status' }),
       help: h('footer', { id: 'help' }),
     };
@@ -50,23 +88,45 @@ export class PlayScreen {
       onDragStart: (type, e) => this.input.startNew(type, e),
       onActivate: (type) => this.input.addAtCentre(type),
     });
-    const stage = h('main', { id: 'stage' }, this.canvas);
+    this.stage = h('main', { id: 'stage' }, this.canvas);
+    const level = this.level;
     this.element = h(
       'div',
       { class: 'screen play' },
       h(
         'header',
         { id: 'toolbar' },
-        h('div', { id: 'logo' }, h('b', {}, 'N.A.N.A.'), h('span', {}, options.title)),
-        h('div', { id: 'controls' }, this.ui.undo, this.ui.redo, this.ui.clear, this.ui.run, this.ui.status),
+        h(
+          'div',
+          { id: 'logo' },
+          button('◀ Menu', 'Back (Esc)', () => options.onExit()),
+          h('b', {}, 'N.A.N.A.'),
+          h('span', {}, options.label ? `${options.label} · ${options.title}` : options.title),
+        ),
+        h(
+          'div',
+          { id: 'controls' },
+          level?.hint ? button('Hint', 'Show a hint', () => this.showHint()) : null,
+          this.ui.undo,
+          this.ui.redo,
+          this.ui.clear,
+          this.ui.run,
+          this.ui.status,
+        ),
       ),
-      h('div', { id: 'play-main' }, stage, this.bin.element),
+      level ? h('div', { id: 'goal', role: 'note' }, h('b', {}, 'Goal: '), level.goal) : null,
+      h('div', { id: 'play-main' }, this.stage, this.bin.element),
       this.ui.help,
     );
-    this.renderer = new CanvasRenderer(this.canvas, options.scene.width, options.scene.height);
-    this.input = new BoardInput(this.canvas, this.renderer, () => this.model, () => !this.running, () => this.bin.element);
+    this.renderer = new CanvasRenderer(this.canvas, start.scene.width, start.scene.height);
+    this.input = new BoardInput(this.canvas, this.renderer, () => this.model, () => !this.running && !this.modalOpen, () => this.bin.element);
 
-    this.cleanup.push(this.model.onChange(() => this.updateUi()));
+    this.cleanup.push(
+      this.model.onChange(() => {
+        this.updateUi();
+        this.saveAttempt();
+      }),
+    );
     const onKey = (e: KeyboardEvent) => this.onKey(e);
     const onResize = () => this.renderer.resize();
     window.addEventListener('keydown', onKey);
@@ -80,6 +140,8 @@ export class PlayScreen {
     this.renderer.resize();
     this.updateUi();
     this.frameHandle = requestAnimationFrame((t) => this.frame(t));
+    if (this.level) this.showIntro();
+    else this.canvas.focus();
   }
 
   destroy(): void {
@@ -88,8 +150,60 @@ export class PlayScreen {
     this.element.remove();
   }
 
+  private modal(o: Parameters<typeof showModal>[1]): void {
+    this.modalOpen = true;
+    const wrap = (fn: () => void) => () => {
+      this.modalOpen = false;
+      this.canvas.focus();
+      fn();
+    };
+    showModal(this.element, {
+      ...o,
+      actions: o.actions.map((a) => ({ ...a, onClick: wrap(a.onClick) })),
+      onDismiss: o.onDismiss ? wrap(o.onDismiss) : undefined,
+    });
+  }
+
+  private showIntro(): void {
+    const level = this.level!;
+    const parts = Object.entries(level.bin)
+      .map(([type, n]) => `${n} × ${getPart(type).name.toLowerCase()}`)
+      .join(', ');
+    this.modal({
+      title: this.options.label ? `${this.options.label} · ${level.title}` : level.title,
+      body: [level.goal, parts ? `You have: ${parts}.` : 'No parts this time: just press Start.'],
+      actions: [{ label: "Let's build", primary: true, onClick: () => {} }],
+      onDismiss: () => {},
+    });
+  }
+
+  private showHint(): void {
+    if (!this.level?.hint) return;
+    this.modal({ title: 'Hint', body: [this.level.hint], actions: [{ label: 'Got it', primary: true, onClick: () => {} }], onDismiss: () => {} });
+  }
+
+  private solved(time: number): void {
+    markSolved(this.level!.id, time);
+    const actions = [];
+    if (this.options.onNext) actions.push({ label: 'Next puzzle ▶', primary: true, onClick: () => this.options.onNext!() });
+    actions.push({ label: 'Keep tinkering', primary: !this.options.onNext, onClick: () => {} });
+    actions.push({ label: 'All puzzles', onClick: () => this.options.onExit() });
+    this.modal({
+      title: 'It works!',
+      body: [`Your machine did it in ${time.toFixed(1)} seconds.`],
+      actions,
+      onDismiss: () => {},
+      className: 'win',
+    });
+  }
+
   private onKey(e: KeyboardEvent): void {
+    if (this.modalOpen) return;
     const target = e.target as HTMLElement | null;
+    if (e.key === 'Escape' && !this.model.selected && !this.running) {
+      this.options.onExit();
+      return;
+    }
     if (e.code === 'Space' && !(target instanceof HTMLButtonElement)) {
       e.preventDefault();
       this.toggleRun();
@@ -102,9 +216,12 @@ export class PlayScreen {
   private toggleRun(): void {
     if (this.running) {
       this.running = null;
+      this.tracker = null;
     } else {
       if (!this.model.isValid) return;
       this.running = new Simulation(cloneScene(this.model.scene));
+      this.tracker = this.level ? new GoalTracker(this.level.goals, this.level.hold) : null;
+      this.warnedSlow = false;
       this.accumulator = 0;
     }
     this.updateUi();
@@ -114,6 +231,12 @@ export class PlayScreen {
     if (this.running) return;
     this.model.checkpoint();
     this.model.clearPlayerParts();
+  }
+
+  private saveAttempt(): void {
+    if (!this.level) return;
+    const parts = this.model.scene.parts.filter((p) => !p.fixed);
+    saveAttempt(this.level.id, { parts, links: this.model.scene.links ?? [] });
   }
 
   private updateUi(): void {
@@ -145,6 +268,11 @@ export class PlayScreen {
     return `${def.name}: ${tips.join(' · ')}.`;
   }
 
+  private zones(sim: Simulation, live: boolean): Overlay['zones'] {
+    const goals: Goal[] = this.level?.goals ?? [];
+    return goals.flatMap((g) => (g.kind === 'inZone' ? [{ zone: g.zone, met: live && isMet(sim, g) }] : []));
+  }
+
   private frame(time: number): void {
     const dt = this.lastTime ? (time - this.lastTime) / 1000 : 0;
     this.lastTime = time;
@@ -152,20 +280,29 @@ export class PlayScreen {
     if (sim) {
       this.accumulator += Math.min(dt, 0.25);
       let steps = 0;
+      let justSolved = false;
       while (this.accumulator >= STEP && steps < MAX_STEPS_PER_FRAME) {
         sim.step();
         this.accumulator -= STEP;
         steps++;
+        if (this.tracker && this.tracker.solvedAt === null && this.tracker.update(sim)) justSolved = true;
       }
       if (steps === MAX_STEPS_PER_FRAME) this.accumulator = 0;
       this.ui.status.textContent = `RUN ${sim.time.toFixed(1)}s`;
-      this.renderer.draw(sim);
+      this.renderer.draw(sim, { zones: this.zones(sim, true) });
+      if (justSolved) this.solved(this.tracker!.solvedAt!);
+      const limit = this.level?.timeLimit ?? DEFAULT_TIME_LIMIT;
+      if (this.tracker && this.tracker.solvedAt === null && !this.warnedSlow && sim.time > limit) {
+        this.warnedSlow = true;
+        toast(this.stage, 'Not quite there… press Stop and tweak your machine.');
+      }
     } else {
       this.ui.status.textContent = 'EDIT';
       this.renderer.draw(this.model.sim, {
         selected: this.model.selected,
         invalid: this.model.invalid,
         handles: this.input.handles(),
+        zones: this.zones(this.model.sim, false),
       });
     }
     this.frameHandle = requestAnimationFrame((t) => this.frame(t));
