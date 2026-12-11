@@ -45,6 +45,21 @@ function show(screen: Screen): void {
   if (import.meta.env.DEV) Object.assign(window, { nana: screen });
 }
 
+/**
+ * Hooks for native shells such as the Android app. back() acts like Escape
+ * (stop the machine, close a dialog, leave the screen) and returns false on
+ * the title screen, where the shell should close instead.
+ */
+Object.assign(window, {
+  nanaHost: {
+    back(): boolean {
+      if (current instanceof TitleScreen) return false;
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      return true;
+    },
+  },
+});
+
 function title(): void {
   show(new TitleScreen({ puzzles: levels, freePlay: () => freePlay(), workshop, settings: openSettings }));
 }

@@ -37,6 +37,13 @@ function audio(): AudioContext | null {
   return ctx;
 }
 
+// Fall silent while the page is hidden (another tab, or the app in the background).
+globalThis.document?.addEventListener('visibilitychange', () => {
+  if (!ctx) return;
+  if (document.hidden) void ctx.suspend();
+  else void ctx.resume();
+});
+
 /** Call from user gestures: unlocks audio where autoplay is restricted. */
 export function unlockAudio(): void {
   const a = audio();

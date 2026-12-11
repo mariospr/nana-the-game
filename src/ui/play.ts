@@ -373,7 +373,11 @@ export class PlayScreen {
     const target = e.target as HTMLElement | null;
     // Typing in the editor's form fields must not drive the game.
     if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
-    if (e.key === 'Escape' && !this.model.selected && !this.running && !this.input.linkTool) {
+    if (e.key === 'Escape' && this.running) {
+      this.toggleRun();
+      return;
+    }
+    if (e.key === 'Escape' && !this.model.selected && !this.input.linkTool) {
       this.options.onExit();
       return;
     }
