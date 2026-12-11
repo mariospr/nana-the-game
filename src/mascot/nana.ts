@@ -1,0 +1,325 @@
+import type { Simulation } from '../core/sim';
+import { TEXELS } from '../render/textures';
+import { iconFrame, nanaFrame, type Icon, type Pose, type TailPose } from './sprites';
+
+// Nana, the beagle: an ambient mascot who lives on the board's floor. She is
+// only drawn, never simulated, and never takes input, so she can't get in
+// the way of a machine or of the player. Her whims use Math.random(), which
+// is fine: none of it touches the (deterministic) simulation.
+
+/** What Nana needs to know about the board each frame. */
+export interface NanaWorld {
+  /** What is on the board right now (the edit preview or the running machine). */
+  sim: Simulation;
+  running: boolean;
+  /** The pointer, in board coordinates, or null when it's off the board. */
+  pointer: { x: number; y: number } | null;
+  /** Seconds since the player last did anything. */
+  idle: number;
+  /** Fewer moving decorations: she stays put. */
+  still: boolean;
+}
+
+export interface Sprite {
+  image: HTMLCanvasElement;
+  /** Board coordinates of the sprite's bottom centre. */
+  x: number;
+  y: number;
+  /** Texels per sprite pixel. */
+  scale: number;
+}
+
+/** Nana is drawn with each of her pixels as 2×2 texels: big enough to notice, still crisp. */
+const SCALE = 2;
+const PX = SCALE / TEXELS;
+
+type State = 'walk' | 'sit' | 'sniff' | 'sleep' | 'watch' | 'dodge' | 'cheer';
+
+const FLOOR = 1;
+/** Half her width, in blocks: how close she can get to walls and parts. */
+const HALF = 1.5;
+/** How tall a gap she needs, in blocks. */
+const HEIGHT = 2;
+const WALK = 2.8;
+const TROT = 4.5;
+const HOP = 7;
+const FALL = 30;
+const SLEEPY_AFTER = 30;
+
+const rand = (a: number, b: number) => a + Math.random() * (b - a);
+
+export class Nana {
+  x: number;
+  private y = FLOOR;
+  private vy = 0;
+  private dir: 1 | -1 = 1;
+  private state: State = 'sit';
+  private stateTime = 0;
+  private stateLength = 2;
+  private target: number;
+  private speed = WALK;
+  private clock = 0;
+  private icon: { kind: Icon; until: number } | null = null;
+  /** Something the player just placed, to go and look at. */
+  private interest: number | null = null;
+  private segment: [number, number];
+  private segmentAge = Infinity;
+
+  constructor(
+    private readonly width: number,
+    sim: Simulation,
+  ) {
+    // Start in the roomiest stretch of floor, near its left end, saying hello.
+    const segs = freeFloor(sim, width);
+    const best = segs.sort((a, b) => b[1] - b[0] - (a[1] - a[0]))[0] ?? [2, width - 2];
+    this.segment = best;
+    this.x = Math.min(best[1], best[0] + 1.5);
+    this.target = this.x;
+    this.say('heart', 1.5);
+  }
+
+  /** What she's up to (for tests and debugging). */
+  get mood(): State {
+    return this.state;
+  }
+
+  /** The player put something down at x: go and have a look. */
+  notice(x: number): void {
+    if (this.state === 'sleep' || this.state === 'cheer') return;
+    this.interest = x;
+  }
+
+  /** The machine worked! */
+  cheer(): void {
+    this.go('cheer', 3);
+    this.say('heart', 3);
+  }
+
+  update(dt: number, w: NanaWorld): void {
+    dt = Math.min(dt, 0.1);
+    this.clock += dt;
+    this.stateTime += dt;
+    this.segmentAge += dt;
+    if (this.segmentAge > 0.25) {
+      this.segmentAge = 0;
+      this.segment = this.segmentAt(freeFloor(w.sim, this.width));
+    }
+    const [lo, hi] = this.segment;
+
+    // Hops (dodging, cheering) under her own little gravity.
+    if (this.y > FLOOR || this.vy > 0) {
+      this.vy -= FALL * dt;
+      this.y += this.vy * dt;
+      if (this.y <= FLOOR) {
+        this.y = FLOOR;
+        this.vy = 0;
+      }
+    }
+
+    if (w.still && this.state !== 'cheer') {
+      if (this.state !== 'sit' && this.state !== 'sleep') this.go('sit', Infinity);
+      if (w.idle > SLEEPY_AFTER) this.go('sleep', Infinity);
+      return;
+    }
+
+    if (this.state === 'cheer') {
+      if (this.y === FLOOR && this.stateTime < this.stateLength - 0.5) this.vy = HOP * 0.8;
+      if (this.stateTime > this.stateLength) this.go(w.running ? 'watch' : 'sit', rand(2, 4));
+      return;
+    }
+
+    if (w.running) this.whileRunning(w, lo, hi);
+    else this.whileBuilding(w, lo, hi);
+
+    if (this.state === 'walk' || this.state === 'dodge') {
+      const d = this.target - this.x;
+      if (Math.abs(d) < 0.05) {
+        if (this.state === 'walk') this.arrive(w);
+        else this.go(w.running ? 'watch' : 'sit', rand(2, 4));
+      } else {
+        this.dir = d > 0 ? 1 : -1;
+        this.x += Math.sign(d) * Math.min(Math.abs(d), this.speed * dt);
+      }
+    }
+    this.x = Math.max(lo, Math.min(hi, this.x));
+  }
+
+  private whileBuilding(w: NanaWorld, lo: number, hi: number): void {
+    if (w.idle > SLEEPY_AFTER && this.state !== 'sleep' && this.y === FLOOR) {
+      this.go('sleep', Infinity);
+      return;
+    }
+    if (this.state === 'sleep') {
+      if (w.idle < 1) {
+        this.go('sit', 2);
+        this.say('bang', 1);
+      } else if (!this.icon || this.icon.until < this.clock) {
+        this.say('z', 1.6);
+      }
+      return;
+    }
+    if (this.state === 'watch') this.go('sit', 1);
+
+    // Keep out of the player's way.
+    const p = w.pointer;
+    if (p && p.y < FLOOR + 3.5 && Math.abs(p.x - this.x) < 3) {
+      const away = p.x < this.x ? 1 : -1;
+      let to = this.x + away * rand(4, 6);
+      if (to < lo || to > hi) to = this.x - away * rand(4, 6);
+      this.walkTo(Math.max(lo, Math.min(hi, to)), TROT);
+      return;
+    }
+
+    if (this.interest !== null) {
+      const x = this.interest;
+      this.interest = null;
+      const side = x > this.x ? -1 : 1;
+      this.walkTo(Math.max(lo, Math.min(hi, x + side * 2.6)), WALK);
+      this.lookAt = x;
+      return;
+    }
+
+    if (this.state !== 'walk' && this.stateTime > this.stateLength) {
+      if (Math.random() < 0.3) {
+        this.go('sniff', rand(1.2, 2.2));
+      } else {
+        this.walkTo(rand(lo, hi), WALK);
+      }
+    }
+  }
+
+  private lookAt: number | null = null;
+
+  private whileRunning(w: NanaWorld, lo: number, hi: number): void {
+    if (this.state === 'sleep' || this.state === 'sit' || this.state === 'sniff') this.go('watch', Infinity);
+    if (this.state === 'walk') this.go('watch', Infinity);
+
+    // Watch the busiest thing on the board; hop clear of anything falling on her.
+    let busiest = 0.5;
+    for (let b = w.sim.world.getBodyList(); b; b = b.getNext()) {
+      if (!b.isDynamic() || w.sim.isRemoved(b)) continue;
+      const v = b.getLinearVelocity();
+      const pos = b.getPosition();
+      const speed = Math.hypot(v.x, v.y);
+      if (speed > busiest) {
+        busiest = speed;
+        if (Math.abs(pos.x - this.x) > 0.3) this.dir = pos.x > this.x ? 1 : -1;
+      }
+      const dx = pos.x - this.x;
+      const dy = pos.y - this.y;
+      if (this.state !== 'dodge' && Math.abs(dx) < 2.2 && dy > 0 && dy < 6 && v.y < -4) {
+        const away = dx > 0 ? -1 : 1;
+        let to = this.x + away * 3.5;
+        if (to < lo || to > hi) to = this.x - away * 3.5;
+        this.target = Math.max(lo, Math.min(hi, to));
+        this.speed = TROT * 1.5;
+        this.vy = HOP;
+        this.go('dodge', 1);
+        this.say('bang', 0.8);
+      }
+    }
+  }
+
+  private arrive(w: NanaWorld): void {
+    if (this.lookAt !== null) {
+      this.dir = this.lookAt > this.x ? 1 : -1;
+      this.lookAt = null;
+      this.go('sit', rand(3, 5));
+      this.say('what', 1.4);
+      return;
+    }
+    this.go(Math.random() < 0.4 && !w.running ? 'sniff' : 'sit', rand(2.5, 6));
+  }
+
+  private walkTo(x: number, speed: number): void {
+    this.target = x;
+    this.speed = speed;
+    this.go('walk', Infinity);
+  }
+
+  private go(state: State, length: number): void {
+    this.state = state;
+    this.stateTime = 0;
+    this.stateLength = length;
+  }
+
+  private say(kind: Icon, seconds: number): void {
+    this.icon = { kind, until: this.clock + seconds };
+  }
+
+  /** The free floor stretch she is on (or the nearest one, if something landed on her spot). */
+  private segmentAt(segs: [number, number][]): [number, number] {
+    if (!segs.length) return [this.x, this.x];
+    const inside = segs.find(([a, b]) => this.x >= a - 0.01 && this.x <= b + 0.01);
+    if (inside) return inside;
+    return segs.reduce((best, s) => (dist(s, this.x) < dist(best, this.x) ? s : best));
+  }
+
+  sprites(): Sprite[] {
+    let pose: Pose;
+    let tail: TailPose;
+    const excited = this.state === 'cheer' || this.state === 'watch' || this.state === 'dodge';
+    const wag = Math.floor(this.clock / (excited ? 0.09 : 0.2)) % 2 === 0;
+    switch (this.state) {
+      case 'walk':
+      case 'dodge':
+        pose = Math.floor(this.clock / 0.12) % 2 ? 'walkA' : 'walkB';
+        tail = wag ? 'up' : 'wag';
+        break;
+      case 'sniff':
+        pose = 'sniff';
+        tail = wag ? 'up' : 'wag';
+        break;
+      case 'sleep':
+        pose = 'lie';
+        tail = 'low';
+        break;
+      case 'cheer':
+        pose = this.y > FLOOR ? 'walkA' : 'stand';
+        tail = wag ? 'up' : 'wag';
+        break;
+      default:
+        pose = 'sit';
+        tail = excited && wag ? 'lowWag' : 'low';
+    }
+    const out: Sprite[] = [{ image: nanaFrame(pose, tail, this.dir), x: this.x, y: this.y - PX, scale: SCALE }];
+    if (this.icon && this.icon.until > this.clock) {
+      const bob = Math.floor(this.clock * 3) % 2 ? PX : 0;
+      const drift = this.icon.kind === 'z' ? ((this.icon.until - this.clock) % 1.6) * -0.4 : 0;
+      const high = pose === 'lie' ? 1.4 : pose === 'sit' ? 2.6 : 2.3;
+      out.push({ image: iconFrame(this.icon.kind), x: this.x + this.dir * 1.2, y: this.y + high + bob - drift, scale: SCALE });
+    }
+    return out;
+  }
+}
+
+function dist([a, b]: [number, number], x: number): number {
+  return x < a ? a - x : x > b ? x - b : 0;
+}
+
+/**
+ * The stretches of floor where she fits: the board's floor minus anything
+ * standing on it (walls, parts), as [left, right] ranges for her centre.
+ */
+export function freeFloor(sim: Simulation, width: number): [number, number][] {
+  const blocked: [number, number][] = [];
+  for (let b = sim.world.getBodyList(); b; b = b.getNext()) {
+    if (sim.isRemoved(b)) continue;
+    for (let f = b.getFixtureList(); f; f = f.getNext()) {
+      if (f.isSensor()) continue;
+      const a = f.getAABB(0);
+      // Only things in the band she walks through (just above the floor's top).
+      if (a.upperBound.y <= FLOOR + 0.05 || a.lowerBound.y >= FLOOR + HEIGHT) continue;
+      blocked.push([a.lowerBound.x - HALF, a.upperBound.x + HALF]);
+    }
+  }
+  blocked.sort((p, q) => p[0] - q[0]);
+  const free: [number, number][] = [];
+  let x = HALF;
+  for (const [a, b] of blocked) {
+    if (a > x + 0.2) free.push([x, a]);
+    x = Math.max(x, b);
+  }
+  if (width - HALF > x + 0.2) free.push([x, width - HALF]);
+  return free;
+}
