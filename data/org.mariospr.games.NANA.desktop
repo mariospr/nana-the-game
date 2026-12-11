@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=N.A.N.A.
+GenericName=Physics puzzle game
+Comment=Nifty Apparatus for Needless Automation: build silly chain-reaction machines
+Comment[es]=Nifty Apparatus for Needless Automation: construye máquinas de reacción en cadena disparatadas
+Exec=nana
+Icon=org.mariospr.games.NANA
+Terminal=false
+Categories=Game;LogicGame;
+Keywords=puzzle;physics;machine;contraption;chain reaction;
+StartupWMClass=org.mariospr.games.NANA

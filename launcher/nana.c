@@ -156,6 +156,10 @@ quit (void)
 int
 main (int argc, char **argv)
 {
+    /* WebKit uses a valid program name as the Wayland app id, which matches the .desktop file. */
+    g_set_prgname (NANA_APP_ID);
+    g_set_application_name ("N.A.N.A.");
+
     g_autoptr (GOptionContext) options = g_option_context_new ("- N.A.N.A. - Nifty Apparatus for Needless Automation");
     g_option_context_add_main_entries (options, option_entries, NULL);
     g_autoptr (GError) error = NULL;
@@ -190,11 +194,16 @@ main (int argc, char **argv)
         "enable-write-console-messages-to-stdout", opt_dev,
         NULL);
 
+    /* The game plays music and sounds: don't wait for a click to allow audio. */
+    WebKitWebsitePolicies *policies = webkit_website_policies_new_with_policies ("autoplay", WEBKIT_AUTOPLAY_ALLOW, NULL);
+
     WebKitWebView *web_view = WEBKIT_WEB_VIEW (g_object_new (WEBKIT_TYPE_WEB_VIEW,
         "web-context", context,
         "settings", settings,
+        "website-policies", policies,
         NULL));
     g_object_unref (settings);
+    g_object_unref (policies);
 
     /* Same colour as the game's backdrop, to avoid a white flash on start. */
     WebKitColor backdrop = { 0x1a / 255.0, 0x1c / 255.0, 0x2c / 255.0, 1.0 };

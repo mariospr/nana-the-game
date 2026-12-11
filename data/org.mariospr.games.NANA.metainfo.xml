@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.mariospr.games.NANA</id>
+  <name>N.A.N.A.</name>
+  <summary>Build silly chain-reaction machines</summary>
+  <developer id="org.mariospr">
+    <name>Mario Sanchez Prada</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      N.A.N.A. (Nifty Apparatus for Needless Automation) is a physics puzzle
+      game about contraptions. Each puzzle gives you a half-built machine and
+      a few parts: ramps, balls, seesaws, ropes and pulleys, gears and belts,
+      motors, fans, balloons, candles and more. Put them in the right places,
+      press Start, and watch the chain reaction do its job.
+    </p>
+    <ul>
+      <li>45 puzzles in five chapters, from gentle to grand</li>
+      <li>Free play with every part</li>
+      <li>A Workshop to make, test and share your own puzzles</li>
+      <li>Crisp pixel-art look, synthesized sound and music</li>
+      <li>Mouse, keyboard, touch and gamepad; English and Spanish</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">org.mariospr.games.NANA.desktop</launchable>
+  <categories>
+    <category>Game</category>
+    <category>LogicGame</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-11"/>
+  </releases>
+</component>
