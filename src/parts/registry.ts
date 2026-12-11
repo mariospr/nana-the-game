@@ -1,9 +1,11 @@
 import { BASIC_PARTS } from './basic';
+import { GADGET_PARTS } from './gadgets';
+import { MECHANICAL_PARTS } from './mechanical';
 import type { PartDef } from './types';
 
 export type { BodyTag, Material, PartDef } from './types';
 
-const PARTS: PartDef[] = [...BASIC_PARTS];
+const PARTS: PartDef[] = [...BASIC_PARTS, ...MECHANICAL_PARTS, ...GADGET_PARTS];
 
 const REGISTRY = new Map(PARTS.map((p) => [p.type, p]));
 
