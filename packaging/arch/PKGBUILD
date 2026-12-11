@@ -1,0 +1,38 @@
+# Arch Linux package for N.A.N.A., built from this repository's committed
+# state (git HEAD). Uses Arch's prebuilt wpewebkit (2.54 or later).
+#
+#   cd packaging/arch && makepkg -si
+
+pkgname=nana
+pkgver=0.1.0.r25.10f256b
+pkgrel=1
+pkgdesc='N.A.N.A. - Nifty Apparatus for Needless Automation: a physics puzzle game about chain-reaction machines'
+arch=('x86_64' 'aarch64')
+license=('MIT')
+depends=('wpewebkit>=2.54' 'glib2' 'gst-plugins-base' 'gst-plugins-good' 'hicolor-icon-theme')
+makedepends=('git' 'meson' 'ninja' 'nodejs' 'npm')
+source=("nana::git+file://$(realpath "${startdir:-.}/../..")")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd nana
+  printf '%s.r%s.%s' "$(node -p "require('./package.json').version")" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd nana
+  npm ci --no-audit --no-fund
+  npm run build
+  arch-meson . build
+  meson compile -C build
+}
+
+check() {
+  cd nana
+  npm test
+}
+
+package() {
+  cd nana
+  meson install -C build --destdir "$pkgdir"
+}
