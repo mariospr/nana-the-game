@@ -35,6 +35,7 @@ export function puzzleScene(level: Level): SceneDesc {
   return {
     ...structuredClone(level.scene),
     parts: level.scene.parts.map((p) => ({ ...p, fixed: true })),
+    links: (level.scene.links ?? []).map((l) => ({ ...l, fixed: true })),
   };
 }
 

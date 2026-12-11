@@ -1,4 +1,5 @@
 import { GoalTracker } from '../core/goals';
+import { linkBinKey } from '../core/links';
 import type { LinkDesc, PartDesc } from '../core/scene';
 import { Simulation, STEP } from '../core/sim';
 import { findInvalidParts } from '../editor/geometry';
@@ -15,10 +16,10 @@ export interface RunResult {
   sim: Simulation;
 }
 
-/** Problems with a set of player parts that make it an illegal solution. */
-function overBudget(level: Level, parts: PartDesc[]): string[] {
+/** Bin entries a set of player parts and links uses beyond what the bin allows. */
+function overBudget(level: Level, parts: PartDesc[], links: LinkDesc[]): string[] {
   const used = new Map<string, number>();
-  for (const p of parts) used.set(p.type, (used.get(p.type) ?? 0) + 1);
+  for (const key of [...parts.map((p) => p.type), ...links.map((l) => linkBinKey(l.kind))]) used.set(key, (used.get(key) ?? 0) + 1);
   return [...used].filter(([type, n]) => n > (level.bin[type] ?? 0)).map(([type]) => type);
 }
 
@@ -42,5 +43,5 @@ export function runLevel(
     onStep?.(sim);
     solved = tracker.update(sim);
   }
-  return { solved, time: tracker.solvedAt, invalid, overBudget: overBudget(level, parts), sim };
+  return { solved, time: tracker.solvedAt, invalid, overBudget: overBudget(level, parts, links), sim };
 }

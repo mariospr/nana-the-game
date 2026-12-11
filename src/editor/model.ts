@@ -1,4 +1,5 @@
-import { cloneScene, freshId, type PartDesc, type SceneDesc } from '../core/scene';
+import { findPort, LINK_ENDS, linkBinKey } from '../core/links';
+import { cloneScene, freshId, type LinkDesc, type LinkKind, type PartDesc, type PortRef, type SceneDesc } from '../core/scene';
 import { Simulation } from '../core/sim';
 import { getPart } from '../parts/registry';
 import { findInvalidParts } from './geometry';
@@ -61,9 +62,49 @@ export class EditorModel {
     return this.scene.parts.find((p) => p.id === id);
   }
 
+  link(id: string): LinkDesc | undefined {
+    return this.scene.links?.find((l) => l.id === id);
+  }
+
   canEdit(id: string): boolean {
-    const p = this.part(id);
+    const p = this.part(id) ?? this.link(id);
     return !!p && (!p.fixed || !!this.options.editFixed);
+  }
+
+  /** Whether a port already has a link attached. */
+  portInUse(ref: PortRef): boolean {
+    return (this.scene.links ?? []).some(
+      (l) => (l.a.part === ref.part && l.a.port === ref.port) || (l.b.part === ref.part && l.b.port === ref.port),
+    );
+  }
+
+  /**
+   * Whether a link of this kind may join these two ports: right kinds of
+   * port, different parts, both free, and one left in the bin.
+   */
+  canLink(kind: LinkKind, a: PortRef, b: PortRef): boolean {
+    if (a.part === b.part || this.portInUse(a) || this.portInUse(b)) return false;
+    if (!this.options.editFixed && this.remaining(linkBinKey(kind)) <= 0) return false;
+    const pa = findPort(this.scene, a);
+    const pb = findPort(this.scene, b);
+    if (!pa || !pb) return false;
+    if (kind === 'belt' && (pa.joint === undefined || pb.joint === undefined)) return false;
+    const [ka, kb] = LINK_ENDS[kind];
+    return (pa.kind === ka && pb.kind === kb) || (pa.kind === kb && pb.kind === ka);
+  }
+
+  /** Joins two ports with a rope, belt or wire from the bin. Returns its id. */
+  addLink(kind: LinkKind, a: PortRef, b: PortRef, via: string[] = []): string | null {
+    if (!this.canLink(kind, a, b)) return null;
+    const id = freshId(this.scene, kind);
+    const link: LinkDesc = { id, kind, a, b };
+    if (kind === 'rope' && via.length) link.via = via;
+    if (this.options.editFixed) link.fixed = true;
+    (this.scene.links ??= []).push(link);
+    this.takeFromBin(linkBinKey(kind));
+    this.selected = id;
+    this.rebuild();
+    return id;
   }
 
   remaining(type: string): number {
@@ -167,9 +208,22 @@ export class EditorModel {
   }
 
   remove(id: string): void {
+    const link = this.link(id);
+    if (link) {
+      if (!this.canEdit(id)) return;
+      this.scene.links = this.scene.links!.filter((l) => l !== link);
+      this.returnToBin(linkBinKey(link.kind));
+      if (this.selected === id) this.selected = null;
+      this.rebuild();
+      return;
+    }
     const i = this.scene.parts.findIndex((p) => p.id === id);
     if (i < 0 || !this.canEdit(id)) return;
     const [p] = this.scene.parts.splice(i, 1);
+    // Links attached to the part go back to the bin with it.
+    for (const l of this.scene.links ?? []) {
+      if (l.a.part === id || l.b.part === id || l.via?.includes(id)) this.returnToBin(linkBinKey(l.kind));
+    }
     this.scene.links = this.scene.links?.filter((l) => l.a.part !== id && l.b.part !== id && !l.via?.includes(id));
     this.returnToBin(p.type);
     if (this.selected === id) this.selected = null;
@@ -178,6 +232,7 @@ export class EditorModel {
 
   /** Removes every part the player placed, returning them to the bin. */
   clearPlayerParts(): void {
+    for (const l of [...(this.scene.links ?? [])]) if (!l.fixed) this.remove(l.id);
     for (const p of [...this.scene.parts]) if (!p.fixed) this.remove(p.id);
   }
 

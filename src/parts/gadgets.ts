@@ -5,8 +5,6 @@ import { GRAVITY, type Simulation } from '../core/sim';
 import { dynamicBody, fx, staticBody, tagBody, tagFixture } from './basic';
 import { angleOf, partToWorld, type FixtureTag, type PartDef } from './types';
 
-/** Seconds between two toggles of a switch (so one bump toggles once). */
-const SWITCH_COOLDOWN = 0.4;
 /** How far a fan blows, in blocks, and how hard. */
 const FAN_RANGE = 12;
 const FAN_FORCE = 40;
@@ -45,12 +43,12 @@ function blow(sim: Simulation, fan: { id: string; bodies: Body[] }, origin: Vec2
     const lat = Math.abs(rx * side.x + ry * side.y);
     if (d <= 0 || d > FAN_RANGE || lat > 0.8 + d * 0.08) return null;
     let blocked = false;
-    sim.world.rayCast(origin, p, (f, _pt, _n, fraction) => {
+    sim.world.rayCast(origin, p, (f) => {
       if (f.getBody().isStatic() && isSolid(f) && !fan.bodies.includes(f.getBody())) {
         blocked = true;
         return 0;
       }
-      return fraction === undefined ? -1 : -1;
+      return -1;
     });
     return blocked ? null : d;
   };
@@ -108,7 +106,8 @@ export const GADGET_PARTS: PartDef[] = [
     },
   },
   {
-    // A lever switch: anything bumping the lever flips it.
+    // A lever switch: the first thing to bump the lever flips it (once: a
+    // bouncing ball must not flip it back). Start it on to switch something off.
     type: 'switch',
     name: 'Switch',
     category: 'power',
@@ -125,16 +124,15 @@ export const GADGET_PARTS: PartDef[] = [
       body.createFixture(new Box(0.5, 0.25, Vec2(0, -0.25)), { friction: 0.5 });
       const lever = body.createFixture(new Box(0.3, 0.3, Vec2(0, 0.3)), { isSensor: true });
       tagFixture(lever, { hidden: true });
-      const state = { on: d.on ?? false, last: -Infinity };
+      const state = { on: d.on ?? false, flipped: false };
       return {
         bodies: [tagBody(body, d, 'steel')],
         state,
         behavior: {
-          onContact(sim, own, other) {
-            if (own !== lever || other.isSensor() || !other.getBody().isDynamic()) return;
-            if (sim.time - state.last < SWITCH_COOLDOWN) return;
+          onContact(_sim, own, other) {
+            if (own !== lever || state.flipped || other.isSensor() || !other.getBody().isDynamic()) return;
             state.on = !state.on;
-            state.last = sim.time;
+            state.flipped = true;
           },
         },
       };
@@ -178,14 +176,25 @@ export const GADGET_PARTS: PartDef[] = [
       const body = staticBody(world, d);
       body.createFixture(new Box(0.3, 0.7, Vec2(fx(d, -0.15), 0)), { friction: 0.5 });
       tagFixture(body.createFixture(new Box(0.2, 0.55, Vec2(fx(d, 0.3), 0)), { isSensor: true }), { hidden: true });
-      const state = { on: false };
+      const state = { on: false, reach: FAN_RANGE };
       return {
         bodies: [tagBody(body, d, 'steel')],
         state,
         behavior: {
           beforeStep(sim) {
             state.on = sim.powered.has(d.id);
-            if (state.on) blow(sim, { id: d.id, bodies: [body] }, worldOf(d, fx(d, 0.45), 0), forward(d));
+            if (!state.on) return;
+            const origin = worldOf(d, fx(d, 0.45), 0);
+            const dir = forward(d);
+            blow(sim, { id: d.id, bodies: [body] }, origin, dir);
+            // How far the wind gets before a wall, for drawing it.
+            state.reach = FAN_RANGE;
+            const end = Vec2(origin.x + dir.x * FAN_RANGE, origin.y + dir.y * FAN_RANGE);
+            sim.world.rayCast(origin, end, (f, _p, _n, fraction) => {
+              if (!f.getBody().isStatic() || f.isSensor() || f.getBody() === body) return -1;
+              state.reach = Math.min(state.reach, fraction * FAN_RANGE);
+              return fraction;
+            });
           },
         },
       };

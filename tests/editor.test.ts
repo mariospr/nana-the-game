@@ -99,3 +99,40 @@ describe('EditorModel', () => {
     expect(partAt(m.sim, 3, 8)).toBeNull();
   });
 });
+
+describe('EditorModel links', () => {
+  const rig = (): SceneDesc => ({
+    width: 20,
+    height: 12,
+    parts: [
+      { id: 'floor', type: 'wall.stone', x: 10, y: 0.5, w: 20, h: 1, fixed: true },
+      { id: 'hook', type: 'hook', x: 5, y: 9, fixed: true },
+      { id: 'outlet', type: 'outlet', x: 2, y: 3, fixed: true },
+    ],
+  });
+
+  it('joins compatible ports from the bin and gives links back with their parts', () => {
+    const m = new EditorModel(rig(), new Map([['crate', 1], ['link.rope', 1], ['link.wire', 1], ['fan', 1]]));
+    const crate = m.add('crate', 5, 5)!;
+    const fan = m.add('fan', 8, 2)!;
+    expect(m.canLink('rope', { part: 'hook', port: 'hook' }, { part: fan, port: 'plug' })).toBe(false);
+    expect(m.addLink('rope', { part: 'hook', port: 'hook' }, { part: crate, port: 'hook' })).not.toBeNull();
+    expect(m.remaining('link.rope')).toBe(0);
+    // A port takes one link only.
+    expect(m.canLink('wire', { part: fan, port: 'plug' }, { part: 'outlet', port: 'a' })).toBe(true);
+    m.addLink('wire', { part: fan, port: 'plug' }, { part: 'outlet', port: 'a' });
+    expect(m.portInUse({ part: 'outlet', port: 'a' })).toBe(true);
+    expect(m.sim.powered.has(fan)).toBe(true);
+    // Removing the crate returns its rope too.
+    m.remove(crate);
+    expect(m.remaining('link.rope')).toBe(1);
+    expect(m.scene.links!.map((l) => l.kind)).toEqual(['wire']);
+  });
+
+  it('only belts wheels that turn', () => {
+    const m = new EditorModel(rig(), new Map([['pulley', 1], ['gear', 1], ['link.belt', 1]]));
+    const pulley = m.add('pulley', 10, 8)!;
+    const gear = m.add('gear', 14, 6)!;
+    expect(m.canLink('belt', { part: pulley, port: 'wheel' }, { part: gear, port: 'wheel' })).toBe(false);
+  });
+});

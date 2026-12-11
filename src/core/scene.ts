@@ -39,6 +39,8 @@ export interface LinkDesc {
   b: PortRef;
   /** Pulley part ids a rope passes over, in order from a to b. */
   via?: string[];
+  /** Belongs to the puzzle and cannot be removed by the player. */
+  fixed?: boolean;
 }
 
 export interface SceneDesc {

@@ -17,7 +17,7 @@ describe('levels', () => {
         const ids = new Set(level.scene.parts.map((p) => p.id));
         expect(ids.size).toBe(level.scene.parts.length);
         for (const p of level.scene.parts) expect(hasPart(p.type), p.type).toBe(true);
-        for (const type of Object.keys(level.bin)) expect(hasPart(type), type).toBe(true);
+        for (const type of Object.keys(level.bin)) expect(hasPart(type) || /^link\.(rope|belt|wire)$/.test(type), type).toBe(true);
         for (const g of level.goals) {
           if (g.kind !== 'inZone' || g.part) expect(ids.has((g as { part: string }).part), `goal part ${JSON.stringify(g)}`).toBe(true);
         }
