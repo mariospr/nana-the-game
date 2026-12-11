@@ -22,16 +22,16 @@ static gboolean opt_fullscreen;
 static gboolean opt_dev;
 static char *opt_dir;
 static char *opt_url;
-static int opt_width = 1360;
-static int opt_height = 860;
+static int opt_width = 1520;
+static int opt_height = 880;
 
 static const GOptionEntry option_entries[] = {
     { "dir", 'd', 0, G_OPTION_ARG_FILENAME, &opt_dir, "Directory with the built game (default: " NANA_DATADIR ")", "DIR" },
     { "url", 'u', 0, G_OPTION_ARG_STRING, &opt_url, "Load this URL instead of the bundled game (development)", "URL" },
     { "fullscreen", 'f', 0, G_OPTION_ARG_NONE, &opt_fullscreen, "Start in fullscreen", NULL },
     { "dev", 0, 0, G_OPTION_ARG_NONE, &opt_dev, "Enable developer tools (inspector, reload, console to stdout)", NULL },
-    { "width", 0, 0, G_OPTION_ARG_INT, &opt_width, "Window width (default: 1360)", "PX" },
-    { "height", 0, 0, G_OPTION_ARG_INT, &opt_height, "Window height (default: 860)", "PX" },
+    { "width", 0, 0, G_OPTION_ARG_INT, &opt_width, "Window width (default: 1520)", "PX" },
+    { "height", 0, 0, G_OPTION_ARG_INT, &opt_height, "Window height (default: 880)", "PX" },
     { NULL }
 };
 
