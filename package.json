@@ -1,0 +1,19 @@
+{
+  "name": "nana",
+  "private": true,
+  "version": "0.1.0",
+  "description": "N.A.N.A. - Nifty Apparatus for Needless Automation",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "planck": "^1.5.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
