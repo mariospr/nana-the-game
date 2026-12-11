@@ -1,4 +1,4 @@
-import type { Body, Joint, Vec2Value, World } from 'planck';
+import type { Body, Contact, Fixture, Joint, Vec2Value, World } from 'planck';
 import type { PartDesc } from '../core/scene';
 import type { Simulation } from '../core/sim';
 
@@ -20,15 +20,17 @@ export type Material =
   | 'copper'
   | 'wax';
 
-export type Category = 'balls' | 'build' | 'motion' | 'power' | 'air' | 'fire';
+export type Category = 'balls' | 'build' | 'motion' | 'mech' | 'power' | 'air' | 'fire' | 'links';
 
 export const CATEGORY_NAMES: Record<Category, string> = {
   balls: 'Balls',
   build: 'Building',
   motion: 'Moving parts',
-  power: 'Power',
+  mech: 'Wheels & ropes',
+  power: 'Electricity',
   air: 'Air',
   fire: 'Fire & cutting',
+  links: 'Connectors',
 };
 
 /** Attached to every part body, so the renderer, goals and editor know what it is. */
@@ -43,9 +45,11 @@ export interface FixtureTag {
   material?: Material;
   /** Not drawn (e.g. sensors and helper fixtures). */
   hidden?: boolean;
+  /** Pops balloons on contact. */
+  sharp?: boolean;
 }
 
-export type PortKind = 'hook' | 'wheel' | 'plug' | 'socket';
+export type PortKind = 'hook' | 'wheel' | 'plug' | 'socket' | 'pulley';
 
 /** A connection point, in the part's local frame (before flip/rotation). */
 export interface PortDef {
@@ -53,6 +57,11 @@ export interface PortDef {
   kind: PortKind;
   x: number;
   y: number;
+  /** Index (in BuiltPart.bodies) of the body the port is attached to. Default 0. */
+  body?: number;
+  /** Wheels: radius, and index (in BuiltPart.joints) of the revolute joint the wheel turns on. */
+  radius?: number;
+  joint?: number;
 }
 
 export interface BuildContext {
@@ -67,6 +76,10 @@ export interface Behavior {
   beforeStep?(sim: Simulation): void;
   /** After the physics step: react to contacts, change state, ... */
   afterStep?(sim: Simulation): void;
+  /** A fixture of this part started touching another fixture (called during the step). */
+  onContact?(sim: Simulation, own: Fixture, other: Fixture, contact: Contact): void;
+  /** Called while two fixtures touch, before the solver runs (conveyor belts set tangent speed here). */
+  preSolve?(sim: Simulation, own: Fixture, other: Fixture, contact: Contact): void;
 }
 
 export interface BuiltPart {
@@ -92,6 +105,10 @@ export interface PartDef {
   flippable?: boolean;
   /** Connection points for ropes, belts and wires. */
   ports?(d: PartDesc): PortDef[];
+  /** Electricity: whether this part's sockets are live (given whether its own plug is powered). */
+  supplies?(part: { state: Record<string, number | boolean> }, plugPowered: boolean, sim: Simulation): boolean;
+  /** A pulley that ropes can run over (its 'pulley' port gives centre and radius). */
+  pulley?: boolean;
   build(ctx: BuildContext, d: PartDesc): BuiltPart;
 }
 

@@ -60,6 +60,8 @@ interface SolidSpec {
   density?: number;
   friction: number;
   restitution?: number;
+  /** Has a rope hook on top. */
+  hook?: boolean;
 }
 
 /** A plain rectangle: walls, girders, ramps, planks, crates. */
@@ -71,6 +73,7 @@ function solid(s: SolidSpec): PartDef {
     size: s.size,
     resize: s.resize,
     rotateStep: s.rotateStep,
+    ports: s.hook ? (d) => [{ name: 'hook', kind: 'hook', x: 0, y: (d.h ?? s.size.h) / 2 }] : undefined,
     build({ world }, d) {
       const { w, h } = sizeOf(def, d);
       const body = s.dynamic ? dynamicBody(world, d) : staticBody(world, d);
@@ -150,6 +153,7 @@ export const BASIC_PARTS: PartDef[] = [
     density: 1,
     friction: 0.6,
     restitution: 0.05,
+    hook: true,
   }),
   solid({
     type: 'domino',

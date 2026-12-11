@@ -1,6 +1,8 @@
-import { Body, Joint, World } from 'planck';
+import { Body, Joint, Vec2, World, type Contact, type Fixture } from 'planck';
 import { getPart } from '../parts/registry';
-import type { Behavior, PartDef } from '../parts/types';
+import type { Behavior, BodyTag, PartDef } from '../parts/types';
+import { buildLinks, burnRopes, type LinkInstance } from './links';
+import { solvePower } from './power';
 import type { PartDesc, SceneDesc } from './scene';
 
 /** Fixed simulation step. Never vary this at runtime: determinism depends on it. */
@@ -22,6 +24,20 @@ export interface PartInstance {
   state: Record<string, number | boolean>;
 }
 
+export interface Flame {
+  x: number;
+  y: number;
+}
+
+/** A short-lived visual effect (explosion flash, pop), drawn by the renderer. */
+export interface Effect {
+  kind: 'boom' | 'pop' | 'snip';
+  x: number;
+  y: number;
+  /** Simulation time it started. */
+  t: number;
+}
+
 /**
  * A running instance of a scene. Created fresh from the SceneDesc for every
  * run; there is no in-place reset, so a run can never leak state into the next.
@@ -32,6 +48,13 @@ export class Simulation {
   readonly ground: Body;
   /** Parts by id, in scene order. */
   readonly parts = new Map<string, PartInstance>();
+  /** Ropes, belts and wires by id. */
+  readonly links: Map<string, LinkInstance>;
+  /** Parts whose plug is powered this step. */
+  powered = new Set<string>();
+  /** Flames burning this step (rebuilt every step by the parts that burn). */
+  flames: Flame[] = [];
+  readonly effects: Effect[] = [];
   tick = 0;
   private readonly doomed = new Set<Body>();
   private readonly removed = new WeakSet<Body>();
@@ -53,6 +76,10 @@ export class Simulation {
         state: built.state ?? {},
       });
     }
+    this.links = buildLinks(this);
+    this.powered = solvePower(this);
+    this.world.on('begin-contact', (c) => this.dispatch(c, 'onContact'));
+    this.world.on('pre-solve', (c) => this.dispatch(c, 'preSolve'));
   }
 
   get time(): number {
@@ -60,12 +87,21 @@ export class Simulation {
   }
 
   step(): void {
+    this.powered = solvePower(this);
+    this.flames = [];
     for (const p of this.parts.values()) p.behavior?.beforeStep?.(this);
     this.world.step(STEP, VELOCITY_ITERATIONS, POSITION_ITERATIONS);
     for (const p of this.parts.values()) p.behavior?.afterStep?.(this);
+    burnRopes(this);
     this.cullOutOfBounds();
     this.flushRemovals();
     this.tick++;
+  }
+
+  /** The part a fixture belongs to. */
+  partOf(f: Fixture): PartInstance | undefined {
+    const tag = f.getBody().getUserData() as BodyTag | null;
+    return tag ? this.parts.get(tag.partId) : undefined;
   }
 
   /** Removes a body at the end of the current step (safe to call from callbacks). */
@@ -75,6 +111,43 @@ export class Simulation {
 
   isRemoved(body: Body): boolean {
     return this.removed.has(body) || this.doomed.has(body);
+  }
+
+  /** Removes a whole part (popped, exploded...) and cuts the links attached to it. */
+  destroyPart(id: string): void {
+    const part = this.parts.get(id);
+    if (!part || part.state.gone) return;
+    part.state.gone = true;
+    for (const b of part.bodies) this.removeBody(b);
+    for (const link of this.links.values()) {
+      if (link.a.part === part || link.b.part === part) this.cutLink(link.desc.id);
+    }
+  }
+
+  /** Cuts a rope (or breaks a belt or wire). */
+  cutLink(id: string): void {
+    const link = this.links.get(id);
+    if (!link || link.cut) return;
+    link.cut = true;
+    if (link.joint) {
+      this.world.destroyJoint(link.joint);
+      link.joint = null;
+    }
+  }
+
+  /** Pushes every dynamic body near (x, y) away, weaker with distance. */
+  explode(x: number, y: number, radius: number, impulse: number): void {
+    for (let b = this.world.getBodyList(); b; b = b.getNext()) {
+      if (!b.isDynamic() || this.isRemoved(b)) continue;
+      const p = b.getWorldCenter();
+      const dx = p.x - x;
+      const dy = p.y - y;
+      const d = Math.hypot(dx, dy);
+      if (d >= radius || d < 1e-6) continue;
+      const k = (impulse * (1 - d / radius)) / d;
+      b.applyLinearImpulse(Vec2(dx * k, dy * k), p, true);
+    }
+    this.effects.push({ kind: 'boom', x, y, t: this.time });
   }
 
   /** Positions and angles of every part body, in creation order (for tests and replays). */
@@ -87,6 +160,15 @@ export class Simulation {
       }
     }
     return out;
+  }
+
+  private dispatch(c: Contact, hook: 'onContact' | 'preSolve'): void {
+    const fa = c.getFixtureA();
+    const fb = c.getFixtureB();
+    const pa = this.partOf(fa);
+    const pb = this.partOf(fb);
+    pa?.behavior?.[hook]?.(this, fa, fb, c);
+    if (pb !== pa) pb?.behavior?.[hook]?.(this, fb, fa, c);
   }
 
   private cullOutOfBounds(): void {
@@ -102,6 +184,13 @@ export class Simulation {
   private flushRemovals(): void {
     if (this.doomed.size === 0) return;
     for (const b of this.doomed) {
+      // Joints attached to a removed body go with it; forget them in links too.
+      for (const link of this.links.values()) {
+        if (link.joint && (link.a.body === b || link.b.body === b)) {
+          link.joint = null;
+          link.cut = true;
+        }
+      }
       this.world.destroyBody(b);
       this.removed.add(b);
     }
