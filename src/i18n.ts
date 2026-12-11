@@ -74,6 +74,21 @@ const ES: Record<string, string> = {
   '{name}, {n} left': '{name}, quedan {n}',
   'All goals met in {t} s. Use Test to play it as a player.': 'Objetivos cumplidos en {t} s. Usa Probar para jugarlo como un jugador.',
 
+  // Touch controls
+  'Zoom in': 'Acercar',
+  'Zoom out': 'Alejar',
+  'Whole board': 'Todo el tablero',
+  Remove: 'Quitar',
+  'Rotate left': 'Girar a la izquierda',
+  'Rotate right': 'Girar a la derecha',
+  Flip: 'Dar la vuelta',
+  Bigger: 'Más grande',
+  Smaller: 'Más pequeño',
+  'Turn your phone sideways': 'Gira el móvil',
+  'N.A.N.A. is played in landscape: the whole board fits, and there is room for your fingers.':
+    'N.A.N.A. se juega en horizontal: así cabe todo el tablero y hay sitio para tus dedos.',
+  'Play anyway': 'Jugar igualmente',
+
   // Editor
   'Test ▶': 'Probar ▶',
   'Play this puzzle as a player would': 'Juega este puzle como lo haría un jugador',

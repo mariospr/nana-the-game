@@ -13,6 +13,7 @@ import { PlayScreen } from './ui/play';
 import { LevelsScreen, levelLabel, TitleScreen, type Screen } from './ui/screens';
 import { saveCustomLevel, type CustomLevel } from './ui/custom';
 import { saveAttempt, type Attempt } from './ui/storage';
+import { h } from './ui/dom';
 import { startGamepadCursor } from './ui/gamepad';
 import { SettingsScreen } from './ui/settings-screen';
 import { WorkshopScreen } from './ui/workshop';
@@ -27,6 +28,22 @@ const wake = () => {
 window.addEventListener('pointerdown', wake);
 window.addEventListener('keydown', wake);
 startGamepadCursor();
+
+// Phones held upright get a gentle suggestion to turn sideways (dismissable).
+document.body.append(
+  h(
+    'div',
+    { class: 'rotate-hint', role: 'dialog', 'aria-label': t('Turn your phone sideways') },
+    h(
+      'div',
+      {},
+      h('div', { class: 'phone', 'aria-hidden': 'true' }),
+      h('h2', {}, t('Turn your phone sideways')),
+      h('p', {}, t('N.A.N.A. is played in landscape: the whole board fits, and there is room for your fingers.')),
+      h('button', { type: 'button', onclick: () => document.body.classList.add('portrait-ok') }, t('Play anyway')),
+    ),
+  ),
+);
 document.addEventListener('click', (e) => {
   if ((e.target as Element | null)?.closest?.('button:not(.bin-item)')) sfx.click();
 });

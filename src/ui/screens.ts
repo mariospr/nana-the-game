@@ -49,6 +49,22 @@ export class TitleScreen implements Screen {
           h('button', { type: 'button', class: 'big', onclick: () => actions.freePlay() }, t('Free play')),
           h('button', { type: 'button', class: 'big', onclick: () => actions.workshop() }, t('Workshop')),
           h('button', { type: 'button', class: 'big', onclick: () => actions.settings() }, t('Settings')),
+          matchMedia('(pointer: coarse)').matches && document.fullscreenEnabled
+            ? h(
+                'button',
+                {
+                  type: 'button',
+                  class: 'big',
+                  onclick: () => {
+                    void document.documentElement
+                      .requestFullscreen()
+                      .then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.('landscape'))
+                      .catch(() => {});
+                  },
+                },
+                t('Fullscreen'),
+              )
+            : null,
         ),
       ),
     );

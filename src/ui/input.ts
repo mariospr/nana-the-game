@@ -22,6 +22,8 @@ type Drag =
   | { kind: 'move'; id: string; dx: number; dy: number; isNew: boolean; moved: boolean }
   | { kind: 'resize'; id: string; axis: Axis; ax: number; ay: number; ux: number; uy: number }
   | { kind: 'zone-move'; zone: Zone; dx: number; dy: number }
+  /** Dragging the (zoomed-in) view around. */
+  | { kind: 'pan'; x: number; y: number }
   | { kind: 'zone-size'; zone: Zone };
 
 /** Level editor: goal zones that can be dragged and resized on the board. */
@@ -33,11 +35,17 @@ export interface ZoneHost {
 /** Smallest goal zone, in blocks. */
 const MIN_ZONE = 0.5;
 
-/** Handle grab radius, in blocks. */
+/** Grab distances, in blocks, with a minimum in screen pixels so fingers can hit them too. */
 const HANDLE_RADIUS = 0.45;
-/** How close a click must be to a port or a link to pick it, in blocks. */
 const PORT_RADIUS = 0.6;
 const LINK_PICK = 0.3;
+const PART_PICK = 0.25;
+const MIN_HANDLE_PX = 22;
+const MIN_PORT_PX = 22;
+const MIN_LINK_PX = 14;
+const MIN_PART_PX = 14;
+/** Zoom step for the mouse wheel. */
+const WHEEL_ZOOM = 1.15;
 
 interface LinkTool {
   kind: LinkKind;
@@ -58,6 +66,11 @@ export class BoardInput {
   private drag: Drag = { kind: 'none' };
   private tool: LinkTool | null = null;
   private pointer = { x: 0, y: 0 };
+  /** Fingers on the board, for pinch-zoom (client coordinates). */
+  private readonly touches = new Map<number, { x: number; y: number }>();
+  private pinch: { dist: number; mx: number; my: number } | null = null;
+  /** A finger left over from a pinch: ignored until it lifts. */
+  private ignored = new Set<number>();
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -91,6 +104,11 @@ export class BoardInput {
     if (def.resize?.w) out.push({ ...partToWorld({ ...p, flip: false }, { x: w / 2, y: 0 }), axis: 'w' });
     if (def.resize?.h) out.push({ ...partToWorld({ ...p, flip: false }, { x: 0, y: h / 2 }), axis: 'h' });
     return out;
+  }
+
+  /** A distance in blocks that is at least `px` screen pixels. */
+  private reach(blocks: number, px: number): number {
+    return Math.max(blocks, px / Math.max(1, this.renderer.blockSize));
   }
 
   /** Resize handles of goal zones (top-right corners), in the level editor. */
@@ -158,7 +176,7 @@ export class BoardInput {
     const hit = this.portMarkers()
       .filter((mk) => mk.active)
       .map((mk) => ({ mk, d: Math.hypot(mk.x - b.x, mk.y - b.y) }))
-      .filter((c) => c.d < PORT_RADIUS)
+      .filter((c) => c.d < this.reach(PORT_RADIUS, MIN_PORT_PX))
       .sort((p, q) => p.d - q.d)[0]?.mk;
     if (!hit) return;
     if (!t.from) {
@@ -188,12 +206,14 @@ export class BoardInput {
     this.onPointerMove(e);
   }
 
-  /** Keyboard alternative to dragging from the bin: drop the part mid-board. */
+  /** Tap or keyboard alternative to dragging from the bin: drop the part in the middle of the view. */
   addAtCentre(type: string): void {
     if (!this.enabled()) return;
     const m = this.model();
+    const r = this.canvas.getBoundingClientRect();
+    const c = this.renderer.toBoard(r.left + r.width / 2, r.top + r.height / 2);
     m.checkpoint();
-    if (!m.add(type, m.scene.width / 2, m.scene.height / 2)) m.cancelCheckpoint();
+    if (!m.add(type, c.x, c.y)) m.cancelCheckpoint();
     else sfx.place();
     this.canvas.focus();
   }
@@ -293,7 +313,20 @@ export class BoardInput {
   }
 
   private onPointerDown(e: PointerEvent): void {
-    if (!this.enabled()) return;
+    // Two fingers: pinch to zoom and pan (also while the machine runs).
+    if (e.pointerType === 'touch') {
+      this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.touches.size === 2) {
+        this.startPinch();
+        e.preventDefault();
+        return;
+      }
+      if (this.touches.size > 2) return;
+    }
+    if (!this.enabled()) {
+      if (this.renderer.zoomed && e.button === 0) this.drag = { kind: 'pan', x: e.clientX, y: e.clientY };
+      return;
+    }
     if (this.tool && e.button === 2) {
       this.cancelLink();
       return;
@@ -308,7 +341,8 @@ export class BoardInput {
       return;
     }
 
-    const handle = this.handles().find((hd) => Math.hypot(hd.x - b.x, hd.y - b.y) < HANDLE_RADIUS);
+    const grab = this.reach(HANDLE_RADIUS, MIN_HANDLE_PX);
+    const handle = this.handles().find((hd) => Math.hypot(hd.x - b.x, hd.y - b.y) < grab);
     if (handle && m.selected) {
       const p = m.part(m.selected)!;
       const { w, h } = sizeOf(getPart(p.type), p);
@@ -322,14 +356,14 @@ export class BoardInput {
     }
 
     const zones = this.zoneHost?.zones() ?? [];
-    const corner = zones.find((z) => Math.hypot(z.x + z.w - b.x, z.y + z.h - b.y) < HANDLE_RADIUS);
+    const corner = zones.find((z) => Math.hypot(z.x + z.w - b.x, z.y + z.h - b.y) < grab);
     if (corner) {
       this.drag = { kind: 'zone-size', zone: corner };
       e.preventDefault();
       return;
     }
 
-    const id = partAt(m.sim, b.x, b.y);
+    const id = partAt(m.sim, b.x, b.y, undefined, this.reach(PART_PICK, MIN_PART_PX));
     const zone = zones.find((z) => b.x >= z.x && b.x <= z.x + z.w && b.y >= z.y && b.y <= z.y + z.h);
     if (zone && !id) {
       m.select(null);
@@ -350,19 +384,36 @@ export class BoardInput {
         .filter((l) => m.canEdit(l.desc.id))
         .map((l) => ({ id: l.desc.id, d: distToLink(l, b.x, b.y) }))
         .sort((p, q) => p.d - q.d)[0];
-      m.select(link && link.d < LINK_PICK ? link.id : null);
+      const picked = link && link.d < this.reach(LINK_PICK, MIN_LINK_PX);
+      m.select(picked ? link.id : null);
+      // Nothing there: when zoomed in, dragging empty board moves the view.
+      if (!picked && this.renderer.zoomed) this.drag = { kind: 'pan', x: e.clientX, y: e.clientY };
     }
   }
 
   private onPointerMove(e: PointerEvent): void {
+    if (this.touches.has(e.pointerId)) this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.pinch) {
+      this.movePinch();
+      return;
+    }
+    if (this.ignored.has(e.pointerId)) return;
     this.pointer = this.renderer.toBoard(e.clientX, e.clientY);
     const d = this.drag;
+    if (d.kind === 'pan') {
+      this.renderer.panBy(e.clientX - d.x, e.clientY - d.y);
+      d.x = e.clientX;
+      d.y = e.clientY;
+      return;
+    }
     if (d.kind === 'none') return;
     const m = this.model();
     const b = this.renderer.toBoard(e.clientX, e.clientY);
     switch (d.kind) {
       case 'pending': {
-        if (!this.overBoard(b)) return;
+        // Only once the pointer is really over the board (on small screens the bin
+        // drawer lies on top of it).
+        if (!this.overBoard(b) || document.elementFromPoint(e.clientX, e.clientY) !== this.canvas) return;
         const id = m.add(d.type, b.x, b.y);
         this.drag = id ? { kind: 'move', id, dx: 0, dy: 0, isNew: true, moved: true } : { kind: 'none' };
         if (id) sfx.pick();
@@ -405,11 +456,23 @@ export class BoardInput {
   }
 
   private onPointerUp(e: PointerEvent): void {
+    this.touches.delete(e.pointerId);
+    if (this.pinch) {
+      // The other finger stays down but must not start anything.
+      if (this.touches.size < 2) {
+        this.pinch = null;
+        for (const id of this.touches.keys()) this.ignored.add(id);
+      }
+      return;
+    }
+    if (this.ignored.delete(e.pointerId)) return;
     const d = this.drag;
     this.drag = { kind: 'none' };
     const m = this.model();
     if (d.kind === 'pending') {
       m.cancelCheckpoint();
+      // Released over the bin without ever reaching the board: a tap. Add the part mid-view.
+      if (this.dropTarget().contains(document.elementFromPoint(e.clientX, e.clientY))) this.addAtCentre(d.type);
     } else if (d.kind === 'move') {
       const overBin = this.dropTarget().contains(document.elementFromPoint(e.clientX, e.clientY));
       if (overBin || (d.isNew && !this.overBoard(this.renderer.toBoard(e.clientX, e.clientY)))) {
@@ -422,11 +485,37 @@ export class BoardInput {
     }
   }
 
+  private startPinch(): void {
+    // A second finger turns whatever the first one was doing into a pinch.
+    const d = this.drag;
+    if (d.kind === 'pending') this.model().cancelCheckpoint();
+    this.drag = { kind: 'none' };
+    const [a, b] = [...this.touches.values()];
+    this.pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+  }
+
+  private movePinch(): void {
+    const p = this.pinch!;
+    const [a, b] = [...this.touches.values()];
+    if (!a || !b) return;
+    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2;
+    this.renderer.panBy(mx - p.mx, my - p.my);
+    if (p.dist > 10) this.renderer.zoomAt(dist / p.dist, mx, my);
+    this.pinch = { dist, mx, my };
+  }
+
   private onWheel(e: WheelEvent): void {
-    if (!this.enabled()) return;
     const m = this.model();
-    if (!m.selected || !m.canEdit(m.selected)) return;
+    const rotating = this.enabled() && !!m.selected && m.canEdit(m.selected) && !m.link(m.selected);
     e.preventDefault();
+    if (!rotating) {
+      // No part to rotate: the wheel zooms.
+      this.renderer.zoomAt(e.deltaY < 0 ? WHEEL_ZOOM : 1 / WHEEL_ZOOM, e.clientX, e.clientY);
+      return;
+    }
+    if (!m.selected) return;
     m.checkpoint();
     m.rotate(m.selected, e.deltaY > 0 ? -1 : 1);
     sfx.rotate();
@@ -444,15 +533,17 @@ export class BoardInput {
     const m = this.model();
     const b = this.renderer.toBoard(e.clientX, e.clientY);
     if (this.tool) {
-      const over = this.portMarkers().some((mk) => mk.active && Math.hypot(mk.x - b.x, mk.y - b.y) < PORT_RADIUS);
+      const reach = this.reach(PORT_RADIUS, MIN_PORT_PX);
+      const over = this.portMarkers().some((mk) => mk.active && Math.hypot(mk.x - b.x, mk.y - b.y) < reach);
       this.canvas.style.cursor = over ? 'pointer' : 'crosshair';
       return;
     }
-    if ([...this.handles(), ...this.zoneHandles()].some((hd) => Math.hypot(hd.x - b.x, hd.y - b.y) < HANDLE_RADIUS)) {
+    const grab = this.reach(HANDLE_RADIUS, MIN_HANDLE_PX);
+    if ([...this.handles(), ...this.zoneHandles()].some((hd) => Math.hypot(hd.x - b.x, hd.y - b.y) < grab)) {
       this.canvas.style.cursor = 'ew-resize';
       return;
     }
-    const id = partAt(m.sim, b.x, b.y);
+    const id = partAt(m.sim, b.x, b.y, undefined, this.reach(PART_PICK, MIN_PART_PX));
     this.canvas.style.cursor = id ? (m.canEdit(id) ? 'grab' : 'not-allowed') : 'default';
   }
 

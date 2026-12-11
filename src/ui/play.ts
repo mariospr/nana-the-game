@@ -101,6 +101,9 @@ export class PlayScreen {
   private lastTime = 0;
   private frameHandle = 0;
   private modalOpen = false;
+  private readonly partActions: HTMLElement;
+  private partCount = 0;
+  private closeDrawerWhenLeft = false;
   /** Nana, the beagle (unless switched off in Settings). */
   private nana: Nana | null = null;
   private pointer: { x: number; y: number } | null = null;
@@ -124,11 +127,30 @@ export class PlayScreen {
       help: h('footer', { id: 'help' }),
     };
     this.bin = new PartsBin(() => this.model, {
-      onDragStart: (type, e) => this.input.startNew(type, e),
+      onDragStart: (type, e) => {
+        this.input.startNew(type, e);
+        this.closeDrawerWhenLeft = true;
+      },
       onActivate: (type) => this.input.addAtCentre(type),
-      onLinkTool: (kind) => this.input.startLink(kind),
+      onLinkTool: (kind) => {
+        this.input.startLink(kind);
+        this.setDrawer(false);
+      },
     });
-    this.stage = h('main', { id: 'stage' }, this.canvas);
+    const viewButton = (label: string, title: string, fn: () => void) => h('button', { type: 'button', title, 'aria-label': title, onclick: fn }, label);
+    const zoomBy = (f: number) => {
+      const r = this.canvas.getBoundingClientRect();
+      this.renderer.zoomAt(f, r.left + r.width / 2, r.top + r.height / 2);
+    };
+    const viewControls = h(
+      'div',
+      { class: 'view-controls' },
+      viewButton('+', t('Zoom in'), () => zoomBy(1.5)),
+      viewButton('−', t('Zoom out'), () => zoomBy(1 / 1.5)),
+      viewButton('▢', t('Whole board'), () => this.renderer.resetView()),
+    );
+    this.partActions = h('div', { class: 'part-actions', hidden: true });
+    this.stage = h('main', { id: 'stage' }, this.canvas, viewControls, this.partActions);
     const level = this.level;
     let side: HTMLElement = this.bin.element;
     if (this.editing) {
@@ -168,7 +190,14 @@ export class PlayScreen {
           h('b', {}, 'N.A.N.A.'),
           h('span', {}, options.label ? `${options.label} · ${options.title}` : options.title),
         ),
-        level && !this.editing ? h('div', { id: 'goal', role: 'note', title: levelText(level, 'goal') }, h('b', {}, t('Goal: ')), levelText(level, 'goal')) : null,
+        level && !this.editing
+          ? h(
+              'div',
+              { id: 'goal', role: 'note', title: levelText(level, 'goal'), onclick: () => toast(this.stage, levelText(level, 'goal')) },
+              h('b', {}, t('Goal: ')),
+              levelText(level, 'goal'),
+            )
+          : null,
         h(
           'div',
           { id: 'controls' },
@@ -177,6 +206,7 @@ export class PlayScreen {
           this.ui.undo,
           this.ui.redo,
           this.editing ? null : this.ui.clear,
+          h('button', { type: 'button', class: 'drawer-toggle', onclick: () => this.setDrawer(!this.element.classList.contains('drawer-open')) }, t('Parts')),
           this.ui.run,
           this.ui.status,
         ),
@@ -197,6 +227,9 @@ export class PlayScreen {
 
     this.cleanup.push(
       this.model.onChange(() => {
+        // A part arrived on the board (dragged or tapped in): out of the way, drawer.
+        if (this.model.scene.parts.length > this.partCount) this.setDrawer(false);
+        this.partCount = this.model.scene.parts.length;
         this.noticeSelection();
         this.updateUi();
         if (this.editing) this.levelChanged();
@@ -204,6 +237,20 @@ export class PlayScreen {
       }),
     );
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    this.partCount = this.model.scene.parts.length;
+    const leaveDrawer = (e: PointerEvent) => {
+      if (!this.closeDrawerWhenLeft) return;
+      const over = document.elementFromPoint(e.clientX, e.clientY);
+      if (over && !side.contains(over)) {
+        this.closeDrawerWhenLeft = false;
+        this.setDrawer(false);
+      }
+    };
+    const stopLeaving = () => (this.closeDrawerWhenLeft = false);
+    window.addEventListener('pointermove', leaveDrawer);
+    window.addEventListener('pointerup', stopLeaving);
+    this.cleanup.push(() => window.removeEventListener('pointermove', leaveDrawer));
+    this.cleanup.push(() => window.removeEventListener('pointerup', stopLeaving));
     this.canvas.addEventListener('pointermove', (e) => (this.pointer = this.renderer.toBoard(e.clientX, e.clientY)));
     this.canvas.addEventListener('pointerleave', () => (this.pointer = null));
     const active = () => (this.lastActivity = performance.now());
@@ -387,6 +434,60 @@ export class PlayScreen {
     this.bin.render();
     this.panel?.render();
     this.ui.help.textContent = this.helpText();
+    this.renderPartActions();
+  }
+
+  /** Small screens: the bin slides in over the board. */
+  private setDrawer(open: boolean): void {
+    this.element.classList.toggle('drawer-open', open);
+  }
+
+  /** Buttons for the selected part: the touch (and mouse) way to do what keys do. */
+  private renderPartActions(): void {
+    const bar = this.partActions;
+    while (bar.firstChild) bar.firstChild.remove();
+    const id = this.model.selected;
+    if (!id || this.running || !this.model.canEdit(id)) {
+      bar.hidden = true;
+      return;
+    }
+    const m = this.model;
+    const act = (label: string, title: string, fn: () => void, sound: () => void = sfx.rotate) =>
+      h(
+        'button',
+        {
+          type: 'button',
+          title,
+          'aria-label': title,
+          onclick: () => {
+            m.checkpoint();
+            fn();
+            sound();
+          },
+        },
+        label,
+      );
+    const remove = act('✕', t('Remove'), () => m.remove(id), sfx.remove);
+    const p = m.part(id);
+    if (!p) {
+      bar.replaceChildren(remove);
+      bar.hidden = false;
+      return;
+    }
+    const def = getPart(p.type);
+    const axis = def.resize?.w ? 'w' : def.resize?.h ? 'h' : null;
+    const size = (dir: 1 | -1) => () => axis && m.resize(id, axis, (p[axis] ?? def.size?.[axis] ?? 1) + dir * 0.5);
+    bar.append(
+      ...[
+        def.rotateStep ? act('↺', t('Rotate left'), () => m.rotate(id, 1)) : null,
+        def.rotateStep ? act('↻', t('Rotate right'), () => m.rotate(id, -1)) : null,
+        def.flippable ? act('⇆', t('Flip'), () => m.flip(id)) : null,
+        axis ? act('+', t('Bigger'), size(1)) : null,
+        axis ? act('−', t('Smaller'), size(-1)) : null,
+        remove,
+      ].filter((b): b is HTMLButtonElement => !!b),
+    );
+    bar.hidden = false;
   }
 
   private helpText(): string {
