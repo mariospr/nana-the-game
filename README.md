@@ -12,6 +12,17 @@ ropes, gears, motors, fans, balloons or dynamite, press **Start**, and watch.
 It runs in any modern browser, and natively on Linux through a small
 launcher built on WPE WebKit.
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/desktop-building.png" width="49%" alt="Building a machine on desktop while Nana trots over to inspect a new ramp">
+  <img src="docs/screenshots/desktop-grand-finale.png" width="49%" alt="The grand finale machine running on desktop">
+</p>
+<p>
+  <img src="docs/screenshots/phone-building.png" width="49%" alt="Building a machine on a phone held upright, with Nana on the floor">
+  <img src="docs/screenshots/phone-grand-finale.png" width="49%" alt="The grand finale machine running on a phone">
+</p>
+
 ## Controls
 
 | | Keyboard / mouse | Gamepad |
