@@ -5,7 +5,9 @@ import type { Level } from './levels/types';
 import { allParts } from './parts/registry';
 import { PlayScreen } from './ui/play';
 import { LevelsScreen, levelLabel, TitleScreen, type Screen } from './ui/screens';
-import { saveAttempt } from './ui/storage';
+import { saveCustomLevel, type CustomLevel } from './ui/custom';
+import { saveAttempt, type Attempt } from './ui/storage';
+import { WorkshopScreen } from './ui/workshop';
 
 const root = document.getElementById('app')!;
 const params = new URLSearchParams(location.search);
@@ -23,7 +25,7 @@ function show(screen: Screen): void {
 }
 
 function title(): void {
-  show(new TitleScreen({ puzzles: levels, freePlay: () => freePlay() }));
+  show(new TitleScreen({ puzzles: levels, freePlay: () => freePlay(), workshop }));
 }
 
 function levels(): void {
@@ -33,6 +35,39 @@ function levels(): void {
 function freePlay(scene = demoScene): void {
   const bin = new Map([...allParts().map((p) => p.type), 'link.rope', 'link.belt', 'link.wire'].map((t) => [t, Infinity]));
   show(new PlayScreen({ title: 'Free play', scene, bin, onExit: title }));
+}
+
+function workshop(): void {
+  show(new WorkshopScreen({ back: title, edit: editLevel, play: (l) => playCustom(l, workshop) }));
+}
+
+function editLevel(level: CustomLevel): void {
+  show(
+    new PlayScreen({
+      title: `Editing · ${level.title}`,
+      level,
+      onExit: workshop,
+      edit: { onChange: () => saveCustomLevel(level), onTest: () => playCustom(level, () => editLevel(level)) },
+    }),
+  );
+}
+
+/** Plays a Workshop puzzle; solving it proves it can be solved and keeps the machine as its solution. */
+function playCustom(level: CustomLevel, back: () => void): void {
+  saveCustomLevel(level);
+  show(
+    new PlayScreen({
+      title: level.title,
+      label: 'Workshop',
+      level,
+      onExit: back,
+      onSolved: (machine: Attempt) => {
+        level.solution = machine;
+        level.verified = true;
+        saveCustomLevel(level);
+      },
+    }),
+  );
 }
 
 function play(level: Level): void {

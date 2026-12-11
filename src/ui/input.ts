@@ -1,3 +1,4 @@
+import type { Zone } from '../core/goals';
 import { distToLink, LINK_ENDS } from '../core/links';
 import type { LinkKind, PortRef } from '../core/scene';
 import { partAt } from '../editor/geometry';
@@ -18,7 +19,18 @@ type Drag =
   /** A part from the bin that hasn't entered the board yet. */
   | { kind: 'pending'; type: string }
   | { kind: 'move'; id: string; dx: number; dy: number; isNew: boolean; moved: boolean }
-  | { kind: 'resize'; id: string; axis: Axis; ax: number; ay: number; ux: number; uy: number };
+  | { kind: 'resize'; id: string; axis: Axis; ax: number; ay: number; ux: number; uy: number }
+  | { kind: 'zone-move'; zone: Zone; dx: number; dy: number }
+  | { kind: 'zone-size'; zone: Zone };
+
+/** Level editor: goal zones that can be dragged and resized on the board. */
+export interface ZoneHost {
+  zones(): Zone[];
+  changed(): void;
+}
+
+/** Smallest goal zone, in blocks. */
+const MIN_ZONE = 0.5;
 
 /** Handle grab radius, in blocks. */
 const HANDLE_RADIUS = 0.45;
@@ -55,6 +67,8 @@ export class BoardInput {
     private readonly dropTarget: () => HTMLElement,
     /** Called when the link tool's state changes (for the help text). */
     private readonly toolChanged: () => void = () => {},
+    /** Level editor only: editable goal zones. */
+    private readonly zoneHost?: ZoneHost,
   ) {
     canvas.addEventListener('pointerdown', (e) => this.onPointerDown(e));
     window.addEventListener('pointermove', (e) => this.onPointerMove(e));
@@ -76,6 +90,11 @@ export class BoardInput {
     if (def.resize?.w) out.push({ ...partToWorld({ ...p, flip: false }, { x: w / 2, y: 0 }), axis: 'w' });
     if (def.resize?.h) out.push({ ...partToWorld({ ...p, flip: false }, { x: 0, y: h / 2 }), axis: 'h' });
     return out;
+  }
+
+  /** Resize handles of goal zones (top-right corners), in the level editor. */
+  zoneHandles(): Handle[] {
+    return (this.zoneHost?.zones() ?? []).map((z) => ({ x: z.x + z.w, y: z.y + z.h }));
   }
 
   /** The connector tool in use, if any. */
@@ -291,7 +310,22 @@ export class BoardInput {
       return;
     }
 
+    const zones = this.zoneHost?.zones() ?? [];
+    const corner = zones.find((z) => Math.hypot(z.x + z.w - b.x, z.y + z.h - b.y) < HANDLE_RADIUS);
+    if (corner) {
+      this.drag = { kind: 'zone-size', zone: corner };
+      e.preventDefault();
+      return;
+    }
+
     const id = partAt(m.sim, b.x, b.y);
+    const zone = zones.find((z) => b.x >= z.x && b.x <= z.x + z.w && b.y >= z.y && b.y <= z.y + z.h);
+    if (zone && !id) {
+      m.select(null);
+      this.drag = { kind: 'zone-move', zone, dx: zone.x - b.x, dy: zone.y - b.y };
+      e.preventDefault();
+      return;
+    }
     if (id && m.canEdit(id)) {
       const p = m.part(id)!;
       m.select(id);
@@ -332,6 +366,20 @@ export class BoardInput {
         }
         return;
       }
+      case 'zone-move': {
+        const s = m.scene;
+        d.zone.x = Math.min(s.width - d.zone.w, Math.max(0, snap(b.x + d.dx)));
+        d.zone.y = Math.min(s.height - d.zone.h, Math.max(0, snap(b.y + d.dy)));
+        this.zoneHost?.changed();
+        return;
+      }
+      case 'zone-size': {
+        const s = m.scene;
+        d.zone.w = Math.max(MIN_ZONE, Math.min(s.width - d.zone.x, snap(b.x - d.zone.x)));
+        d.zone.h = Math.max(MIN_ZONE, Math.min(s.height - d.zone.y, snap(b.y - d.zone.y)));
+        this.zoneHost?.changed();
+        return;
+      }
       case 'resize': {
         const along = (b.x - d.ax) * d.ux + (b.y - d.ay) * d.uy;
         const p = m.part(d.id)!;
@@ -367,7 +415,7 @@ export class BoardInput {
 
   private updateCursor(e: PointerEvent): void {
     if (this.drag.kind !== 'none') {
-      this.canvas.style.cursor = this.drag.kind === 'resize' ? 'ew-resize' : 'grabbing';
+      this.canvas.style.cursor = this.drag.kind === 'resize' || this.drag.kind === 'zone-size' ? 'nwse-resize' : 'grabbing';
       return;
     }
     if (!this.enabled()) {
@@ -381,7 +429,7 @@ export class BoardInput {
       this.canvas.style.cursor = over ? 'pointer' : 'crosshair';
       return;
     }
-    if (this.handles().some((hd) => Math.hypot(hd.x - b.x, hd.y - b.y) < HANDLE_RADIUS)) {
+    if ([...this.handles(), ...this.zoneHandles()].some((hd) => Math.hypot(hd.x - b.x, hd.y - b.y) < HANDLE_RADIUS)) {
       this.canvas.style.cursor = 'ew-resize';
       return;
     }

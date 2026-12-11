@@ -1,4 +1,4 @@
-import { GoalTracker, isMet, type Goal } from '../core/goals';
+import { GoalTracker, isMet, type Goal, type Zone } from '../core/goals';
 import { LINK_NAMES, linkBinKey } from '../core/links';
 import { cloneScene, type SceneDesc } from '../core/scene';
 import { Simulation, STEP } from '../core/sim';
@@ -11,7 +11,10 @@ import { PartsBin } from './bin';
 import { h } from './dom';
 import { BoardInput } from './input';
 import { showModal, toast } from './modal';
+import type { Attempt } from './storage';
 import { loadAttempt, markSolved, saveAttempt } from './storage';
+import { PuzzlePanel } from './editor-panel';
+import { allParts } from '../parts/registry';
 
 /** Never simulate more than this many steps per frame (avoids a spiral after a stall). */
 const MAX_STEPS_PER_FRAME = 12;
@@ -29,10 +32,20 @@ export interface PlayOptions {
   onExit(): void;
   /** Go to the next puzzle (shown after solving, if given). */
   onNext?(): void;
+  /** Called with the player's machine when it solves the puzzle. */
+  onSolved?(machine: Attempt): void;
+  /** Level editor: edit this level's puzzle parts, texts, bin and goals. */
+  edit?: { onChange(): void; onTest(): void };
+}
+
+/** Everything placeable, unlimited: the level editor's bin. */
+function everything(): Bin {
+  return new Map([...allParts().map((p) => p.type), 'link.rope', 'link.belt', 'link.wire'].map((t) => [t, Infinity]));
 }
 
 /** The board the player starts with: for a puzzle, its parts plus the saved attempt. */
 function startingPoint(o: PlayOptions): { scene: SceneDesc; bin: Bin } {
+  if (o.edit && o.level) return { scene: puzzleScene(o.level), bin: everything() };
   if (!o.level) return { scene: o.scene!, bin: o.bin ?? new Map() };
   const scene = puzzleScene(o.level);
   const bin: Bin = new Map(Object.entries(o.level.bin));
@@ -69,6 +82,8 @@ export class PlayScreen {
   private readonly stage: HTMLElement;
   private readonly ui: Record<'run' | 'undo' | 'redo' | 'clear' | 'status' | 'help', HTMLElement>;
   private readonly level?: Level;
+  private readonly editing: boolean;
+  private readonly panel?: PuzzlePanel;
   private running: Simulation | null = null;
   private tracker: GoalTracker | null = null;
   private warnedSlow = false;
@@ -80,8 +95,9 @@ export class PlayScreen {
 
   constructor(private readonly options: PlayOptions) {
     this.level = options.level;
+    this.editing = !!(options.edit && options.level);
     const start = startingPoint(options);
-    this.model = new EditorModel(start.scene, start.bin);
+    this.model = new EditorModel(start.scene, start.bin, { editFixed: this.editing });
     this.canvas = h('canvas', { id: 'screen', tabindex: 0, 'aria-label': 'Board' });
     const button = (label: string, title: string, onclick: () => void) => h('button', { type: 'button', title, onclick }, label);
     this.ui = {
@@ -99,6 +115,31 @@ export class PlayScreen {
     });
     this.stage = h('main', { id: 'stage' }, this.canvas);
     const level = this.level;
+    let side: HTMLElement = this.bin.element;
+    if (this.editing) {
+      const panel = new PuzzlePanel(level!, { selected: () => this.selectedPart(), changed: () => this.levelChanged() });
+      this.panel = panel;
+      const tabs = [
+        ['Parts', this.bin.element],
+        ['Puzzle', panel.element],
+      ] as const;
+      const buttons = tabs.map(([label, el], i) =>
+        h(
+          'button',
+          {
+            type: 'button',
+            class: i === 0 ? 'tab active' : 'tab',
+            onclick: () => {
+              tabs.forEach(([, other]) => (other.hidden = other !== el));
+              buttons.forEach((b) => b.classList.toggle('active', b.textContent === label));
+            },
+          },
+          label,
+        ),
+      );
+      panel.element.hidden = true;
+      side = h('div', { id: 'side' }, h('div', { class: 'tabs' }, ...buttons), this.bin.element, panel.element);
+    }
     this.element = h(
       'div',
       { class: 'screen play' },
@@ -115,16 +156,17 @@ export class PlayScreen {
         h(
           'div',
           { id: 'controls' },
-          level?.hint ? button('Hint', 'Show a hint', () => this.showHint()) : null,
+          this.editing ? button('Test ▶', 'Play this puzzle as a player would', () => options.edit!.onTest()) : null,
+          !this.editing && level?.hint ? button('Hint', 'Show a hint', () => this.showHint()) : null,
           this.ui.undo,
           this.ui.redo,
-          this.ui.clear,
+          this.editing ? null : this.ui.clear,
           this.ui.run,
           this.ui.status,
         ),
       ),
-      level ? h('div', { id: 'goal', role: 'note' }, h('b', {}, 'Goal: '), level.goal) : null,
-      h('div', { id: 'play-main' }, this.stage, this.bin.element),
+      level && !this.editing ? h('div', { id: 'goal', role: 'note' }, h('b', {}, 'Goal: '), level.goal) : null,
+      h('div', { id: 'play-main' }, this.stage, side),
       this.ui.help,
     );
     this.renderer = new CanvasRenderer(this.canvas, start.scene.width, start.scene.height);
@@ -135,12 +177,14 @@ export class PlayScreen {
       () => !this.running && !this.modalOpen,
       () => this.bin.element,
       () => this.updateUi(),
+      this.editing ? { zones: () => this.editableZones(), changed: () => this.levelChanged() } : undefined,
     );
 
     this.cleanup.push(
       this.model.onChange(() => {
         this.updateUi();
-        this.saveAttempt();
+        if (this.editing) this.levelChanged();
+        else this.saveAttempt();
       }),
     );
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -157,8 +201,32 @@ export class PlayScreen {
     this.renderer.resize();
     this.updateUi();
     this.frameHandle = requestAnimationFrame((t) => this.frame(t));
-    if (this.level) this.showIntro();
+    this.panel?.render();
+    if (this.level && !this.editing) this.showIntro();
     else this.canvas.focus();
+  }
+
+  private selectedPart() {
+    const id = this.model.selected;
+    return id ? this.model.part(id) : undefined;
+  }
+
+  /** Level editor: the zones of the level's zone goals (edited in place). */
+  private editableZones(): Zone[] {
+    return (this.level?.goals ?? []).flatMap((g) => (g.kind === 'inZone' ? [g.zone] : []));
+  }
+
+  /** Level editor: copy the board into the level and save it. */
+  private levelChanged(): void {
+    const level = this.level!;
+    const strip = <T extends { fixed?: boolean }>(x: T): T => {
+      const { fixed: _f, ...rest } = x;
+      return rest as T;
+    };
+    level.scene = { ...level.scene, parts: this.model.scene.parts.map(strip), links: (this.model.scene.links ?? []).map(strip) };
+    // Goals of parts that no longer exist go away.
+    level.goals = level.goals.filter((g) => !('part' in g) || !g.part || level.scene.parts.some((p) => p.id === g.part));
+    this.options.edit!.onChange();
   }
 
   destroy(): void {
@@ -200,7 +268,15 @@ export class PlayScreen {
   }
 
   private solved(time: number): void {
+    if (this.editing) {
+      toast(this.stage, `All goals met in ${time.toFixed(1)} s. Use Test to play it as a player.`);
+      return;
+    }
     markSolved(this.level!.id, time);
+    this.options.onSolved?.({
+      parts: this.model.scene.parts.filter((p) => !p.fixed),
+      links: (this.model.scene.links ?? []).filter((l) => !l.fixed),
+    });
     const actions = [];
     if (this.options.onNext) actions.push({ label: 'Next puzzle ▶', primary: true, onClick: () => this.options.onNext!() });
     actions.push({ label: 'Keep tinkering', primary: !this.options.onNext, onClick: () => {} });
@@ -217,6 +293,8 @@ export class PlayScreen {
   private onKey(e: KeyboardEvent): void {
     if (this.modalOpen) return;
     const target = e.target as HTMLElement | null;
+    // Typing in the editor's form fields must not drive the game.
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
     if (e.key === 'Escape' && !this.model.selected && !this.running && !this.input.linkTool) {
       this.options.onExit();
       return;
@@ -270,6 +348,7 @@ export class PlayScreen {
     (this.ui.clear as HTMLButtonElement).disabled = running;
     this.bin.element.classList.toggle('locked', running);
     this.bin.render();
+    this.panel?.render();
     this.ui.help.textContent = this.helpText();
   }
 
@@ -330,7 +409,7 @@ export class PlayScreen {
       this.renderer.draw(this.model.sim, {
         selected: this.model.selected,
         invalid: this.model.invalid,
-        handles: this.input.handles(),
+        handles: [...this.input.handles(), ...this.input.zoneHandles()],
         zones: this.zones(this.model.sim, false),
         ports: this.input.portMarkers(),
         pending: this.input.pendingPath(),

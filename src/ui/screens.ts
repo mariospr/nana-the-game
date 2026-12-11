@@ -24,7 +24,7 @@ export class TitleScreen implements Screen {
   private last = 0;
   private acc = 0;
 
-  constructor(actions: { puzzles(): void; freePlay(): void }) {
+  constructor(actions: { puzzles(): void; freePlay(): void; workshop(): void }) {
     const canvas = h('canvas', { class: 'title-bg', 'aria-hidden': 'true' });
     const stage = h('div', { class: 'title-stage' }, canvas);
     const puzzles = h('button', { type: 'button', class: 'go big', onclick: () => actions.puzzles() }, 'Puzzles');
@@ -37,7 +37,13 @@ export class TitleScreen implements Screen {
         { class: 'title-card' },
         h('h1', {}, 'N.A.N.A.'),
         h('p', { class: 'subtitle' }, 'Nifty Apparatus for Needless Automation'),
-        h('nav', {}, puzzles, h('button', { type: 'button', class: 'big', onclick: () => actions.freePlay() }, 'Free play')),
+        h(
+          'nav',
+          {},
+          puzzles,
+          h('button', { type: 'button', class: 'big', onclick: () => actions.freePlay() }, 'Free play'),
+          h('button', { type: 'button', class: 'big', onclick: () => actions.workshop() }, 'Workshop'),
+        ),
       ),
     );
     this.renderer = new CanvasRenderer(canvas, demoScene.width, demoScene.height);
