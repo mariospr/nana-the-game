@@ -1,4 +1,5 @@
 import { LINK_NAMES } from '../core/links';
+import { t } from '../i18n';
 import type { LinkKind } from '../core/scene';
 import type { EditorModel } from '../editor/model';
 import { getPart } from '../parts/registry';
@@ -63,23 +64,23 @@ export class PartsBin {
     private readonly model: () => EditorModel,
     private readonly callbacks: BinCallbacks,
   ) {
-    this.element = h('aside', { id: 'bin', 'aria-label': 'Parts bin' });
+    this.element = h('aside', { id: 'bin', 'aria-label': t('Parts bin') });
   }
 
   render(): void {
     const model = this.model();
     clear(this.element);
-    this.element.append(h('h2', {}, 'Parts'));
+    this.element.append(h('h2', {}, t('Parts')));
     const groups = new Map<Category, string[]>();
     for (const type of model.bin.keys()) {
       const cat: Category = linkKindOf(type) ? 'links' : getPart(type).category;
       groups.set(cat, [...(groups.get(cat) ?? []), type]);
     }
-    if (groups.size === 0) this.element.append(h('p', { class: 'empty' }, 'No parts for this one: just press Start.'));
+    if (groups.size === 0) this.element.append(h('p', { class: 'empty' }, t('No parts for this one: just press Start.')));
     for (const [cat, types] of groups) {
       const list = h('div', { class: 'bin-items' });
       for (const type of types) list.append(this.item(type, model.remaining(type)));
-      this.element.append(h('h3', {}, CATEGORY_NAMES[cat]), list);
+      this.element.append(h('h3', {}, t(CATEGORY_NAMES[cat])), list);
     }
   }
 
@@ -87,14 +88,15 @@ export class PartsBin {
     const kind = linkKindOf(type);
     if (kind) return this.linkItem(kind, count);
     const def = getPart(type);
+    const name = t(def.name);
     const empty = count <= 0;
     const btn = h(
       'button',
       {
         type: 'button',
         class: 'bin-item',
-        title: `${def.name}: drag it onto the board`,
-        'aria-label': Number.isFinite(count) ? `${def.name}, ${count} left` : def.name,
+        title: t('{name}: drag it onto the board', { name }),
+        'aria-label': Number.isFinite(count) ? t('{name}, {n} left', { name, n: count }) : name,
         disabled: empty,
         onkeydown: ((e: KeyboardEvent) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -110,22 +112,22 @@ export class PartsBin {
         }) as EventListener,
       },
       h('img', { src: partIcon(type), alt: '', draggable: 'false' }),
-      h('span', { class: 'name' }, def.name),
+      h('span', { class: 'name' }, name),
       Number.isFinite(count) ? h('span', { class: 'count' }, `×${count}`) : null,
     );
     return btn;
   }
 
   private linkItem(kind: LinkKind, count: number): HTMLElement {
-    const name = LINK_NAMES[kind];
+    const name = t(LINK_NAMES[kind]);
     const empty = count <= 0;
     return h(
       'button',
       {
         type: 'button',
         class: 'bin-item',
-        title: `${name}: click it, then click the two things to join`,
-        'aria-label': Number.isFinite(count) ? `${name}, ${count} left` : name,
+        title: t('{name}: click it, then click the two things to join', { name }),
+        'aria-label': Number.isFinite(count) ? t('{name}, {n} left', { name, n: count }) : name,
         disabled: empty,
         onclick: () => !empty && this.callbacks.onLinkTool(kind),
       },
@@ -134,4 +136,10 @@ export class PartsBin {
       Number.isFinite(count) ? h('span', { class: 'count' }, `×${count}`) : null,
     );
   }
+}
+
+/** Display name of a bin entry: a part or a connector, in the current language. */
+export function binName(key: string): string {
+  const kind = linkKindOf(key);
+  return t(kind ? LINK_NAMES[kind] : getPart(key).name);
 }

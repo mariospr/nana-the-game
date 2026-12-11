@@ -1,4 +1,7 @@
 import { GoalTracker, isMet, type Goal, type Zone } from '../core/goals';
+import { t } from '../i18n';
+import { levelText } from '../levels/text';
+import { binName } from './bin';
 import { LINK_NAMES, linkBinKey } from '../core/links';
 import { cloneScene, type SceneDesc } from '../core/scene';
 import { Simulation, STEP } from '../core/sim';
@@ -11,6 +14,7 @@ import { PartsBin } from './bin';
 import { h } from './dom';
 import { BoardInput } from './input';
 import { showModal, toast } from './modal';
+import { playImpacts, sfx } from '../audio/sound';
 import type { Attempt } from './storage';
 import { loadAttempt, markSolved, saveAttempt } from './storage';
 import { PuzzlePanel } from './editor-panel';
@@ -85,6 +89,10 @@ export class PlayScreen {
   private readonly editing: boolean;
   private readonly panel?: PuzzlePanel;
   private running: Simulation | null = null;
+  /** Sound bookkeeping for the running simulation. */
+  private heardTick = -1;
+  private heardEffects = 0;
+  private heardStates = new Map<string, string>();
   private tracker: GoalTracker | null = null;
   private warnedSlow = false;
   private accumulator = 0;
@@ -98,13 +106,13 @@ export class PlayScreen {
     this.editing = !!(options.edit && options.level);
     const start = startingPoint(options);
     this.model = new EditorModel(start.scene, start.bin, { editFixed: this.editing });
-    this.canvas = h('canvas', { id: 'screen', tabindex: 0, 'aria-label': 'Board' });
+    this.canvas = h('canvas', { id: 'screen', tabindex: 0, 'aria-label': t('Board') });
     const button = (label: string, title: string, onclick: () => void) => h('button', { type: 'button', title, onclick }, label);
     this.ui = {
-      run: h('button', { type: 'button', id: 'run', class: 'go', title: 'Start / Stop (Space)', onclick: () => this.toggleRun() }),
-      undo: button('Undo', 'Undo (Ctrl+Z)', () => this.model.undo()),
-      redo: button('Redo', 'Redo (Ctrl+Shift+Z)', () => this.model.redo()),
-      clear: button('Clear', 'Put all your parts back in the bin', () => this.clear()),
+      run: h('button', { type: 'button', id: 'run', class: 'go', title: t('Start / Stop (Space)'), onclick: () => this.toggleRun() }),
+      undo: button(t('Undo'), t('Undo (Ctrl+Z)'), () => this.model.undo()),
+      redo: button(t('Redo'), t('Redo (Ctrl+Shift+Z)'), () => this.model.redo()),
+      clear: button(t('Clear'), t('Put all your parts back in the bin'), () => this.clear()),
       status: h('span', { id: 'status' }),
       help: h('footer', { id: 'help' }),
     };
@@ -120,8 +128,8 @@ export class PlayScreen {
       const panel = new PuzzlePanel(level!, { selected: () => this.selectedPart(), changed: () => this.levelChanged() });
       this.panel = panel;
       const tabs = [
-        ['Parts', this.bin.element],
-        ['Puzzle', panel.element],
+        [t('Parts'), this.bin.element],
+        [t('Puzzle'), panel.element],
       ] as const;
       const buttons = tabs.map(([label, el], i) =>
         h(
@@ -149,15 +157,16 @@ export class PlayScreen {
         h(
           'div',
           { id: 'logo' },
-          button('◀ Menu', 'Back (Esc)', () => options.onExit()),
+          button(t('◀ Menu'), t('Back (Esc)'), () => options.onExit()),
           h('b', {}, 'N.A.N.A.'),
           h('span', {}, options.label ? `${options.label} · ${options.title}` : options.title),
         ),
+        level && !this.editing ? h('div', { id: 'goal', role: 'note', title: levelText(level, 'goal') }, h('b', {}, t('Goal: ')), levelText(level, 'goal')) : null,
         h(
           'div',
           { id: 'controls' },
-          this.editing ? button('Test ▶', 'Play this puzzle as a player would', () => options.edit!.onTest()) : null,
-          !this.editing && level?.hint ? button('Hint', 'Show a hint', () => this.showHint()) : null,
+          this.editing ? button(t('Test ▶'), t('Play this puzzle as a player would'), () => options.edit!.onTest()) : null,
+          !this.editing && level?.hint ? button(t('Hint'), t('Show a hint'), () => this.showHint()) : null,
           this.ui.undo,
           this.ui.redo,
           this.editing ? null : this.ui.clear,
@@ -165,7 +174,6 @@ export class PlayScreen {
           this.ui.status,
         ),
       ),
-      level && !this.editing ? h('div', { id: 'goal', role: 'note' }, h('b', {}, 'Goal: '), level.goal) : null,
       h('div', { id: 'play-main' }, this.stage, side),
       this.ui.help,
     );
@@ -252,24 +260,25 @@ export class PlayScreen {
   private showIntro(): void {
     const level = this.level!;
     const parts = Object.entries(level.bin)
-      .map(([type, n]) => `${n} × ${getPart(type).name.toLowerCase()}`)
+      .map(([type, n]) => `${n} × ${binName(type).toLowerCase()}`)
       .join(', ');
     this.modal({
-      title: this.options.label ? `${this.options.label} · ${level.title}` : level.title,
-      body: [level.goal, parts ? `You have: ${parts}.` : 'No parts this time: just press Start.'],
-      actions: [{ label: "Let's build", primary: true, onClick: () => {} }],
+      title: this.options.label ? `${this.options.label} · ${levelText(level, 'title')}` : levelText(level, 'title'),
+      body: [levelText(level, 'goal'), parts ? t('You have: {parts}.', { parts }) : t('No parts this time: just press Start.')],
+      actions: [{ label: t("Let's build"), primary: true, onClick: () => {} }],
       onDismiss: () => {},
     });
   }
 
   private showHint(): void {
     if (!this.level?.hint) return;
-    this.modal({ title: 'Hint', body: [this.level.hint], actions: [{ label: 'Got it', primary: true, onClick: () => {} }], onDismiss: () => {} });
+    this.modal({ title: t('Hint'), body: [levelText(this.level, 'hint')], actions: [{ label: t('Got it'), primary: true, onClick: () => {} }], onDismiss: () => {} });
   }
 
   private solved(time: number): void {
+    sfx.win();
     if (this.editing) {
-      toast(this.stage, `All goals met in ${time.toFixed(1)} s. Use Test to play it as a player.`);
+      toast(this.stage, t('All goals met in {t} s. Use Test to play it as a player.', { t: time.toFixed(1) }));
       return;
     }
     markSolved(this.level!.id, time);
@@ -278,12 +287,12 @@ export class PlayScreen {
       links: (this.model.scene.links ?? []).filter((l) => !l.fixed),
     });
     const actions = [];
-    if (this.options.onNext) actions.push({ label: 'Next puzzle ▶', primary: true, onClick: () => this.options.onNext!() });
-    actions.push({ label: 'Keep tinkering', primary: !this.options.onNext, onClick: () => {} });
-    actions.push({ label: 'All puzzles', onClick: () => this.options.onExit() });
+    if (this.options.onNext) actions.push({ label: t('Next puzzle ▶'), primary: true, onClick: () => this.options.onNext!() });
+    actions.push({ label: t('Keep tinkering'), primary: !this.options.onNext, onClick: () => {} });
+    actions.push({ label: t('All puzzles'), onClick: () => this.options.onExit() });
     this.modal({
-      title: 'It works!',
-      body: [`Your machine did it in ${time.toFixed(1)} seconds.`],
+      title: t('It works!'),
+      body: [t('Your machine did it in {t} seconds.', { t: time.toFixed(1) })],
       actions,
       onDismiss: () => {},
       className: 'win',
@@ -315,8 +324,16 @@ export class PlayScreen {
     if (this.running) {
       this.running = null;
       this.tracker = null;
+      sfx.stop();
     } else {
-      if (!this.model.isValid) return;
+      if (!this.model.isValid) {
+        sfx.denied();
+        return;
+      }
+      sfx.start();
+      this.heardTick = -1;
+      this.heardEffects = 0;
+      this.heardStates.clear();
       this.running = new Simulation(cloneScene(this.model.scene));
       this.tracker = this.level ? new GoalTracker(this.level.goals, this.level.hold) : null;
       this.warnedSlow = false;
@@ -340,7 +357,7 @@ export class PlayScreen {
   private updateUi(): void {
     const run = this.ui.run as HTMLButtonElement;
     const running = !!this.running;
-    run.innerHTML = running ? '&#9632; Stop' : '&#9654; Start';
+    run.textContent = running ? t('■ Stop') : t('▶ Start');
     run.classList.toggle('running', running);
     run.disabled = !running && !this.model.isValid;
     (this.ui.undo as HTMLButtonElement).disabled = running || !this.model.canUndo;
@@ -353,27 +370,44 @@ export class PlayScreen {
   }
 
   private helpText(): string {
-    if (this.running) return 'Running… press Space or Stop to go back and change your machine.';
+    if (this.running) return t('Running… press Space or Stop to go back and change your machine.');
     const tool = this.input.linkTool;
     if (tool) {
-      const what = { rope: ['hook', 'another hook'], belt: ['wheel', 'another wheel'], wire: ['plug or socket', 'the other end'] }[tool.kind];
-      const name = LINK_NAMES[tool.kind];
-      if (!tool.from) return `${name}: click a ${what[0]} to start (the coloured squares). Esc cancels.`;
-      return `${name}: ${tool.kind === 'rope' ? 'click pulleys to run over them, then ' : 'now click '}${what[1]}. Esc cancels.`;
+      const what = { rope: ['hook', 'another hook'], belt: ['wheel', 'another wheel'], wire: ['plug or socket', 'the other end'] }[tool.kind].map((w) => t(w));
+      const name = t(LINK_NAMES[tool.kind]);
+      if (!tool.from) return t('{name}: click a {what} to start (the coloured squares). Esc cancels.', { name, what: what[0] });
+      return tool.kind === 'rope'
+        ? t('{name}: click pulleys to run over them, then {what}. Esc cancels.', { name, what: what[1] })
+        : t('{name}: now click {what}. Esc cancels.', { name, what: what[1] });
     }
-    if (!this.model.isValid) return 'Parts shown in red overlap something or stick out of the board: move them before starting.';
+    if (!this.model.isValid) return t('Parts shown in red overlap something or stick out of the board: move them before starting.');
     const id = this.model.selected;
     const link = id ? this.model.link(id) : undefined;
-    if (link) return `${LINK_NAMES[link.kind]}: Del removes it.`;
+    if (link) return t('{name}: Del removes it.', { name: t(LINK_NAMES[link.kind]) });
     const p = id ? this.model.part(id) : undefined;
-    if (!p) return 'Drag parts from the bin onto the board, click a part to select it, or pick a rope, belt or wire to join things. Space starts the machine.';
+    if (!p) return t('Drag parts from the bin onto the board, click a part to select it, or pick a rope, belt or wire to join things. Space starts the machine.');
     const def = getPart(p.type);
-    const tips = ['Drag to move', 'arrows nudge'];
-    if (def.rotateStep) tips.push('R / Shift+R or wheel rotates');
-    if (def.flippable) tips.push('F flips');
-    if (def.resize) tips.push('drag the yellow handle or +/− to resize');
-    tips.push('Del or drag to the bin removes');
-    return `${def.name}: ${tips.join(' · ')}.`;
+    const tips = [t('Drag to move'), t('arrows nudge')];
+    if (def.rotateStep) tips.push(t('R / Shift+R or wheel rotates'));
+    if (def.flippable) tips.push(t('F flips'));
+    if (def.resize) tips.push(t('drag the yellow handle or +/− to resize'));
+    tips.push(t('Del or drag to the bin removes'));
+    return `${t(def.name)}: ${tips.join(' · ')}.`;
+  }
+
+  /** Plays the sounds of whatever happened in the simulation since the last frame. */
+  private listen(sim: Simulation): void {
+    this.heardTick = playImpacts(sim.impacts, this.heardTick);
+    for (const e of sim.effects.slice(this.heardEffects)) sfx[e.kind]();
+    this.heardEffects = sim.effects.length;
+    for (const part of sim.parts.values()) {
+      const key = `${part.state.on}|${part.state.lit}`;
+      const before = this.heardStates.get(part.desc.id);
+      this.heardStates.set(part.desc.id, key);
+      if (before === undefined || before === key) continue;
+      if (part.desc.type === 'switch') sfx.flip();
+      else if (part.desc.type === 'bulb' && part.state.lit) sfx.light();
+    }
   }
 
   private zones(sim: Simulation, live: boolean): Overlay['zones'] {
@@ -396,16 +430,17 @@ export class PlayScreen {
         if (this.tracker && this.tracker.solvedAt === null && this.tracker.update(sim)) justSolved = true;
       }
       if (steps === MAX_STEPS_PER_FRAME) this.accumulator = 0;
-      this.ui.status.textContent = `RUN ${sim.time.toFixed(1)}s`;
+      this.ui.status.textContent = t('RUN {t}s', { t: sim.time.toFixed(1) });
       this.renderer.draw(sim, { zones: this.zones(sim, true) });
+      this.listen(sim);
       if (justSolved) this.solved(this.tracker!.solvedAt!);
       const limit = this.level?.timeLimit ?? DEFAULT_TIME_LIMIT;
       if (this.tracker && this.tracker.solvedAt === null && !this.warnedSlow && sim.time > limit) {
         this.warnedSlow = true;
-        toast(this.stage, 'Not quite there… press Stop and tweak your machine.');
+        toast(this.stage, t('Not quite there… press Stop and tweak your machine.'));
       }
     } else {
-      this.ui.status.textContent = 'EDIT';
+      this.ui.status.textContent = t('EDIT');
       this.renderer.draw(this.model.sim, {
         selected: this.model.selected,
         invalid: this.model.invalid,

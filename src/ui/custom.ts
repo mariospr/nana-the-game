@@ -1,4 +1,5 @@
 import { frame, H, W } from '../levels/build';
+import { t } from '../i18n';
 import type { Level } from '../levels/types';
 import { hasPart } from '../parts/registry';
 
@@ -51,8 +52,8 @@ function newId(): string {
 export function newCustomLevel(): CustomLevel {
   return {
     id: newId(),
-    title: 'My machine',
-    goal: 'Describe what the machine must do.',
+    title: t('My machine'),
+    goal: t('Describe what the machine must do.'),
     hint: '',
     scene: { width: W, height: H, parts: frame() },
     bin: {},

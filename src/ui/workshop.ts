@@ -1,4 +1,5 @@
 import { deleteCustomLevel, exportLevel, importLevel, loadCustomLevels, newCustomLevel, saveCustomLevel, type CustomLevel } from './custom';
+import { t } from '../i18n';
 import { clear, h } from './dom';
 import { showModal } from './modal';
 import type { Screen } from './screens';
@@ -39,14 +40,14 @@ export class WorkshopScreen implements Screen {
         h(
           'div',
           { id: 'logo' },
-          h('button', { type: 'button', title: 'Back (Esc)', onclick: () => actions.back() }, '◀ Back'),
+          h('button', { type: 'button', title: t('Back (Esc)'), onclick: () => actions.back() }, t('◀ Back')),
           h('b', {}, 'N.A.N.A.'),
-          h('span', {}, 'Workshop'),
+          h('span', {}, t('Workshop')),
         ),
         h(
           'div',
           { id: 'controls' },
-          h('button', { type: 'button', onclick: () => this.importDialog() }, 'Import'),
+          h('button', { type: 'button', onclick: () => this.importDialog() }, t('Import')),
           h(
             'button',
             {
@@ -58,7 +59,7 @@ export class WorkshopScreen implements Screen {
                 actions.edit(level);
               },
             },
-            'New puzzle',
+            t('New puzzle'),
           ),
         ),
       ),
@@ -80,10 +81,10 @@ export class WorkshopScreen implements Screen {
   private render(): void {
     clear(this.list);
     const levels = loadCustomLevels().sort((a, b) => b.updated - a.updated);
-    this.list.append(h('h2', {}, 'Your puzzles'));
+    this.list.append(h('h2', {}, t('Your puzzles')));
     if (!levels.length) {
       this.list.append(
-        h('p', { class: 'muted' }, 'Build a machine, give it goals and decide which parts the player gets. Test it to prove it can be solved, then share it with Export.'),
+        h('p', { class: 'muted' }, t('Build a machine, give it goals and decide which parts the player gets. Test it to prove it can be solved, then share it with Export.')),
       );
       return;
     }
@@ -94,14 +95,14 @@ export class WorkshopScreen implements Screen {
           'div',
           { class: `level-card custom${level.verified ? ' solved' : ''}` },
           h('span', { class: 'name' }, level.title),
-          h('span', { class: 'state' }, level.verified ? '✔ Tested' : 'Not tested yet'),
+          h('span', { class: 'state' }, level.verified ? t('✔ Tested') : t('Not tested yet')),
           h(
             'div',
             { class: 'card-actions' },
-            h('button', { type: 'button', onclick: () => this.actions.edit(level) }, 'Edit'),
-            h('button', { type: 'button', onclick: () => this.actions.play(level) }, 'Play'),
-            h('button', { type: 'button', onclick: () => this.exportDialog(level) }, 'Export'),
-            h('button', { type: 'button', onclick: () => this.deleteDialog(level) }, 'Delete'),
+            h('button', { type: 'button', onclick: () => this.actions.edit(level) }, t('Edit')),
+            h('button', { type: 'button', onclick: () => this.actions.play(level) }, t('Play')),
+            h('button', { type: 'button', onclick: () => this.exportDialog(level) }, t('Export')),
+            h('button', { type: 'button', onclick: () => this.deleteDialog(level) }, t('Delete')),
           ),
         ),
       );
@@ -111,15 +112,15 @@ export class WorkshopScreen implements Screen {
 
   private exportDialog(level: CustomLevel): void {
     const text = exportLevel(level);
-    const area = h('textarea', { class: 'json', rows: 12, readonly: true, 'aria-label': 'Puzzle data' });
+    const area = h('textarea', { class: 'json', rows: 12, readonly: true, 'aria-label': t('Puzzle data') });
     area.value = text;
-    const status = h('p', { class: 'muted' }, 'Anyone can import this text into their own Workshop.');
+    const status = h('p', { class: 'muted' }, t('Anyone can import this text into their own Workshop.'));
     showModal(this.element, {
-      title: `Export “${level.title}”`,
+      title: t('Export “{title}”', { title: level.title }),
       body: [status, area],
       actions: [
         {
-          label: 'Copy',
+          label: t('Copy'),
           primary: true,
           onClick: () => {
             void copy(text, area).then((ok) => {
@@ -127,20 +128,20 @@ export class WorkshopScreen implements Screen {
             });
           },
         },
-        { label: 'Close', onClick: () => {} },
+        { label: t('Close'), onClick: () => {} },
       ],
       onDismiss: () => {},
     });
   }
 
   private importDialog(error = ''): void {
-    const area = h('textarea', { class: 'json', rows: 12, placeholder: 'Paste puzzle text here', 'aria-label': 'Puzzle data' });
+    const area = h('textarea', { class: 'json', rows: 12, placeholder: t('Paste puzzle text here'), 'aria-label': t('Puzzle data') });
     showModal(this.element, {
-      title: 'Import a puzzle',
-      body: [error ? h('p', { class: 'error' }, error) : h('p', { class: 'muted' }, 'Paste the text someone exported from their Workshop.'), area],
+      title: t('Import a puzzle'),
+      body: [error ? h('p', { class: 'error' }, error) : h('p', { class: 'muted' }, t('Paste the text someone exported from their Workshop.')), area],
       actions: [
         {
-          label: 'Import',
+          label: t('Import'),
           primary: true,
           onClick: () => {
             const result = importLevel(area.value);
@@ -152,7 +153,7 @@ export class WorkshopScreen implements Screen {
             this.render();
           },
         },
-        { label: 'Cancel', onClick: () => {} },
+        { label: t('Cancel'), onClick: () => {} },
       ],
       onDismiss: () => {},
     });
@@ -161,12 +162,12 @@ export class WorkshopScreen implements Screen {
 
   private deleteDialog(level: CustomLevel): void {
     showModal(this.element, {
-      title: 'Delete puzzle?',
-      body: [`“${level.title}” will be gone for good.`],
+      title: t('Delete puzzle?'),
+      body: [t('“{title}” will be gone for good.', { title: level.title })],
       actions: [
-        { label: 'Keep it', primary: true, onClick: () => {} },
+        { label: t('Keep it'), primary: true, onClick: () => {} },
         {
-          label: 'Delete',
+          label: t('Delete'),
           onClick: () => {
             deleteCustomLevel(level.id);
             this.render();

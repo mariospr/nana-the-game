@@ -1,3 +1,9 @@
+import '@fontsource/silkscreen/400.css';
+import { t } from './i18n';
+import { levelText } from './levels/text';
+import '@fontsource/silkscreen/700.css';
+import '@fontsource/vt323/400.css';
+import { sfx, startMusic, unlockAudio } from './audio/sound';
 import { demoScene } from './levels/demo';
 import { showcaseScene } from './levels/showcase';
 import { findLevel, nextLevel } from './levels/index';
@@ -7,9 +13,21 @@ import { PlayScreen } from './ui/play';
 import { LevelsScreen, levelLabel, TitleScreen, type Screen } from './ui/screens';
 import { saveCustomLevel, type CustomLevel } from './ui/custom';
 import { saveAttempt, type Attempt } from './ui/storage';
+import { SettingsScreen } from './ui/settings-screen';
 import { WorkshopScreen } from './ui/workshop';
 
 const root = document.getElementById('app')!;
+
+// Audio may only start after a user gesture; button clicks get a blip.
+const wake = () => {
+  unlockAudio();
+  startMusic();
+};
+window.addEventListener('pointerdown', wake);
+window.addEventListener('keydown', wake);
+document.addEventListener('click', (e) => {
+  if ((e.target as Element | null)?.closest?.('button:not(.bin-item)')) sfx.click();
+});
 const params = new URLSearchParams(location.search);
 /** Development: ?unlock opens every level. */
 const unlockAll = import.meta.env.DEV && params.has('unlock');
@@ -25,7 +43,7 @@ function show(screen: Screen): void {
 }
 
 function title(): void {
-  show(new TitleScreen({ puzzles: levels, freePlay: () => freePlay(), workshop }));
+  show(new TitleScreen({ puzzles: levels, freePlay: () => freePlay(), workshop, settings: openSettings }));
 }
 
 function levels(): void {
@@ -34,7 +52,11 @@ function levels(): void {
 
 function freePlay(scene = demoScene): void {
   const bin = new Map([...allParts().map((p) => p.type), 'link.rope', 'link.belt', 'link.wire'].map((t) => [t, Infinity]));
-  show(new PlayScreen({ title: 'Free play', scene, bin, onExit: title }));
+  show(new PlayScreen({ title: t('Free play'), scene, bin, onExit: title }));
+}
+
+function openSettings(): void {
+  show(new SettingsScreen(title, openSettings));
 }
 
 function workshop(): void {
@@ -44,7 +66,7 @@ function workshop(): void {
 function editLevel(level: CustomLevel): void {
   show(
     new PlayScreen({
-      title: `Editing · ${level.title}`,
+      title: t('Editing · {title}', { title: level.title }),
       level,
       onExit: workshop,
       edit: { onChange: () => saveCustomLevel(level), onTest: () => playCustom(level, () => editLevel(level)) },
@@ -58,7 +80,7 @@ function playCustom(level: CustomLevel, back: () => void): void {
   show(
     new PlayScreen({
       title: level.title,
-      label: 'Workshop',
+      label: t('Workshop'),
       level,
       onExit: back,
       onSolved: (machine: Attempt) => {
@@ -74,7 +96,7 @@ function play(level: Level): void {
   const next = nextLevel(level.id);
   show(
     new PlayScreen({
-      title: level.title,
+      title: levelText(level, 'title'),
       label: levelLabel(level),
       level,
       onExit: levels,

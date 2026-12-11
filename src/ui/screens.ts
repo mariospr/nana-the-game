@@ -1,9 +1,12 @@
 import { Simulation, STEP } from '../core/sim';
+import { t } from '../i18n';
+import { levelText } from '../levels/text';
 import { demoScene } from '../levels/demo';
 import { allLevels, CHAPTERS } from '../levels/index';
 import type { Level } from '../levels/types';
 import { CanvasRenderer } from '../render/canvas';
 import { h } from './dom';
+import { settings } from './settings';
 import { loadProgress } from './storage';
 
 export interface Screen {
@@ -24,10 +27,10 @@ export class TitleScreen implements Screen {
   private last = 0;
   private acc = 0;
 
-  constructor(actions: { puzzles(): void; freePlay(): void; workshop(): void }) {
+  constructor(actions: { puzzles(): void; freePlay(): void; workshop(): void; settings(): void }) {
     const canvas = h('canvas', { class: 'title-bg', 'aria-hidden': 'true' });
     const stage = h('div', { class: 'title-stage' }, canvas);
-    const puzzles = h('button', { type: 'button', class: 'go big', onclick: () => actions.puzzles() }, 'Puzzles');
+    const puzzles = h('button', { type: 'button', class: 'go big', onclick: () => actions.puzzles() }, t('Puzzles'));
     this.element = h(
       'div',
       { class: 'screen title' },
@@ -36,13 +39,14 @@ export class TitleScreen implements Screen {
         'div',
         { class: 'title-card' },
         h('h1', {}, 'N.A.N.A.'),
-        h('p', { class: 'subtitle' }, 'Nifty Apparatus for Needless Automation'),
+        h('p', { class: 'subtitle' }, t('Nifty Apparatus for Needless Automation')),
         h(
           'nav',
           {},
           puzzles,
-          h('button', { type: 'button', class: 'big', onclick: () => actions.freePlay() }, 'Free play'),
-          h('button', { type: 'button', class: 'big', onclick: () => actions.workshop() }, 'Workshop'),
+          h('button', { type: 'button', class: 'big', onclick: () => actions.freePlay() }, t('Free play')),
+          h('button', { type: 'button', class: 'big', onclick: () => actions.workshop() }, t('Workshop')),
+          h('button', { type: 'button', class: 'big', onclick: () => actions.settings() }, t('Settings')),
         ),
       ),
     );
@@ -70,6 +74,12 @@ export class TitleScreen implements Screen {
   }
 
   private frame(t: number): void {
+    if (settings().reducedMotion) {
+      // A still picture of the machine.
+      this.renderer.draw(this.sim);
+      this.frameHandle = requestAnimationFrame((tt) => this.frame(tt));
+      return;
+    }
     this.acc += Math.min(this.last ? (t - this.last) / 1000 : 0, 0.25);
     this.last = t;
     while (this.acc >= STEP) {
@@ -118,7 +128,7 @@ export class LevelsScreen implements Screen {
       h(
         'section',
         { class: 'chapter' },
-        h('h2', {}, `${ci + 1}. ${c.title}`),
+        h('h2', {}, `${ci + 1}. ${t(c.title)}`),
         h(
           'div',
           { class: 'level-grid' },
@@ -132,11 +142,11 @@ export class LevelsScreen implements Screen {
                 class: `level-card${done ? ' solved' : ''}`,
                 disabled: !open,
                 onclick: () => actions.open(l),
-                'aria-label': `${levelLabel(l)} ${l.title}${done ? ', solved' : open ? '' : ', locked'}`,
+                'aria-label': `${levelLabel(l)} ${levelText(l, 'title')}${done ? `, ${t('solved')}` : open ? '' : `, ${t('locked')}`}`,
               },
               h('span', { class: 'num' }, levelLabel(l)),
-              h('span', { class: 'name' }, l.title),
-              h('span', { class: 'state' }, done ? `✔ ${done.time.toFixed(1)}s` : open ? 'New' : 'Locked'),
+              h('span', { class: 'name' }, levelText(l, 'title')),
+              h('span', { class: 'state' }, done ? `✔ ${done.time.toFixed(1)}s` : open ? t('New') : t('Locked')),
             );
             if (open && !done && !first) first = card;
             return card;
@@ -153,11 +163,11 @@ export class LevelsScreen implements Screen {
         h(
           'div',
           { id: 'logo' },
-          h('button', { type: 'button', title: 'Back (Esc)', onclick: () => actions.back() }, '◀ Back'),
+          h('button', { type: 'button', title: t('Back (Esc)'), onclick: () => actions.back() }, t('◀ Back')),
           h('b', {}, 'N.A.N.A.'),
-          h('span', {}, 'Puzzles'),
+          h('span', {}, t('Puzzles')),
         ),
-        h('div', { id: 'controls' }, h('span', { id: 'status' }, `${solved.size} / ${total} solved`)),
+        h('div', { id: 'controls' }, h('span', { id: 'status' }, t('{n} / {total} solved', { n: solved.size, total }))),
       ),
       h('main', { class: 'level-list' }, ...chapters),
     );

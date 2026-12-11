@@ -1,3 +1,4 @@
+import { sfx } from '../audio/sound';
 import type { Zone } from '../core/goals';
 import { distToLink, LINK_ENDS } from '../core/links';
 import type { LinkKind, PortRef } from '../core/scene';
@@ -162,12 +163,19 @@ export class BoardInput {
     if (!hit) return;
     if (!t.from) {
       t.from = hit.ref;
+      sfx.pick();
     } else if (hit.pulley) {
       t.via.push(hit.ref.part);
+      sfx.pick();
     } else {
       m.checkpoint();
-      if (m.addLink(t.kind, t.from, hit.ref, t.via)) this.tool = null;
-      else m.cancelCheckpoint();
+      if (m.addLink(t.kind, t.from, hit.ref, t.via)) {
+        this.tool = null;
+        sfx.link();
+      } else {
+        m.cancelCheckpoint();
+        sfx.denied();
+      }
     }
     this.toolChanged();
   }
@@ -186,6 +194,7 @@ export class BoardInput {
     const m = this.model();
     m.checkpoint();
     if (!m.add(type, m.scene.width / 2, m.scene.height / 2)) m.cancelCheckpoint();
+    else sfx.place();
     this.canvas.focus();
   }
 
@@ -219,6 +228,7 @@ export class BoardInput {
       if (e.key === 'Delete' || e.key === 'Backspace') {
         m.checkpoint();
         m.remove(id);
+        sfx.remove();
         return true;
       }
       if (e.key === 'Escape') {
@@ -229,9 +239,10 @@ export class BoardInput {
     }
     const p = m.part(id)!;
     const step = e.shiftKey ? 1 : GRID;
-    const act = (fn: () => void) => {
+    const act = (fn: () => void, sound: () => void = sfx.rotate) => {
       m.checkpoint();
       fn();
+      sound();
       return true;
     };
     switch (e.key) {
@@ -244,7 +255,7 @@ export class BoardInput {
         return act(() => m.flip(id));
       case 'Delete':
       case 'Backspace':
-        return act(() => m.remove(id));
+        return act(() => m.remove(id), sfx.remove);
       case 'Escape':
         m.select(null);
         return true;
@@ -330,6 +341,7 @@ export class BoardInput {
       const p = m.part(id)!;
       m.select(id);
       m.checkpoint();
+      sfx.pick();
       this.drag = { kind: 'move', id, dx: p.x - b.x, dy: p.y - b.y, isNew: false, moved: false };
       e.preventDefault();
     } else {
@@ -353,6 +365,7 @@ export class BoardInput {
         if (!this.overBoard(b)) return;
         const id = m.add(d.type, b.x, b.y);
         this.drag = id ? { kind: 'move', id, dx: 0, dy: 0, isNew: true, moved: true } : { kind: 'none' };
+        if (id) sfx.pick();
         return;
       }
       case 'move': {
@@ -399,8 +412,13 @@ export class BoardInput {
       m.cancelCheckpoint();
     } else if (d.kind === 'move') {
       const overBin = this.dropTarget().contains(document.elementFromPoint(e.clientX, e.clientY));
-      if (overBin || (d.isNew && !this.overBoard(this.renderer.toBoard(e.clientX, e.clientY)))) m.remove(d.id);
-      else if (!d.moved) m.cancelCheckpoint();
+      if (overBin || (d.isNew && !this.overBoard(this.renderer.toBoard(e.clientX, e.clientY)))) {
+        m.remove(d.id);
+        sfx.remove();
+      } else {
+        if (!d.moved) m.cancelCheckpoint();
+        sfx.place();
+      }
     }
   }
 
@@ -411,6 +429,7 @@ export class BoardInput {
     e.preventDefault();
     m.checkpoint();
     m.rotate(m.selected, e.deltaY > 0 ? -1 : 1);
+    sfx.rotate();
   }
 
   private updateCursor(e: PointerEvent): void {

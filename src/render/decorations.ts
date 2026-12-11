@@ -2,6 +2,7 @@ import { Vec2, type Body } from 'planck';
 import { anchorWorld, linkPath, type LinkInstance } from '../core/links';
 import type { PartInstance, Simulation } from '../core/sim';
 import { partToWorld } from '../parts/types';
+import { settings } from '../ui/settings';
 import { registerDecoration, registerLayer } from './painter';
 import { TEXELS } from './textures';
 
@@ -227,7 +228,7 @@ registerDecoration('fan', (ctx, part, sim) => {
     const phase = on ? Math.abs(Math.sin(sim.time * 25)) : 1;
     px(ctx, fx(part, 0.1) - T, -0.6 * phase, 3 * T, 1.2 * phase, '#c0cbdc');
     px(ctx, fx(part, 0.05) - T, -T, 4 * T, 2 * T, '#1a1c2c');
-    if (on) {
+    if (on && !settings().reducedMotion) {
       const dir = part.desc.flip ? -1 : 1;
       const reach = Number(part.state.reach ?? 9);
       for (let i = 0; i < 6; i++) {
