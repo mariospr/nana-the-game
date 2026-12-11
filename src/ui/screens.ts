@@ -4,6 +4,7 @@ import { levelText } from '../levels/text';
 import { demoScene } from '../levels/demo';
 import { allLevels, CHAPTERS } from '../levels/index';
 import type { Level } from '../levels/types';
+import { Nana } from '../mascot/nana';
 import { CanvasRenderer } from '../render/canvas';
 import { h } from './dom';
 import { settings } from './settings';
@@ -23,6 +24,7 @@ export class TitleScreen implements Screen {
   readonly element: HTMLElement;
   private readonly renderer: CanvasRenderer;
   private sim = new Simulation(demoScene);
+  private readonly nana = settings().showNana ? new Nana(demoScene.width, this.sim) : null;
   private frameHandle = 0;
   private last = 0;
   private acc = 0;
@@ -74,9 +76,13 @@ export class TitleScreen implements Screen {
   }
 
   private frame(t: number): void {
+    const dt = this.last ? (t - this.last) / 1000 : 0;
+    this.nana?.update(dt, { sim: this.sim, running: true, pointer: null, idle: 0, still: settings().reducedMotion });
+    const sprites = this.nana?.sprites() ?? [];
     if (settings().reducedMotion) {
       // A still picture of the machine.
-      this.renderer.draw(this.sim);
+      this.last = t;
+      this.renderer.draw(this.sim, { sprites });
       this.frameHandle = requestAnimationFrame((tt) => this.frame(tt));
       return;
     }
@@ -87,7 +93,7 @@ export class TitleScreen implements Screen {
       this.acc -= STEP;
     }
     if (this.sim.time > DEMO_LOOP) this.sim = new Simulation(demoScene);
-    this.renderer.draw(this.sim);
+    this.renderer.draw(this.sim, { sprites });
     this.frameHandle = requestAnimationFrame((tt) => this.frame(tt));
   }
 }

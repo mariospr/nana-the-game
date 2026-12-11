@@ -22,6 +22,8 @@ export interface Overlay {
   ports?: readonly PortMarker[];
   /** The link being made: from its first port, over pulleys, to the pointer. */
   pending?: readonly { x: number; y: number }[];
+  /** Pixel sprites drawn over everything (Nana): bottom centre at (x, y), one image pixel per texel. */
+  sprites?: readonly { image: HTMLCanvasElement; x: number; y: number; scale?: number }[];
 }
 
 export interface PortMarker {

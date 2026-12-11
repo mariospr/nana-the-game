@@ -15,6 +15,8 @@ import { h } from './dom';
 import { BoardInput } from './input';
 import { showModal, toast } from './modal';
 import { playImpacts, sfx } from '../audio/sound';
+import { Nana } from '../mascot/nana';
+import { settings } from './settings';
 import type { Attempt } from './storage';
 import { loadAttempt, markSolved, saveAttempt } from './storage';
 import { PuzzlePanel } from './editor-panel';
@@ -99,6 +101,11 @@ export class PlayScreen {
   private lastTime = 0;
   private frameHandle = 0;
   private modalOpen = false;
+  /** Nana, the beagle (unless switched off in Settings). */
+  private nana: Nana | null = null;
+  private pointer: { x: number; y: number } | null = null;
+  private lastActivity = performance.now();
+  private noticed = '';
   private readonly cleanup: (() => void)[] = [];
 
   constructor(private readonly options: PlayOptions) {
@@ -190,12 +197,21 @@ export class PlayScreen {
 
     this.cleanup.push(
       this.model.onChange(() => {
+        this.noticeSelection();
         this.updateUi();
         if (this.editing) this.levelChanged();
         else this.saveAttempt();
       }),
     );
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    this.canvas.addEventListener('pointermove', (e) => (this.pointer = this.renderer.toBoard(e.clientX, e.clientY)));
+    this.canvas.addEventListener('pointerleave', () => (this.pointer = null));
+    const active = () => (this.lastActivity = performance.now());
+    for (const type of ['pointerdown', 'keydown', 'wheel'] as const) {
+      window.addEventListener(type, active);
+      this.cleanup.push(() => window.removeEventListener(type, active));
+    }
+    if (settings().showNana) this.nana = new Nana(start.scene.width, this.model.sim);
     const onKey = (e: KeyboardEvent) => this.onKey(e);
     const onResize = () => this.renderer.resize();
     window.addEventListener('keydown', onKey);
@@ -277,6 +293,10 @@ export class PlayScreen {
 
   private solved(time: number): void {
     sfx.win();
+    if (this.nana) {
+      this.nana.cheer();
+      setTimeout(() => sfx.woof(), 400);
+    }
     if (this.editing) {
       toast(this.stage, t('All goals met in {t} s. Use Test to play it as a player.', { t: time.toFixed(1) }));
       return;
@@ -395,6 +415,15 @@ export class PlayScreen {
     return `${t(def.name)}: ${tips.join(' · ')}.`;
   }
 
+  /** Nana goes to look at whatever the player just put down or moved. */
+  private noticeSelection(): void {
+    const p = this.selectedPart();
+    const key = p ? `${p.id}@${p.x},${p.y}` : '';
+    if (!p || key === this.noticed) return;
+    this.noticed = key;
+    this.nana?.notice(p.x);
+  }
+
   /** Plays the sounds of whatever happened in the simulation since the last frame. */
   private listen(sim: Simulation): void {
     this.heardTick = playImpacts(sim.impacts, this.heardTick);
@@ -408,6 +437,19 @@ export class PlayScreen {
       if (part.desc.type === 'switch') sfx.flip();
       else if (part.desc.type === 'bulb' && part.state.lit) sfx.light();
     }
+  }
+
+  private updateNana(dt: number, sim: Simulation, running: boolean) {
+    const nana = this.nana;
+    if (!nana) return [];
+    nana.update(dt, {
+      sim,
+      running,
+      pointer: this.pointer,
+      idle: (performance.now() - this.lastActivity) / 1000,
+      still: settings().reducedMotion,
+    });
+    return nana.sprites();
   }
 
   private zones(sim: Simulation, live: boolean): Overlay['zones'] {
@@ -431,7 +473,7 @@ export class PlayScreen {
       }
       if (steps === MAX_STEPS_PER_FRAME) this.accumulator = 0;
       this.ui.status.textContent = t('RUN {t}s', { t: sim.time.toFixed(1) });
-      this.renderer.draw(sim, { zones: this.zones(sim, true) });
+      this.renderer.draw(sim, { zones: this.zones(sim, true), sprites: this.updateNana(dt, sim, true) });
       this.listen(sim);
       if (justSolved) this.solved(this.tracker!.solvedAt!);
       const limit = this.level?.timeLimit ?? DEFAULT_TIME_LIMIT;
@@ -448,6 +490,7 @@ export class PlayScreen {
         zones: this.zones(this.model.sim, false),
         ports: this.input.portMarkers(),
         pending: this.input.pendingPath(),
+        sprites: this.updateNana(dt, this.model.sim, false),
       });
     }
     this.frameHandle = requestAnimationFrame((t) => this.frame(t));

@@ -120,6 +120,13 @@ export const sfx = {
   },
   flip: () => tone('square', 1500, 1500, { decay: 0.015, peak: 0.08 }),
   light: () => tone('sine', 1200, 1800, { decay: 0.15, peak: 0.06 }),
+  /** Nana's happy little bark. */
+  woof: () => {
+    tone('sawtooth', 420, 240, { attack: 0.01, decay: 0.12, peak: 0.12 });
+    hiss('bandpass', 900, { attack: 0.01, decay: 0.08, peak: 0.12 });
+    tone('sawtooth', 460, 260, { attack: 0.01, decay: 0.1, peak: 0.1 }, 0.18);
+    hiss('bandpass', 950, { attack: 0.01, decay: 0.07, peak: 0.1 }, 0.18);
+  },
 };
 
 /** A knock whose colour depends on what hit what and how hard. */

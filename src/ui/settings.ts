@@ -10,12 +10,14 @@ export interface Settings {
   lang: Lang;
   /** Fewer moving decorations (title machine, wind streaks...). */
   reducedMotion: boolean;
+  /** Nana, the beagle, keeps you company on the board. */
+  showNana: boolean;
 }
 
 function defaults(): Settings {
   const lang: Lang = typeof navigator !== 'undefined' && navigator.language?.startsWith('es') ? 'es' : 'en';
   const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return { sfx: 0.8, music: 0.4, lang, reducedMotion: reduced };
+  return { sfx: 0.8, music: 0.4, lang, reducedMotion: reduced, showNana: true };
 }
 
 let current: Settings | null = null;

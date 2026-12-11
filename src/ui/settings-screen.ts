@@ -48,6 +48,9 @@ export class SettingsScreen implements Screen {
       updateSettings({ lang: lang.value as Lang });
       this.relabel();
     });
+    const nana = h('input', { type: 'checkbox' });
+    nana.checked = s.showNana;
+    nana.addEventListener('change', () => updateSettings({ showNana: nana.checked }));
     const motion = h('input', { type: 'checkbox' });
     motion.checked = s.reducedMotion;
     motion.addEventListener('change', () => updateSettings({ reducedMotion: motion.checked }));
@@ -72,6 +75,7 @@ export class SettingsScreen implements Screen {
         slider(t('Sound effects'), s.sfx, (v) => updateSettings({ sfx: v })),
         slider(t('Music'), s.music, (v) => updateSettings({ music: v })),
         h('label', { class: 'field' }, h('span', {}, t('Language')), lang),
+        h('label', { class: 'check' }, nana, h('span', {}, t('Show Nana, the beagle'))),
         h('label', { class: 'check' }, motion, h('span', {}, t('Fewer moving decorations'))),
         h(
           'div',

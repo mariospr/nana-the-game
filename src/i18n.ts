@@ -148,6 +148,7 @@ const ES: Record<string, string> = {
   Music: 'Música',
   Language: 'Idioma',
   'Fewer moving decorations': 'Menos animaciones decorativas',
+  'Show Nana, the beagle': 'Mostrar a Nana, la beagle',
   Fullscreen: 'Pantalla completa',
   'Reset progress': 'Borrar el progreso',
   'Reset progress?': '¿Borrar el progreso?',

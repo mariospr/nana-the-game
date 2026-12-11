@@ -78,6 +78,17 @@ export class CanvasRenderer implements Renderer {
     // Block units, y up.
     ctx.setTransform(TEXELS, 0, 0, -TEXELS, 0, this.buffer.height);
     this.painter.paint(ctx, sim, overlay);
+    // Sprites are pixel art at the board's own resolution: draw them texel for texel.
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    for (const s of overlay.sprites ?? []) {
+      const k = s.scale ?? 1;
+      const w = s.image.width * k;
+      const hgt = s.image.height * k;
+      const x = Math.round(s.x * TEXELS - w / 2);
+      const y = Math.round(this.buffer.height - s.y * TEXELS - hgt);
+      ctx.drawImage(s.image, x, y, w, hgt);
+    }
 
     const s = this.sctx;
     s.imageSmoothingEnabled = false;
