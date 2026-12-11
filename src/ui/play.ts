@@ -150,7 +150,9 @@ export class PlayScreen {
       viewButton('▢', t('Whole board'), () => this.renderer.resetView()),
     );
     this.partActions = h('div', { class: 'part-actions', hidden: true });
-    this.stage = h('main', { id: 'stage' }, this.canvas, viewControls, this.partActions);
+    // The canvas sits in its own box (the renderer fits the board to it), so small
+    // layouts can put the buttons beside or below the board instead of over it.
+    this.stage = h('main', { id: 'stage' }, h('div', { class: 'board-box' }, this.canvas), h('div', { class: 'board-tools' }, this.partActions, viewControls));
     const level = this.level;
     let side: HTMLElement = this.bin.element;
     if (this.editing) {

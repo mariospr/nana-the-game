@@ -84,10 +84,6 @@ const ES: Record<string, string> = {
   Flip: 'Dar la vuelta',
   Bigger: 'Más grande',
   Smaller: 'Más pequeño',
-  'Turn your phone sideways': 'Gira el móvil',
-  'N.A.N.A. is played in landscape: the whole board fits, and there is room for your fingers.':
-    'N.A.N.A. se juega en horizontal: así cabe todo el tablero y hay sitio para tus dedos.',
-  'Play anyway': 'Jugar igualmente',
 
   // Editor
   'Test ▶': 'Probar ▶',
