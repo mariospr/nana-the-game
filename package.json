@@ -5,6 +5,9 @@
   "description": "N.A.N.A. - Nifty Apparatus for Needless Automation",
   "type": "module",
   "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
