@@ -14,6 +14,11 @@ AddCharset utf-8 .html .js .css .svg
 DirectoryIndex index.html
 Options -Indexes
 
+# Never serve this file itself (most servers already deny .ht* files).
+<Files ".htaccess">
+  Require all denied
+</Files>
+
 # Compress text (the game's script shrinks to about a quarter).
 <IfModule mod_brotli.c>
   AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript image/svg+xml

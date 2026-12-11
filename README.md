@@ -107,6 +107,20 @@ repository's committed state, using Arch's prebuilt `wpewebkit`:
 cd packaging/arch && makepkg -si
 ```
 
+## Hosting on a web server
+
+The web build is plain static files, so any web server works; `public/.htaccess`
+(included in every build) sets up Apache: MIME types, compression, caching and
+security headers. Serve it over HTTPS: gamepads and the Workshop's Copy button
+need a secure page.
+
+```sh
+npm run package:web   # release/nana-web-<version>.tar.gz: unpack it into the served folder
+```
+
+The build works at the site root or in a subfolder. Progress and Workshop
+puzzles are kept in each player's browser.
+
 ## Layout
 
 ```
