@@ -15,9 +15,15 @@ import { saveCustomLevel, type CustomLevel } from './ui/custom';
 import { saveAttempt, type Attempt } from './ui/storage';
 import { startGamepadCursor } from './ui/gamepad';
 import { SettingsScreen } from './ui/settings-screen';
+import { onSettings, settings } from './ui/settings';
 import { WorkshopScreen } from './ui/workshop';
 
 const root = document.getElementById('app')!;
+
+// The page speaks the game's language (for screen readers and hyphenation).
+const setLang = () => (document.documentElement.lang = settings().lang);
+setLang();
+onSettings(setLang);
 
 // Audio may only start after a user gesture; button clicks get a blip.
 const wake = () => {

@@ -1,6 +1,23 @@
 const KEY = 'nana.settings.v1';
 
-export type Lang = 'en' | 'es';
+/** The game's languages, each with its name in itself (for the language picker). */
+export const LANGS = [
+  ['en', 'English'],
+  ['es', 'Español'],
+] as const;
+
+export type Lang = (typeof LANGS)[number][0];
+
+/** The first of the browser's preferred languages that the game speaks, or English. */
+function browserLang(): Lang {
+  const prefs = typeof navigator === 'undefined' ? [] : [...(navigator.languages ?? []), navigator.language];
+  for (const pref of prefs) {
+    const code = pref?.slice(0, 2).toLowerCase();
+    const known = LANGS.find(([c]) => c === code);
+    if (known) return known[0];
+  }
+  return 'en';
+}
 
 export interface Settings {
   /** 0–1. */
@@ -15,7 +32,7 @@ export interface Settings {
 }
 
 function defaults(): Settings {
-  const lang: Lang = typeof navigator !== 'undefined' && navigator.language?.startsWith('es') ? 'es' : 'en';
+  const lang = browserLang();
   const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return { sfx: 0.8, music: 0.4, lang, reducedMotion: reduced, showNana: true };
 }

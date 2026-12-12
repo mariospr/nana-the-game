@@ -1,11 +1,17 @@
-import { settings } from '../ui/settings';
+import { settings, type Lang } from '../ui/settings';
 import { LEVELS_ES } from './es';
 import type { Level } from './types';
 
 export type LevelField = 'title' | 'goal' | 'hint';
 
+/** Each language's texts of the built-in levels, by level id. */
+export const LEVEL_TEXTS: Record<Exclude<Lang, 'en'>, Record<string, Partial<Record<LevelField, string>>>> = {
+  es: LEVELS_ES,
+};
+
 /** A level's title, goal or hint in the current language (English if untranslated). */
 export function levelText(level: Level, field: LevelField): string {
-  const tr = settings().lang === 'es' ? LEVELS_ES[level.id]?.[field] : undefined;
+  const lang = settings().lang;
+  const tr = lang === 'en' ? undefined : LEVEL_TEXTS[lang][level.id]?.[field];
   return tr ?? level[field] ?? '';
 }

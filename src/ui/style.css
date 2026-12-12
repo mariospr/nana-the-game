@@ -11,6 +11,7 @@
   --bevel: inset -4px -4px 0 rgba(0, 0, 0, 0.35), inset 4px 4px 0 rgba(255, 255, 255, 0.25);
 }
 
+
 * { box-sizing: border-box; }
 
 html, body {
@@ -131,9 +132,14 @@ button.go.running { background: var(--stop); }
   text-align: center;
   color: var(--accent);
   font-size: 22px;
-  white-space: nowrap;
+  line-height: 1.05;
+  /* Long goals (and longer languages' buttons) get a second line before an ellipsis. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 #goal b { font-weight: normal; color: var(--text); }
 
@@ -398,7 +404,7 @@ html, body {
   #toolbar { flex-wrap: wrap; row-gap: 4px; }
   #logo b { display: none; }
   #controls { margin-left: auto; }
-  #goal { order: 3; flex-basis: 100%; text-align: left; white-space: normal; font-size: 18px; line-height: 1.1; }
+  #goal { order: 3; flex-basis: 100%; text-align: left; white-space: normal; font-size: 18px; line-height: 1.25; }
   .drawer-toggle { display: none; }
 
   /* Stacked: the board (as wide as the screen), a row of buttons, then the bin. */

@@ -2,12 +2,7 @@ import { t } from '../i18n';
 import { h } from './dom';
 import { showModal } from './modal';
 import type { Screen } from './screens';
-import { settings, updateSettings, type Lang } from './settings';
-
-const LANGS: [Lang, string][] = [
-  ['en', 'English'],
-  ['es', 'Español'],
-];
+import { LANGS, settings, updateSettings, type Lang } from './settings';
 
 /** Removes saved progress and attempts, keeping settings and Workshop puzzles. */
 function resetProgress(): void {
