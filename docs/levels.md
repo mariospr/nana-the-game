@@ -142,7 +142,9 @@ The probe looks for shortcuts: parts of the known solution it still solves
 without (**redundant**), and how many random placements of the bin's parts
 solve the puzzle by luck, with the fewest pieces any of them needed. Aim for
 no redundant parts, at most 1 random solution in 300, and no random solution
-smaller than yours.
+smaller than yours. `SHOW=1` prints the random solutions it finds.
+`tools/flywheel.lab.ts` searches one known trick: a gear in a falling ball's
+path, belted to a free wheel, spins like a flywheel and can replace a chain.
 
 The lab prints, for each level, whether its solution works (and how fast),
 whether it solves itself, placement problems, and the robustness score.

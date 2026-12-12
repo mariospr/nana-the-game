@@ -11,7 +11,8 @@
 //   tries solve, or solve with fewer parts than the intended solution, has a
 //   shortcut worth closing.
 //
-// Environment: CHAPTER=src/levels/chapterN.ts, LEVEL=<id>, TRIES (default 300), SEED.
+// Environment: CHAPTER=src/levels/chapterN.ts, LEVEL=<id>, TRIES (default 300), SEED,
+// SHOW=1 to print the random solutions found.
 declare const process: { env: Record<string, string | undefined> };
 
 import { it } from 'vitest';
@@ -129,6 +130,7 @@ function randomTries(level: Level, tries: number, rand: () => number): { solved:
     tried++;
     if (r.solved) {
       solved++;
+      if (process.env.SHOW) console.log(`  random solution: ${JSON.stringify({ parts, links })}`);
       const n = parts.length + links.length;
       if (!best || n < best.n) best = { n, what: [...parts.map((p) => p.type), ...links.map((l) => l.kind)].join(' + ') };
     }
