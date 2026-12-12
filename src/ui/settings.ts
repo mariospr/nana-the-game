@@ -6,6 +6,7 @@ export const LANGS = [
   ['es', 'Español'],
   ['gl', 'Galego'],
   ['fr', 'Français'],
+  ['de', 'Deutsch'],
 ] as const;
 
 export type Lang = (typeof LANGS)[number][0];
