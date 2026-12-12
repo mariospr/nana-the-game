@@ -15,8 +15,65 @@ const PALETTE: Record<string, string> = {
   H: '#e43b44', // heart
   Z: '#ffffff', // "!" and "?"
   K: '#1a1c2c', // sleep "z"
+  S: '#e8eef6', // a whiff of scent
 };
 const OUTLINE = '#2a1a14';
+
+/**
+ * Head down, nose to the ground (13 rows; the legs show through the dots).
+ * Laid over a set of legs by withLegs().
+ */
+const NOSE_DOWN = [
+  '......................',
+  '......................',
+  '......................',
+  '...BBBBBBBBBB.........',
+  '..TBBBBBBBBBBBT.......',
+  '..TBBBBBBBBBBBTT......',
+  '..TTBBBBBBBBTTLTT.....',
+  '..tTWWWWWWWWWLLTTT....',
+  '...WWWWWWWWWWLLLTTT...',
+  '...WWWWWWWWWWWLLTTEW..',
+  '................TWWW..',
+  '.................WWWN.',
+  '......................',
+] as const;
+/** The same, nose drawn in a pixel: alternated, she snuffles. */
+const NOSE_DOWN_B = [
+  ...NOSE_DOWN.slice(0, 10),
+  '...............TWWW...',
+  '................WWWN..',
+  NOSE_DOWN[12],
+] as const;
+/** Head up, muzzle in the air, scenting the breeze. */
+const NOSE_UP = [
+  '..................WN..',
+  '................TTWW..',
+  '...............TTTWW..',
+  '...............TTEW...',
+  '...BBBBBBBBBB.TTTTT...',
+  '..TBBBBBBBBBBBLLTT....',
+  '..TBBBBBBBBBBBLLLW....',
+  '..TTBBBBBBBBTTLLW.....',
+  '..tTWWWWWWWWWTLL......',
+  '...WWWWWWWWWWWW.......',
+  '......................',
+  '......................',
+  '......................',
+] as const;
+/** The same, nose pushed forward a pixel. */
+const NOSE_UP_B = ['..................WWN.', ...NOSE_UP.slice(1)] as const;
+const LEGS_STAND = ['...WW.WW...WW.WW......', '...WW.WW...WW.WW......', '...Ww.Ww...Ww.Ww......'] as const;
+const LEGS_A = ['...WW..WW..WW..WW.....', '..WW....WW.WW...WW....', '..Ww.....w.w.....Ww...'] as const;
+const LEGS_B = ['....WWW.....WWW.......', '....WWW.....WWW.......', '....w.w.....w.w.......'] as const;
+
+/** A 13-row frame: the top over the given legs (in the bottom three rows). */
+function withLegs(top: readonly string[], legs: readonly string[]): string[] {
+  return top.map((row, y) => {
+    const under = legs[y - (top.length - legs.length)];
+    return under ? [...row].map((ch, x) => (ch === '.' ? under[x] : ch)).join('') : row;
+  });
+}
 
 /** Body frames without the tail; the tail is drawn separately so it can wag. */
 const BODY = {
@@ -65,21 +122,13 @@ const BODY = {
     '....WWW.....WWW.......',
     '....w.w.....w.w.......',
   ],
-  sniff: [
-    '......................',
-    '......................',
-    '......................',
-    '...BBBBBBBBBB.........',
-    '..TBBBBBBBBBBBTTT.....',
-    '..TBBBBBBBBBBBTTTTT...',
-    '..TTBBBBBBBBTTLTTEWW..',
-    '..tTWWWWWWWWWLLTTWWWN.',
-    '...WWWWWWWWWWLLLWWW...',
-    '...WWWWWWWWWWWLL......',
-    '...WW.WW...WW.WW......',
-    '...WW.WW...WW.WW......',
-    '...Ww.Ww...Ww.Ww......',
-  ],
+  sniff: withLegs(NOSE_DOWN, LEGS_STAND),
+  sniffB: withLegs(NOSE_DOWN_B, LEGS_STAND),
+  /** Following a scent trail: nose down, on the move. */
+  trackA: withLegs(NOSE_DOWN, LEGS_A),
+  trackB: withLegs(NOSE_DOWN_B, LEGS_B),
+  sniffAir: withLegs(NOSE_UP, LEGS_STAND),
+  sniffAirB: withLegs(NOSE_UP_B, LEGS_STAND),
   sit: [
     '.............TTT......',
     '............TTTTT.....',
@@ -129,6 +178,11 @@ const TAIL_AT: Record<Pose, [number, number]> = {
   walkA: [2, 5],
   walkB: [2, 5],
   sniff: [2, 4],
+  sniffB: [2, 4],
+  trackA: [2, 4],
+  trackB: [2, 4],
+  sniffAir: [2, 5],
+  sniffAirB: [2, 5],
   sit: [3, 10],
   lie: [2, 11],
 };
@@ -225,6 +279,7 @@ const ICONS = {
   bang: ['Z', 'Z', 'Z', '.', 'Z'],
   what: ['ZZZ', '..Z', '.ZZ', '...', '.Z.'],
   alarm: ['Z.Z', 'Z.Z', 'Z.Z', '...', 'Z.Z'],
+  scent: ['.SS..', 'S..S.', '...S.', '..S..', '.S...'],
 } as const;
 
 export type Icon = keyof typeof ICONS;
@@ -237,8 +292,8 @@ export function iconFrame(icon: Icon): HTMLCanvasElement {
     const px: Pixels = [Array(grid[0].length + 2).fill(null)];
     for (const row of grid) px.push([null, ...[...row].map((ch) => (ch === '.' ? null : PALETTE[ch])), null]);
     px.push(Array(grid[0].length + 2).fill(null));
-    // The sleepy "z" reads better as plain dark pixels; the rest get an outline.
-    c = toCanvas(icon === 'z' ? px : outline(px), false);
+    // The sleepy "z" and the faint whiff of scent read better without an outline.
+    c = toCanvas(icon === 'z' || icon === 'scent' ? px : outline(px), false);
     cache.set(key, c);
   }
   return c;

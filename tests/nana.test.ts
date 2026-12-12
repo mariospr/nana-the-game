@@ -97,6 +97,48 @@ describe('Nana, the beagle', () => {
     expect(top).toBeLessThan(2);
   });
 
+  it('is a nose with a dog attached: sniffs the floor, trails, the air and things around her', () => {
+    const sim = board([{ id: 'c', type: 'crate', x: 20, y: 1.5 }]);
+    const nana = new Nana(40, sim);
+    const seen = new Set<string>();
+    const turnsWhileScenting = new Set<number>();
+    const inspected: number[] = [];
+    let last = '';
+    live(nana, { sim }, 300, () => {
+      seen.add(nana.mood);
+      if (nana.mood === 'sniffAir') turnsWhileScenting.add((nana as unknown as { dir: number }).dir);
+      if (nana.mood === 'inspect' && last !== 'inspect') inspected.push(nana.x);
+      last = nana.mood;
+    });
+    for (const mood of ['sniff', 'track', 'sniffAir', 'inspect']) expect(seen, mood).toContain(mood);
+    // Scenting the air, she looks one way and then the other.
+    expect(turnsWhileScenting.size).toBe(2);
+    // What she inspected was the crate or the board's walls, right next to her.
+    for (const x of inspected) expect(Math.min(Math.abs(x - 18.5), Math.abs(x - 21.5), Math.abs(x - 2), Math.abs(x - 38))).toBeLessThan(1.2);
+  });
+
+  it('keeps her nose to herself while things move, and goes back to sniffing once all is quiet', () => {
+    const sim = new Simulation({ width: 40, height: 24, parts: [...frame(), { id: 'b', type: 'ball.rubber', x: 30, y: 1.5 }] });
+    const nana = new Nana(40, sim);
+    nana.x = 8;
+    for (let b = sim.world.getBodyList(); b; b = b.getNext()) if (b.isDynamic()) b.setLinearVelocity({ x: 1.5, y: 0 });
+    const sniffing = ['sniff', 'track', 'sniffAir', 'inspect'];
+    // The ball rolls slowly away: no danger, but something to watch.
+    live(nana, { sim, running: true }, 0.8, () => {
+      sim.step();
+      sim.step();
+      expect(sniffing).not.toContain(nana.mood);
+    });
+    for (let b = sim.world.getBodyList(); b; b = b.getNext()) if (b.isDynamic()) b.setLinearVelocity({ x: 0, y: 0 });
+    let sniffed = false;
+    live(nana, { sim, running: true }, 30, () => {
+      sim.step();
+      sim.step();
+      sniffed ||= sniffing.includes(nana.mood);
+    });
+    expect(sniffed).toBe(true);
+  });
+
   it("doesn't bark at a ball rolling away from her", () => {
     const { sim, nana, barks } = rolling(3, 8);
     live(nana, { sim, running: true }, 1, () => {

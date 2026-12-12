@@ -34,7 +34,14 @@ export interface Sprite {
 const SCALE = 2;
 const PX = SCALE / TEXELS;
 
-type State = 'walk' | 'sit' | 'sniff' | 'sleep' | 'watch' | 'dodge' | 'cheer';
+/**
+ * sniff: nose to the floor where she stands. track: following a scent trail,
+ * nose down. sniffAir: nose up, turning her head, scenting the breeze for
+ * something far off. inspect: a good sniff at a wall, a corner or a part.
+ */
+type State = 'walk' | 'sit' | 'sniff' | 'track' | 'sniffAir' | 'inspect' | 'sleep' | 'watch' | 'dodge' | 'cheer';
+/** The states where she is busy with her nose. */
+const SNIFFING: State[] = ['sniff', 'track', 'sniffAir', 'inspect'];
 
 const FLOOR = 1;
 /** Half her width, in blocks: how close she can get to walls and parts. */
@@ -52,6 +59,10 @@ const CLEARANCE = 0.35;
 const LEAP_WHEN = 0.18;
 const FALL = 30;
 const SLEEPY_AFTER = 30;
+/** Seconds of a quiet board, while a machine runs, before she goes back to sniffing. */
+const QUIET_AFTER = 2.5;
+/** Slower than speeds this small, a part is still enough to sniff. */
+const STILL = 0.15;
 /** Seconds between alarm barks, so a busy machine doesn't make her yap nonstop. */
 const BARK_EVERY = 1.5;
 /** When, in seconds into her celebration, she barks for joy. */
@@ -82,6 +93,12 @@ export class Nana {
   private segment: [number, number];
   private segmentAge = Infinity;
   private lastBark = -Infinity;
+  /** Seconds the board has been quiet, while a machine runs. */
+  private quiet = 0;
+  /** What she means to sniff when she gets there: a part or wall at x, or (null x) the floor. */
+  private sniffAt: { x: number | null } | null = null;
+  /** While scenting the air: whether she has looked the other way yet. */
+  private lookedAround = false;
   private lastWoof = -Infinity;
   private cheerWoofs = 0;
   /** Called when she barks at something dangerous (the play screen plays the sound). */
@@ -161,10 +178,11 @@ export class Nana {
     if (w.running) this.whileRunning(w, lo, hi, dt);
     else this.whileBuilding(w, lo, hi);
 
-    if (this.state === 'walk' || this.state === 'dodge') {
+    if (this.state === 'walk' || this.state === 'dodge' || this.state === 'track') {
       const d = this.target - this.x;
       if (Math.abs(d) < 0.05) {
-        if (this.state === 'walk') this.arrive(w);
+        if (this.state === 'track') this.go('sniff', rand(1, 2.2)); // The trail ends here.
+        else if (this.state === 'walk') this.arrive();
         else if (this.y === FLOOR) this.go(w.running ? 'watch' : 'sit', rand(2, 4));
       } else {
         this.dir = d > 0 ? 1 : -1;
@@ -210,36 +228,106 @@ export class Nana {
       return;
     }
 
+    this.scentTheAir(lo, hi);
     if (this.state !== 'walk' && this.stateTime > this.stateLength) {
       if (this.y === FLOOR && Math.random() < 0.12 && this.clock - this.lastWoof > WOOF_EVERY) {
         // Just because.
         this.happyWoof();
         this.go('sit', rand(1.5, 3));
-      } else if (Math.random() < 0.3) {
-        this.go('sniff', rand(1.2, 2.2));
       } else {
-        this.walkTo(rand(lo, hi), WALK);
+        this.pastime(w.sim, lo, hi);
       }
     }
+  }
+
+  /**
+   * What a beagle does with a quiet moment: mostly, use her nose. Sniff the
+   * floor, follow a trail, scent the air, or go and sniff whatever is at
+   * either end of her stretch of floor (a wall, a corner, a crate, a ball),
+   * as long as it is perfectly still.
+   */
+  private pastime(sim: Simulation, lo: number, hi: number): void {
+    const r = Math.random();
+    if (r < 0.2) {
+      this.go('sniff', rand(1.5, 3.5));
+    } else if (r < 0.36) {
+      const to = this.x + (Math.random() < 0.5 ? -1 : 1) * rand(2, 6);
+      this.target = Math.max(lo, Math.min(hi, to));
+      this.speed = WALK * 0.45;
+      this.go('track', Infinity);
+    } else if (r < 0.54) {
+      this.go('sniffAir', rand(2.2, 3.6));
+      this.lookedAround = false;
+      this.say('scent', 1.2);
+    } else if (r < 0.78 && this.goSniffSomething(sim, lo, hi)) {
+      // On her way.
+    } else {
+      this.walkTo(rand(lo, hi), WALK);
+    }
+  }
+
+  /** Nose up, she turns her head about; now and then she catches a scent and goes after it. */
+  private scentTheAir(lo: number, hi: number): void {
+    if (this.state !== 'sniffAir') return;
+    if (!this.lookedAround && this.stateTime > this.stateLength * 0.5) {
+      this.lookedAround = true;
+      this.dir = this.dir > 0 ? -1 : 1;
+      this.say('scent', 1);
+    }
+    if (this.stateTime > this.stateLength && Math.random() < 0.5) {
+      // Caught something! Off to where it seems to come from, then nose down.
+      const to = this.x + this.dir * rand(5, 12);
+      if (to > lo + 1 && to < hi - 1) {
+        this.walkTo(to, TROT);
+        this.sniffAt = { x: null };
+      }
+    }
+  }
+
+  /** Walks up to something quiet at one end of her stretch of floor, to sniff it. */
+  private goSniffSomething(sim: Simulation, lo: number, hi: number): boolean {
+    const ends = [
+      { at: lo, x: lo - HALF },
+      { at: hi, x: hi + HALF },
+    ].filter((e) => Math.abs(e.at - this.x) > 0.6 && isStill(sim, e.x));
+    if (!ends.length) return false;
+    // Rather the nearer one.
+    ends.sort((a, b) => Math.abs(a.at - this.x) - Math.abs(b.at - this.x));
+    const end = ends.length > 1 && Math.random() < 0.3 ? ends[1] : ends[0];
+    this.walkTo(end.at, WALK);
+    this.sniffAt = { x: end.x };
+    return true;
   }
 
   private lookAt: number | null = null;
 
   private whileRunning(w: NanaWorld, lo: number, hi: number, dt: number): void {
-    if (this.state === 'sleep' || this.state === 'sit' || this.state === 'sniff') this.go('watch', Infinity);
-    if (this.state === 'walk') this.go('watch', Infinity);
-
     // Watch the busiest thing on the board; bark and get clear of anything about to hit her.
+    // Once everything has been quiet a while, she goes back to her nose.
     let busiest = 0.5;
+    let busiestX = this.x;
     for (let b = w.sim.world.getBodyList(); b; b = b.getNext()) {
       if (!b.isDynamic() || w.sim.isRemoved(b)) continue;
-      const v = b.getLinearVelocity();
-      const pos = b.getPosition();
-      const speed = Math.hypot(v.x, v.y);
+      const speed = b.getLinearVelocity().length();
       if (speed > busiest) {
         busiest = speed;
-        if (Math.abs(pos.x - this.x) > 0.3) this.dir = pos.x > this.x ? 1 : -1;
+        busiestX = b.getPosition().x;
       }
+    }
+    this.quiet = busiest > 0.5 ? 0 : this.quiet + dt;
+    const calm = this.quiet > QUIET_AFTER;
+    if (calm) this.scentTheAir(lo, hi);
+    if (!calm) {
+      if (this.state === 'sleep' || this.state === 'sit' || this.state === 'walk' || SNIFFING.includes(this.state)) {
+        this.go('watch', Infinity);
+        this.sniffAt = null;
+      }
+      if (this.state === 'watch' && Math.abs(busiestX - this.x) > 0.3) this.dir = busiestX > this.x ? 1 : -1;
+    } else if (this.state === 'watch' || (this.state === 'sit' && this.stateTime > this.stateLength) || (SNIFFING.includes(this.state) && this.state !== 'track' && this.stateTime > this.stateLength)) {
+      this.pastime(w.sim, lo, hi);
+    }
+    for (let b = w.sim.world.getBodyList(); b; b = b.getNext()) {
+      if (!b.isDynamic() || w.sim.isRemoved(b)) continue;
       if (this.state === 'dodge' || this.y > FLOOR) continue;
       const threat = this.threat(b);
       if (threat) this.dodge(threat, b, w.sim, lo, hi);
@@ -389,7 +477,18 @@ export class Nana {
     return this.lastBark > -Infinity;
   }
 
-  private arrive(w: NanaWorld): void {
+  private arrive(): void {
+    if (this.sniffAt) {
+      const { x } = this.sniffAt;
+      this.sniffAt = null;
+      if (x === null) {
+        this.go('sniff', rand(1.8, 3)); // Where the scent was.
+      } else {
+        this.dir = x > this.x ? 1 : -1;
+        this.go('inspect', rand(1.8, 3.5));
+      }
+      return;
+    }
     if (this.lookAt !== null) {
       this.dir = this.lookAt > this.x ? 1 : -1;
       this.lookAt = null;
@@ -397,10 +496,11 @@ export class Nana {
       this.say('what', 1.4);
       return;
     }
-    this.go(Math.random() < 0.4 && !w.running ? 'sniff' : 'sit', rand(2.5, 6));
+    this.go(Math.random() < 0.4 ? 'sniff' : 'sit', rand(2.5, 6));
   }
 
   private walkTo(x: number, speed: number): void {
+    this.sniffAt = null;
     this.target = x;
     this.speed = speed;
     this.go('walk', Infinity);
@@ -436,8 +536,18 @@ export class Nana {
         tail = wag ? 'up' : 'wag';
         break;
       case 'sniff':
-        pose = 'sniff';
+      case 'inspect':
+        // The nose twitches as she sniffs.
+        pose = Math.floor(this.clock / 0.13) % 2 ? 'sniff' : 'sniffB';
         tail = wag ? 'up' : 'wag';
+        break;
+      case 'track':
+        pose = Math.floor(this.clock / 0.22) % 2 ? 'trackA' : 'trackB';
+        tail = wag ? 'up' : 'wag';
+        break;
+      case 'sniffAir':
+        pose = Math.floor(this.clock / 0.18) % 2 ? 'sniffAir' : 'sniffAirB';
+        tail = 'up';
         break;
       case 'sleep':
         pose = 'lie';
@@ -473,6 +583,20 @@ interface Threat {
   vx: number;
   width: number;
   height: number;
+}
+
+/** Whether whatever stands on the floor around x (a wall, a part) is still: safe to sniff. */
+function isStill(sim: Simulation, x: number): boolean {
+  for (let b = sim.world.getBodyList(); b; b = b.getNext()) {
+    if (sim.isRemoved(b) || !b.isDynamic()) continue;
+    for (let f = b.getFixtureList(); f; f = f.getNext()) {
+      const a = f.getAABB(0);
+      if (a.upperBound.y <= FLOOR || a.lowerBound.y >= FLOOR + HEIGHT + 1) continue;
+      if (a.lowerBound.x > x + 0.6 || a.upperBound.x < x - 0.6) continue;
+      if (b.getLinearVelocity().length() > STILL || Math.abs(b.getAngularVelocity()) > 0.5) return false;
+    }
+  }
+  return true;
 }
 
 function airborne(b: Body): boolean {
