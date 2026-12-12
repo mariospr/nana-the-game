@@ -3,10 +3,11 @@ import { t } from './i18n';
 import { levelText } from './levels/text';
 import '@fontsource/silkscreen/700.css';
 import '@fontsource/vt323/400.css';
-import { sfx, startMusic, unlockAudio } from './audio/sound';
+import { playTune, sfx, startMusic, unlockAudio } from './audio/sound';
+import { tuneFor } from './audio/tunes';
 import { demoScene } from './levels/demo';
 import { showcaseScene } from './levels/showcase';
-import { findLevel, nextLevel } from './levels/index';
+import { allLevels, findLevel, nextLevel } from './levels/index';
 import type { Level } from './levels/types';
 import { allParts } from './parts/registry';
 import { PlayScreen } from './ui/play';
@@ -123,6 +124,8 @@ function playCustom(level: CustomLevel, back: () => void): void {
 
 function play(level: Level): void {
   const next = nextLevel(level.id);
+  // Each puzzle has its tune: the ten take turns through the game. Menus keep the last one.
+  playTune(tuneFor(allLevels().indexOf(level)));
   show(
     new PlayScreen({
       title: levelText(level, 'title'),

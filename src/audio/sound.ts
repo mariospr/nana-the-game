@@ -1,6 +1,7 @@
 import type { Impact } from '../core/sim';
 import type { Material } from '../parts/types';
 import { onSettings, settings } from '../ui/settings';
+import { compile, TUNES, type NoteEvent } from './tunes';
 
 // Every sound is synthesised on the fly with Web Audio: no sample files.
 
@@ -194,49 +195,119 @@ export function playImpacts(impacts: readonly Impact[], afterTick: number): numb
   return last;
 }
 
-// ---- Music: a small original chiptune loop ----
+// ---- Music: ten small original chiptunes (see tunes.ts) ----
 
 const NOTE = (n: number) => 440 * 2 ** ((n - 69) / 12);
-const BPM = 112;
-/** Lead melody in MIDI note numbers (0 = rest), one entry per eighth note; 4 bars, then 4 more. */
-const LEAD = [
-  72, 0, 76, 79, 77, 76, 74, 0, 72, 74, 76, 0, 74, 72, 71, 0,
-  69, 0, 72, 76, 74, 72, 71, 0, 72, 0, 67, 0, 0, 0, 0, 0,
-  72, 0, 76, 79, 81, 79, 77, 76, 74, 76, 77, 0, 76, 74, 72, 0,
-  71, 72, 74, 0, 79, 77, 76, 74, 72, 0, 72, 0, 0, 0, 0, 0,
-];
-/** Bass roots per bar (C, A minor, F, G, C, A minor, D minor, G). */
-const BASS = [48, 45, 41, 43, 48, 45, 50, 43];
+const SONGS = TUNES.map(compile);
 
 let musicTimer = 0;
-let nextTime = 0;
-let step = 0;
+let song = SONGS[0];
+/** Each tune plays through its own gain, so a change of tune can fade the old one out. */
+let songBus: GainNode | null = null;
+let songStart = 0;
+let loop = 0;
+let next = 0;
+
+/** A held note for the music: quick attack, a gentle sag while held, then a short release. */
+function note(type: OscillatorType, midi: number, at: number, dur: number, peak: number, legato: boolean, bus: AudioNode): void {
+  const a = ctx!;
+  const o = a.createOscillator();
+  o.type = type;
+  o.frequency.value = NOTE(midi);
+  const g = a.createGain();
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(peak, at + 0.006);
+  if (legato) {
+    const end = Math.max(at + 0.02, at + dur - 0.04);
+    g.gain.linearRampToValueAtTime(peak * 0.6, end);
+    g.gain.exponentialRampToValueAtTime(0.0001, end + 0.06);
+    // A touch of vibrato on long notes.
+    if (dur > 0.3) {
+      const lfo = a.createOscillator();
+      const depth = a.createGain();
+      lfo.frequency.value = 5.5;
+      depth.gain.setValueAtTime(0, at);
+      depth.gain.linearRampToValueAtTime(NOTE(midi) * 0.006, at + 0.25);
+      lfo.connect(depth).connect(o.frequency);
+      lfo.start(at);
+      lfo.stop(end + 0.1);
+    }
+  } else {
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.006 + dur * 0.9);
+  }
+  o.connect(g).connect(bus);
+  o.start(at);
+  o.stop(at + dur + 0.12);
+}
+
+function playEvent(e: NoteEvent, at: number, s16: number): void {
+  const bus = songBus!;
+  const delay = at - ctx!.currentTime;
+  const dur = e.dur * s16;
+  const t = song.tune;
+  const lead = t.leadPeak ?? 0.07;
+  switch (e.voice) {
+    case 'lead': return note(t.leadWave, e.midi, at, dur, lead, !!t.legato, bus);
+    case 'echo': return note(t.leadWave, e.midi, at, dur, lead * 0.3, !!t.legato, bus);
+    case 'bass': return note('triangle', e.midi, at, Math.min(dur, s16 * 6), 0.22, true, bus);
+    case 'arp': return note(t.arpWave ?? 'square', e.midi, at, Math.min(dur, s16 * 2), t.arpWave === 'square' || !t.arpWave ? 0.03 : 0.07, false, bus);
+    case 'kick': return tone('sine', 110, 45, { decay: 0.1, peak: 0.3 }, delay, bus);
+    case 'snare':
+      hiss('bandpass', 1800, { decay: 0.09, peak: 0.1 }, delay, bus);
+      return tone('triangle', 190, 140, { decay: 0.05, peak: 0.08 }, delay, bus);
+    case 'hat': return hiss('highpass', 7000, { decay: 0.03, peak: 0.05 }, delay, bus);
+    case 'open': return hiss('highpass', 6000, { decay: 0.18, peak: 0.04 }, delay, bus);
+  }
+}
 
 function scheduleMusic(): void {
   const a = audio();
-  if (!a || a.state !== 'running') return;
-  const eighth = 60 / BPM / 2;
-  while (nextTime < a.currentTime + 0.3) {
-    const t = nextTime - a.currentTime;
-    const n = LEAD[step % LEAD.length];
-    if (n) tone('square', NOTE(n), NOTE(n), { decay: eighth * 0.9, peak: 0.07 }, t, musicBus);
-    if (step % 2 === 0) {
-      const root = BASS[Math.floor(step / 8) % BASS.length];
-      tone('triangle', NOTE(root), NOTE(root), { decay: eighth * 1.6, peak: 0.22 }, t, musicBus);
+  if (!a || a.state !== 'running' || !songBus) return;
+  const s16 = 60 / song.tune.bpm / 4;
+  const swing = (song.tune.swing ?? 0) * s16;
+  for (;;) {
+    const e = song.events[next];
+    const at = songStart + (loop * song.length + e.at) * s16 + (e.at % 4 === 2 ? swing : 0);
+    if (at > a.currentTime + 0.3) break;
+    // Notes that fell behind (say, after the tab was hidden) are skipped, not crammed in.
+    if (at >= a.currentTime - 0.05) playEvent(e, Math.max(at, a.currentTime), s16);
+    if (++next === song.events.length) {
+      next = 0;
+      loop++;
     }
-    if (step % 4 === 2) hiss('highpass', 7000, { decay: 0.03, peak: 0.05 }, t, musicBus);
-    if (step % 8 === 0) tone('sine', 110, 45, { decay: 0.1, peak: 0.3 }, t, musicBus);
-    nextTime += eighth;
-    step++;
   }
+}
+
+function begin(a: AudioContext): void {
+  songStart = a.currentTime + 0.1;
+  loop = 0;
+  next = 0;
+}
+
+/** Switches to a tune (by its number in TUNES), fading out the one playing. */
+export function playTune(index: number): void {
+  const wanted = SONGS[index % SONGS.length];
+  if (wanted === song) return;
+  song = wanted;
+  const a = ctx;
+  if (!a || !songBus) return;
+  const old = songBus;
+  old.gain.setValueAtTime(old.gain.value, a.currentTime);
+  old.gain.linearRampToValueAtTime(0, a.currentTime + 0.4);
+  setTimeout(() => old.disconnect(), 1000);
+  songBus = a.createGain();
+  songBus.connect(musicBus);
+  begin(a);
+  songStart += 0.3;
 }
 
 /** Starts the background music (it keeps looping until stopped). */
 export function startMusic(): void {
   const a = audio();
   if (!a || musicTimer) return;
-  nextTime = a.currentTime + 0.1;
-  step = 0;
+  songBus ??= a.createGain();
+  songBus.connect(musicBus);
+  begin(a);
   musicTimer = window.setInterval(scheduleMusic, 100);
 }
 
