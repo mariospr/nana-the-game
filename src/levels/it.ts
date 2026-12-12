@@ -182,54 +182,54 @@ export const LEVELS_IT: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'La torta è un nastro trasportatore: deve portare le candele fino a quella accesa a sinistra. Gli ingranaggi che si incastrano girano in versi opposti.',
   },
   // Chapter 5: Grand contraptions
-  'grand-wrong-way': {
-    title: 'Tutto al contrario',
-    goal: 'Fai scoppiare il palloncino.',
-    hint: 'La cinghia deve portare la candela a sinistra. Gli ingranaggi a contatto girano nel verso opposto.',
-  },
-  'grand-updraft': {
-    title: 'Corrente ascensionale',
-    goal: 'Fai scoppiare il palloncino.',
-    hint: "Un trampolino può far rimbalzare la palla oltre il muro. L'interruttore ha corrente per una cosa sola: che sia un ventilatore.",
-  },
-  'grand-relay': {
-    title: 'Corsa a staffetta',
+  'grand-wheelhouse': {
+    title: 'Mulino al contrario',
     goal: 'Accendi la lampadina.',
-    hint: "La palla che rotola può far scattare il primo interruttore. Quell'interruttore può azionare il motore, il motore la cinghia, e la cinghia porta la palla fino all'altalena.",
+    hint: 'La ruota a pale gira in un solo verso, ma il nastro deve portare la palla verso sinistra.',
   },
-  'grand-counterweight': {
-    title: 'Contrappeso',
-    goal: 'Accendi la lampadina.',
-    hint: "La palla pesante può tirare giù il secchio, e il peso all'altro capo della sua corda sale.",
-  },
-  'grand-mill': {
-    title: 'Mulino alla rovescia',
-    goal: 'Fai finire la pallina da tennis nel secchio.',
-    hint: 'Una ruota a pale continua a girare quando qualcosa di pesante le atterra sopra. I generatori che girano producono corrente.',
-  },
-  'grand-demolition': {
-    title: 'Squadra demolizioni',
-    goal: 'Fai finire la palla pesante nel secchio.',
-    hint: 'Fai cadere le tessere del domino. Poi la dinamite fa il lavoro pesante, ma le serve una rampa su cui atterrare.',
-  },
-  'grand-two-birds': {
-    title: 'Due piccioni con una palla',
-    goal: 'Fai scoppiare il palloncino e accendi la lampadina.',
-    hint: "Una sola palla pesante deve fare tutte e due le cose: far girare la ruota a pale mentre scende, poi atterrare sull'altalena.",
-  },
-  'grand-long-way': {
-    title: 'La strada più lunga',
-    goal: 'Fai volare la palla grande fino in cima al camino.',
-    hint: "Fai passare la palla pesante oltre il muro e falla finire nel secchio. Il peso all'altro capo della corda può far scattare un interruttore mentre sale.",
-  },
-  'grand-gear-train': {
-    title: 'Treno di ingranaggi',
-    goal: 'Fai finire la palla pesante nel secchio.',
-    hint: 'Il motore e il generatore sono troppo lontani per una sola coppia di ingranaggi. Costruisci una catena, dente contro dente.',
-  },
-  'grand-finale': {
-    title: 'Gran finale',
+  'grand-candle-express': {
+    title: 'Candela express',
     goal: 'Accendi la lampadina e fai scoppiare il palloncino.',
-    hint: 'Segui la palla pesante: interruttore, cinghia, ruota a pale, secchio. Ogni ruota che fa girare può fare un lavoro.',
+    hint: 'La candela brucia ogni corda davanti a cui passa. Un peso che cade può lanciare in alto una cassa, e il nastro in movimento può far girare un generatore.',
+  },
+  'grand-uphill': {
+    title: 'In salita',
+    goal: 'Porta la cassa nel carrello.',
+    hint: "Il nastro inclinato è l'unico modo per salire, ma il suo motore lo farebbe scorrere in discesa. Fai invece girare la sua ruota con un motore tuo.",
+  },
+  'grand-quarry': {
+    title: 'Cava',
+    goal: 'Porta il masso nel carrello della miniera.',
+    hint: 'Fai rimbalzare la palla pesante oltre il muro. Collegato alla corrente, il nastro girerebbe nel verso sbagliato. E qualcosa deve fermare il masso dopo il botto.',
+  },
+  'grand-air-ball': {
+    title: "Colpo d'aria",
+    goal: 'Fai finire la palla grande nel secchio.',
+    hint: "Libera il palloncino: può far scattare l'interruttore. Per un palloncino una rampa funziona capovolta, e nel tubo c'è giusto lo spazio per un ventilatore.",
+  },
+  'grand-crane': {
+    title: 'Gruista',
+    goal: 'Fai scoppiare il palloncino.',
+    hint: "Solo la cassa può raggiungere l'interruttore sul tetto. Una corda su due carrucole trasforma un peso che cade in una gru.",
+  },
+  'grand-airlift': {
+    title: 'Ponte aereo',
+    goal: 'Porta la cassa sulla sporgenza in alto.',
+    hint: 'Un palloncino può portare la cassa, e il vento può guidarlo. Le due prese a muro sono occupate, ma il motore acceso può far girare un generatore.',
+  },
+  'grand-power-plant': {
+    title: 'Centrale elettrica',
+    goal: 'Fai scoppiare il palloncino.',
+    hint: "Fai girare la ruota a pale per azionare il generatore e il nastro. Dopo il botto, il peso che cade può tirare su la cassa fino all'interruttore.",
+  },
+  'grand-fireworks': {
+    title: "Fuochi d'artificio",
+    goal: 'Fai scoppiare tutti e tre i palloncini della festa.',
+    hint: "Libera il palloncino piccolo e guidalo su fino all'interruttore. Collegato alla corrente, il nastro girerebbe nel verso sbagliato.",
+  },
+  'grand-showstopper': {
+    title: 'Gran finale',
+    goal: 'Accendi la lampadina e fai scoppiare il palloncino grande.',
+    hint: 'La candela libera il palloncino piccolo mentre va verso la dinamite. Dopo il botto, un peso che cade può tirare su la cassa.',
   },
 };

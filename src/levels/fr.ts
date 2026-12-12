@@ -182,54 +182,54 @@ export const LEVELS_FR: Record<string, Partial<Record<LevelField, string>>> = {
     hint: "Le gâteau est un tapis roulant : il doit amener les bougies jusqu’à celle qui brûle, à gauche. Des engrenages en prise tournent en sens inverse.",
   },
   // Chapter 5: Grand contraptions
-  'grand-wrong-way': {
-    title: "Sens dessus dessous",
-    goal: "Fais éclater le ballon.",
-    hint: "Le tapis doit emmener la bougie vers la gauche. Des engrenages emboîtés tournent en sens inverse.",
-  },
-  'grand-updraft': {
-    title: "Ça souffle !",
-    goal: "Fais éclater le ballon.",
-    hint: "Un trampoline peut faire rebondir la balle par-dessus le mur. L’interrupteur n’alimente qu’une seule chose : que ce soit un ventilateur.",
-  },
-  'grand-relay': {
-    title: "Course de relais",
-    goal: "Allume l’ampoule.",
-    hint: "La balle qui roule peut basculer le premier interrupteur. Cet interrupteur peut faire marcher le moteur, le moteur le tapis, et le tapis amène la balle jusqu’à la bascule.",
-  },
-  'grand-counterweight': {
-    title: "Juste contrepoids",
-    goal: "Allume l’ampoule.",
-    hint: "La boule lourde peut tirer le seau vers le bas, et le poids à l’autre bout de sa corde monte.",
-  },
-  'grand-mill': {
+  'grand-wheelhouse': {
     title: "Moulin à l’envers",
-    goal: "Mets la balle de tennis dans le seau.",
-    hint: "Une roue à aubes continue de tourner une fois que quelque chose de lourd tombe dessus. Un générateur qui tourne produit de l’électricité.",
+    goal: "Allume l’ampoule.",
+    hint: "La roue à aubes ne tourne que dans un sens, mais le tapis doit emporter la balle vers la gauche.",
   },
-  'grand-demolition': {
-    title: "Équipe de démolition",
-    goal: "Mets la boule lourde dans le seau.",
-    hint: "Fais tomber les dominos. Ensuite, la dynamite fait le gros du travail, mais il lui faut une rampe où atterrir.",
-  },
-  'grand-two-birds': {
-    title: "Coup double",
-    goal: "Fais éclater le ballon et allume l’ampoule.",
-    hint: "Une seule boule lourde doit faire les deux : faire tourner la roue à aubes en descendant, puis tomber sur la bascule.",
-  },
-  'grand-long-way': {
-    title: "Le chemin des écoliers",
-    goal: "Fais monter la grosse balle tout en haut de la cheminée.",
-    hint: "Fais passer la boule lourde par-dessus le mur et dans le seau. Le poids à l’autre bout de la corde peut basculer un interrupteur en montant.",
-  },
-  'grand-gear-train': {
-    title: "Dent pour dent",
-    goal: "Mets la boule lourde dans le seau.",
-    hint: "Le moteur et le générateur sont trop loin l’un de l’autre pour une seule paire d’engrenages. Fais une chaîne, dent contre dent.",
-  },
-  'grand-finale': {
-    title: "Bouquet final",
+  'grand-candle-express': {
+    title: "Bougie express",
     goal: "Allume l’ampoule et fais éclater le ballon.",
-    hint: "Suis la boule lourde : interrupteur, tapis, roue à aubes, seau. Chaque roue qu’elle fait tourner peut servir à quelque chose.",
+    hint: "La bougie brûle toutes les cordes devant lesquelles elle passe. Un poids qui tombe peut projeter une caisse en l’air, et le tapis en marche peut faire tourner un générateur.",
+  },
+  'grand-uphill': {
+    title: "Ça grimpe",
+    goal: "Mets la caisse dans le wagonnet.",
+    hint: "Le tapis incliné est le seul moyen de monter, mais son propre moteur le ferait tourner vers le bas. Fais plutôt tourner sa roue avec un moteur à toi.",
+  },
+  'grand-quarry': {
+    title: "Carrière",
+    goal: "Mets le rocher dans le wagonnet de mine.",
+    hint: "Fais rebondir la boule lourde par-dessus le mur. Branché, le tapis tournerait dans le mauvais sens. Et il faut quelque chose pour arrêter le rocher après le boum.",
+  },
+  'grand-air-ball': {
+    title: "Appel d’air",
+    goal: "Mets la grosse balle dans le seau.",
+    hint: "Détache le ballon : il peut faire basculer l’interrupteur. Pour un ballon, une rampe s’utilise à l’envers, et il y a juste la place pour un ventilateur dans le tuyau.",
+  },
+  'grand-crane': {
+    title: "Grutier",
+    goal: "Fais éclater le ballon.",
+    hint: "Seule la caisse peut atteindre l’interrupteur sur le toit. Une corde passée sur deux poulies transforme un poids qui tombe en grue.",
+  },
+  'grand-airlift': {
+    title: "Pont aérien",
+    goal: "Pose la caisse sur la corniche du haut.",
+    hint: "Un ballon peut porter la caisse, et le vent peut le guider. Les deux prises murales sont occupées, mais le moteur en marche peut faire tourner un générateur.",
+  },
+  'grand-power-plant': {
+    title: "Centrale électrique",
+    goal: "Fais éclater le ballon.",
+    hint: "Fais tourner la roue à aubes pour faire marcher le générateur et le tapis. Après le boum, le poids qui tombe peut hisser la caisse jusqu’à l’interrupteur.",
+  },
+  'grand-fireworks': {
+    title: "Feu d’artifice",
+    goal: "Fais éclater les trois ballons de fête.",
+    hint: "Libère le petit ballon et guide-le vers le haut, jusqu’à l’interrupteur. Branché, le tapis tournerait dans le mauvais sens.",
+  },
+  'grand-showstopper': {
+    title: "Le clou du spectacle",
+    goal: "Allume l’ampoule et fais éclater le gros ballon.",
+    hint: "La bougie libère le petit ballon en chemin vers la dynamite. Après le boum, un poids qui tombe peut hisser la caisse.",
   },
 };

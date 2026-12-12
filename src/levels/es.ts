@@ -182,54 +182,54 @@ export const LEVELS_ES: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'La tarta es una cinta transportadora: tiene que llevar las velas hasta la que arde a la izquierda. Los engranajes que encajan giran en sentido contrario.',
   },
   // Chapter 5: Grand contraptions
-  'grand-wrong-way': {
-    title: 'Al revés',
-    goal: 'Revienta el globo.',
-    hint: 'La correa tiene que llevar la vela hacia la izquierda. Los engranajes encajados giran en sentido contrario.',
-  },
-  'grand-updraft': {
-    title: 'Corriente ascendente',
-    goal: 'Revienta el globo.',
-    hint: 'Una cama elástica puede hacer que la pelota bote por encima del muro. El interruptor tiene electricidad para una sola cosa: que sea un ventilador.',
-  },
-  'grand-relay': {
-    title: 'Carrera de relevos',
-    goal: 'Enciende la bombilla.',
-    hint: 'La pelota que rueda puede accionar el primer interruptor. Ese interruptor puede mover el motor, el motor la correa, y la correa lleva la pelota hasta el balancín.',
-  },
-  'grand-counterweight': {
-    title: 'Contrapeso',
-    goal: 'Enciende la bombilla.',
-    hint: 'La bola pesada puede tirar del cubo hacia abajo, y la pesa del otro extremo de su cuerda sube.',
-  },
-  'grand-mill': {
+  'grand-wheelhouse': {
     title: 'Molino al revés',
-    goal: 'Mete la pelota de tenis en el cubo.',
-    hint: 'Una rueda de paletas sigue girando cuando algo pesado cae sobre ella. Los generadores que giran producen electricidad.',
+    goal: 'Enciende la bombilla.',
+    hint: 'La rueda de paletas solo gira en un sentido, pero la cinta tiene que llevar la pelota hacia la izquierda.',
   },
-  'grand-demolition': {
-    title: 'Equipo de demolición',
-    goal: 'Mete la bola pesada en el cubo.',
-    hint: 'Derriba las fichas de dominó. Luego la dinamita hace el trabajo duro, pero necesita una rampa donde caer.',
-  },
-  'grand-two-birds': {
-    title: 'Dos pájaros de una pelota',
-    goal: 'Revienta el globo y enciende la bombilla.',
-    hint: 'Una sola bola pesada tiene que hacer las dos cosas: hacer girar la rueda de paletas al bajar y luego caer sobre el balancín.',
-  },
-  'grand-long-way': {
-    title: 'El camino largo',
-    goal: 'Haz flotar la pelota grande hasta lo alto de la chimenea.',
-    hint: 'Pasa la bola pesada por encima del muro y métela en el cubo. La pesa del otro extremo de la cuerda puede accionar un interruptor al subir.',
-  },
-  'grand-gear-train': {
-    title: 'Tren de engranajes',
-    goal: 'Mete la bola pesada en el cubo.',
-    hint: 'El motor y el generador están demasiado lejos para un solo par de engranajes. Monta una cadena, diente con diente.',
-  },
-  'grand-finale': {
-    title: 'Gran final',
+  'grand-candle-express': {
+    title: 'Vela exprés',
     goal: 'Enciende la bombilla y revienta el globo.',
-    hint: 'Sigue a la bola pesada: interruptor, correa, rueda de paletas, cubo. Cada rueda que hace girar puede hacer algún trabajo.',
+    hint: 'La vela quema todas las cuerdas por las que pasa. Una pesa que cae puede lanzar una caja hacia arriba, y la cinta en marcha puede hacer girar un generador.',
+  },
+  'grand-uphill': {
+    title: 'Cuesta arriba',
+    goal: 'Mete la caja en la vagoneta.',
+    hint: 'La cinta inclinada es el único camino hacia arriba, pero su propio motor la haría ir cuesta abajo. Mejor haz girar su rueda con un motor tuyo.',
+  },
+  'grand-quarry': {
+    title: 'Vuelta a la cantera',
+    goal: 'Mete la roca en la vagoneta de la mina.',
+    hint: 'Haz que la bola pesada bote por encima del muro. Enchufada, la cinta iría en el sentido equivocado. Y algo tiene que frenar la roca después de la explosión.',
+  },
+  'grand-air-ball': {
+    title: 'Por los aires',
+    goal: 'Mete la pelota grande en el cubo.',
+    hint: 'Suelta el globo cortando su cuerda: puede accionar el interruptor. Para un globo, una rampa funciona boca abajo, y en la tubería cabe justo un ventilador.',
+  },
+  'grand-crane': {
+    title: 'Gruista',
+    goal: 'Revienta el globo.',
+    hint: 'Solo la caja puede llegar al interruptor del tejado. Una cuerda que pasa por dos poleas convierte una pesa que cae en una grúa.',
+  },
+  'grand-airlift': {
+    title: 'Puente aéreo',
+    goal: 'Sube la caja a la repisa alta.',
+    hint: 'Un globo puede llevar la caja, y el viento puede guiarlo. Los dos enchufes de pared están ocupados, pero el motor en marcha puede hacer girar un generador.',
+  },
+  'grand-power-plant': {
+    title: 'Gran central',
+    goal: 'Revienta el globo.',
+    hint: 'Haz girar la rueda de paletas para mover el generador y la cinta. Después de la explosión, la pesa que cae puede subir la caja hasta el interruptor.',
+  },
+  'grand-fireworks': {
+    title: 'Fuegos artificiales',
+    goal: 'Revienta los tres globos de la fiesta.',
+    hint: 'Libera el globo pequeño y guíalo hasta el interruptor. Enchufada, la cinta iría en el sentido equivocado.',
+  },
+  'grand-showstopper': {
+    title: 'Fin de fiesta',
+    goal: 'Enciende la bombilla y revienta el globo grande.',
+    hint: 'La vela libera el globo pequeño de camino a la dinamita. Después de la explosión, una pesa que cae puede subir la caja.',
   },
 };

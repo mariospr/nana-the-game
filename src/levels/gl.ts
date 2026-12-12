@@ -182,54 +182,54 @@ export const LEVELS_GL: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'A torta é unha cinta transportadora: ten que levar as velas ata a que arde á esquerda. As engrenaxes encaixadas xiran en sentido contrario.',
   },
   // Chapter 5: Grand contraptions
-  'grand-wrong-way': {
-    title: 'Ao revés',
-    goal: 'Rebenta o globo.',
-    hint: 'A correa ten que levar a vela cara á esquerda. As engrenaxes encaixadas xiran en sentido contrario.',
-  },
-  'grand-updraft': {
-    title: 'Todo cara arriba',
-    goal: 'Rebenta o globo.',
-    hint: 'Unha cama elástica pode facer que a pelota bote por riba do muro. O interruptor ten electricidade para unha soa cousa: que sexa un ventilador.',
-  },
-  'grand-relay': {
-    title: 'Carreira de relevos',
-    goal: 'Acende a lámpada.',
-    hint: 'A pelota que roda pode accionar o primeiro interruptor. Ese interruptor pode mover o motor, o motor a correa, e a correa leva a pelota ata o balancín.',
-  },
-  'grand-counterweight': {
-    title: 'Contrapeso',
-    goal: 'Acende a lámpada.',
-    hint: 'A bóla pesada pode tirar do balde cara abaixo, e a pesa do outro extremo da súa corda sobe.',
-  },
-  'grand-mill': {
+  'grand-wheelhouse': {
     title: 'Muíño ao revés',
-    goal: 'Mete a pelota de tenis no balde.',
-    hint: 'Unha roda de paletas segue xirando cando algo pesado cae sobre ela. Os xeradores que xiran producen electricidade.',
+    goal: 'Acende a lámpada.',
+    hint: 'A roda de paletas só xira nun sentido, pero a cinta ten que levar a pelota cara á esquerda.',
   },
-  'grand-demolition': {
-    title: 'Brigada de demolición',
-    goal: 'Mete a bóla pesada no balde.',
-    hint: 'Derruba as fichas de dominó. Despois a dinamita fai o traballo duro, pero precisa unha rampla onde caer.',
-  },
-  'grand-two-birds': {
-    title: 'Dous paxaros dunha bóla',
-    goal: 'Rebenta o globo e acende a lámpada.',
-    hint: 'Unha soa bóla pesada ten que facer as dúas cousas: facer xirar a roda de paletas ao baixar e despois caer sobre o balancín.',
-  },
-  'grand-long-way': {
-    title: 'O camiño longo',
-    goal: 'Fai flotar a pelota grande ata o alto da cheminea.',
-    hint: 'Pasa a bóla pesada por riba do muro e métea no balde. A pesa do outro extremo da corda pode accionar un interruptor ao subir.',
-  },
-  'grand-gear-train': {
-    title: 'Tren de engrenaxes',
-    goal: 'Mete a bóla pesada no balde.',
-    hint: 'O motor e o xerador están lonxe de máis para un só par de engrenaxes. Monta unha cadea, dente con dente.',
-  },
-  'grand-finale': {
-    title: 'Gran final',
+  'grand-candle-express': {
+    title: 'Vela exprés',
     goal: 'Acende a lámpada e rebenta o globo.',
-    hint: 'Segue a bóla pesada: interruptor, correa, roda de paletas, balde. Cada roda que fai xirar pode facer algún traballo.',
+    hint: 'A vela queima todas as cordas polas que pasa. Unha pesa que cae pode lanzar unha caixa cara arriba, e a cinta en marcha pode facer xirar un xerador.',
+  },
+  'grand-uphill': {
+    title: 'Costa arriba',
+    goal: 'Mete a caixa na vagoneta.',
+    hint: 'A cinta inclinada é o único camiño cara arriba, pero o seu propio motor faríaa ir costa abaixo. Mellor fai xirar a súa roda cun motor teu.',
+  },
+  'grand-quarry': {
+    title: 'Volta á canteira',
+    goal: 'Mete o penedo na vagoneta da mina.',
+    hint: 'Fai que a bóla pesada bote por riba do muro. Enchufada, a cinta iría no sentido equivocado. E algo ten que deter o penedo despois da explosión.',
+  },
+  'grand-air-ball': {
+    title: 'Polos aires',
+    goal: 'Mete a pelota grande no balde.',
+    hint: 'Solta o globo cortando a súa corda: pode accionar o interruptor. Para un globo, unha rampla funciona boca abaixo, e na tubaxe cabe xusto un ventilador.',
+  },
+  'grand-crane': {
+    title: 'Gruísta',
+    goal: 'Rebenta o globo.',
+    hint: 'Só a caixa pode chegar ao interruptor do tellado. Unha corda que pasa por dúas poleas converte unha pesa que cae nun guindastre.',
+  },
+  'grand-airlift': {
+    title: 'Ponte aérea',
+    goal: 'Sube a caixa ao rebordo alto.',
+    hint: 'Un globo pode levar a caixa, e o vento pode guialo. Os dous enchufes de parede están ocupados, pero o motor en marcha pode facer xirar un xerador.',
+  },
+  'grand-power-plant': {
+    title: 'Gran central',
+    goal: 'Rebenta o globo.',
+    hint: 'Fai xirar a roda de paletas para mover o xerador e a cinta. Despois da explosión, a pesa que cae pode subir a caixa ata o interruptor.',
+  },
+  'grand-fireworks': {
+    title: 'Fogos artificiais',
+    goal: 'Rebenta os tres globos da festa.',
+    hint: 'Libera o globo pequeno e guíao ata o interruptor. Enchufada, a cinta iría no sentido equivocado.',
+  },
+  'grand-showstopper': {
+    title: 'Fin de festa',
+    goal: 'Acende a lámpada e rebenta o globo grande.',
+    hint: 'A vela libera o globo pequeno de camiño á dinamita. Despois da explosión, unha pesa que cae pode subir a caixa.',
   },
 };

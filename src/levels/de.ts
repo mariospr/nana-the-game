@@ -182,54 +182,54 @@ export const LEVELS_DE: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Der Kuchen ist ein Förderband: Er muss die Kerzen zu der brennenden links bringen. Ineinandergreifende Zahnräder drehen sich gegenläufig.',
   },
   // Chapter 5: Grand contraptions
-  'grand-wrong-way': {
-    title: 'Verkehrte Welt',
-    goal: 'Bring den Ballon zum Platzen.',
-    hint: 'Das Band muss die Kerze nach links bringen. Ineinandergreifende Zahnräder drehen sich gegenläufig.',
-  },
-  'grand-updraft': {
-    title: 'Hoch hinaus',
-    goal: 'Bring den Ballon zum Platzen.',
-    hint: 'Ein Trampolin kann den Ball über die Mauer hüpfen lassen. Der Schalter hat Strom für genau eine Sache: Nimm einen Ventilator.',
-  },
-  'grand-relay': {
-    title: 'Staffellauf',
+  'grand-wheelhouse': {
+    title: 'Verkehrte Mühle',
     goal: 'Bring die Glühbirne zum Leuchten.',
-    hint: 'Die rollende Kugel kann den ersten Schalter umlegen. Der Schalter kann den Motor antreiben, der Motor den Riemen, und der Riemen bringt die Kugel zur Wippe.',
+    hint: 'Das Schaufelrad dreht sich nur in eine Richtung, aber das Förderband muss die Kugel nach links tragen.',
   },
-  'grand-counterweight': {
-    title: 'Gegengewicht',
-    goal: 'Bring die Glühbirne zum Leuchten.',
-    hint: 'Die schwere Kugel kann den Eimer nach unten ziehen, und das Gewicht am anderen Ende seines Seils geht nach oben.',
+  'grand-candle-express': {
+    title: 'Kerzen-Express',
+    goal: 'Bring die Glühbirne zum Leuchten und den Ballon zum Platzen.',
+    hint: 'Die Kerze brennt jedes Seil durch, an dem sie vorbeikommt. Ein fallendes Gewicht kann eine Kiste hochwerfen, und das laufende Förderband kann einen Generator antreiben.',
   },
-  'grand-mill': {
-    title: 'Mühle rückwärts',
-    goal: 'Bring den Tennisball in den Eimer.',
-    hint: 'Ein Schaufelrad dreht sich weiter, sobald etwas Schweres darauf landet. Drehende Generatoren erzeugen Strom.',
+  'grand-uphill': {
+    title: 'Bergauf',
+    goal: 'Bring die Kiste in die Lore.',
+    hint: 'Das schräge Förderband ist der einzige Weg nach oben, aber sein eigener Motor würde es bergab laufen lassen. Dreh sein Rad stattdessen mit einem Motor aus deinem Kasten.',
   },
-  'grand-demolition': {
-    title: 'Abrisstrupp',
-    goal: 'Bring die schwere Kugel in den Eimer.',
-    hint: 'Stoß die Dominosteine um. Dann erledigt das Dynamit die Schwerarbeit, aber es braucht eine Rampe zum Landen.',
+  'grand-quarry': {
+    title: 'Steinbruch',
+    goal: 'Bring den Felsbrocken in die Lore.',
+    hint: 'Lass die schwere Kugel über die Mauer hüpfen. Eingesteckt würde das Förderband falsch herum laufen. Und etwas muss den Felsbrocken nach dem Knall aufhalten.',
   },
-  'grand-two-birds': {
-    title: 'Zwei Fliegen, ein Ball',
-    goal: 'Lass den Ballon platzen und bring die Glühbirne zum Leuchten.',
-    hint: 'Eine einzige schwere Kugel muss beides schaffen: unterwegs das Schaufelrad drehen und dann auf der Wippe landen.',
+  'grand-air-ball': {
+    title: 'Luftnummer',
+    goal: 'Bring den großen Ball in den Eimer.',
+    hint: 'Schneide den Ballon los: Er kann den Schalter umlegen. Für einen Ballon funktioniert eine Rampe kopfüber, und im Rohr ist gerade genug Platz für einen Ventilator.',
   },
-  'grand-long-way': {
-    title: 'Der lange Umweg',
-    goal: 'Lass den großen Ball hoch oben in den Schornstein schweben.',
-    hint: 'Bring die schwere Kugel über die Mauer und in den Eimer. Das Gewicht am anderen Ende des Seils kann auf dem Weg nach oben einen Schalter umlegen.',
+  'grand-crane': {
+    title: 'Kranführer',
+    goal: 'Bring den Ballon zum Platzen.',
+    hint: 'Nur die Kiste kommt an den Schalter auf dem Dach heran. Ein Seil über zwei Umlenkrollen macht aus einem fallenden Gewicht einen Kran.',
   },
-  'grand-gear-train': {
-    title: 'Getriebe',
-    goal: 'Bring die schwere Kugel in den Eimer.',
-    hint: 'Motor und Generator liegen zu weit auseinander für ein einziges Zahnradpaar. Bau eine Kette, Zahn an Zahn.',
+  'grand-airlift': {
+    title: 'Luftbrücke',
+    goal: 'Bring die Kiste auf den hohen Sims.',
+    hint: 'Ein Ballon kann die Kiste tragen, und der Wind kann ihn lenken. Beide Buchsen der Steckdose sind belegt, aber der laufende Motor kann einen Generator antreiben.',
   },
-  'grand-finale': {
+  'grand-power-plant': {
+    title: 'Kraftwerk',
+    goal: 'Bring den Ballon zum Platzen.',
+    hint: 'Dreh das Schaufelrad, um den Generator und das Förderband anzutreiben. Nach dem Knall kann das fallende Gewicht die Kiste zum Schalter hochziehen.',
+  },
+  'grand-fireworks': {
+    title: 'Feuerwerk',
+    goal: 'Lass alle drei Partyballons platzen.',
+    hint: 'Befreie den kleinen Ballon und lenk ihn hoch zum Schalter. Eingesteckt würde das Förderband falsch herum laufen.',
+  },
+  'grand-showstopper': {
     title: 'Großes Finale',
-    goal: 'Bring die Glühbirne zum Leuchten und lass den Ballon platzen.',
-    hint: 'Folge der schweren Kugel: Schalter, Riemen, Schaufelrad, Eimer. Jedes Rad, das sie dreht, kann etwas Arbeit leisten.',
+    goal: 'Bring die Glühbirne zum Leuchten und den großen Ballon zum Platzen.',
+    hint: 'Die Kerze befreit den kleinen Ballon auf ihrem Weg zum Dynamit. Nach dem Knall kann ein fallendes Gewicht die Kiste hochziehen.',
   },
 };

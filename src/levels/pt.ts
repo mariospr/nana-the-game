@@ -182,54 +182,54 @@ export const LEVELS_PT: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'O bolo é um tapete rolante: tem de levar as velas até à que está acesa, à esquerda. Engrenagens encaixadas rodam em sentidos opostos.',
   },
   // Chapter 5: Grand contraptions
-  'grand-wrong-way': {
-    title: 'Ao contrário',
-    goal: 'Rebenta o balão.',
-    hint: 'A correia tem de levar a vela para a esquerda. As engrenagens encaixadas rodam em sentidos opostos.',
-  },
-  'grand-updraft': {
-    title: 'Corrente ascendente',
-    goal: 'Rebenta o balão.',
-    hint: 'Um trampolim pode fazer a bola saltar por cima do muro. O interruptor só tem eletricidade para uma coisa: que seja uma ventoinha.',
-  },
-  'grand-relay': {
-    title: 'Corrida de estafetas',
-    goal: 'Acende a lâmpada.',
-    hint: 'A bola a rolar pode acionar o primeiro interruptor. Esse interruptor pode pôr o motor a andar, o motor a correia, e a correia leva a bola até ao balancé.',
-  },
-  'grand-counterweight': {
-    title: 'Contrapeso',
-    goal: 'Acende a lâmpada.',
-    hint: 'A bola pesada pode puxar o balde para baixo, e o peso na outra ponta da corda sobe.',
-  },
-  'grand-mill': {
+  'grand-wheelhouse': {
     title: 'Moinho ao contrário',
-    goal: 'Mete a bola de ténis no balde.',
-    hint: 'Uma roda de pás continua a girar depois de lhe cair em cima algo pesado. Os geradores a girar produzem eletricidade.',
+    goal: 'Acende a lâmpada.',
+    hint: 'A roda de pás só gira num sentido, mas o tapete rolante tem de levar a bola para a esquerda.',
   },
-  'grand-demolition': {
-    title: 'Equipa de demolição',
-    goal: 'Mete a bola pesada no balde.',
-    hint: 'Derruba as peças de dominó. Depois a dinamite faz o trabalho pesado, mas precisa de uma rampa onde aterrar.',
-  },
-  'grand-two-birds': {
-    title: 'Dois coelhos, uma bola',
-    goal: 'Rebenta o balão e acende a lâmpada.',
-    hint: 'Uma só bola pesada tem de fazer as duas coisas: pôr a roda de pás a girar pelo caminho e depois cair no balancé.',
-  },
-  'grand-long-way': {
-    title: 'O caminho mais longo',
-    goal: 'Faz a bola grande flutuar até ao topo da chaminé.',
-    hint: 'Passa a bola pesada por cima do muro e mete-a no balde. O peso na outra ponta da corda pode acionar um interruptor ao subir.',
-  },
-  'grand-gear-train': {
-    title: 'Trem de engrenagens',
-    goal: 'Mete a bola pesada no balde.',
-    hint: 'O motor e o gerador estão demasiado longe para um só par de engrenagens. Monta uma cadeia, dente com dente.',
-  },
-  'grand-finale': {
-    title: 'Grande final',
+  'grand-candle-express': {
+    title: 'Vela expresso',
     goal: 'Acende a lâmpada e rebenta o balão.',
-    hint: 'Segue a bola pesada: interruptor, correia, roda de pás, balde. Cada roda que ela faz girar pode fazer algum trabalho.',
+    hint: 'A vela queima todas as cordas por onde passa. Um peso a cair pode atirar um caixote ao ar, e o tapete rolante em andamento pode fazer girar um gerador.',
+  },
+  'grand-uphill': {
+    title: 'Encosta acima',
+    goal: 'Põe o caixote na vagoneta.',
+    hint: 'O tapete rolante inclinado é o único caminho para cima, mas o motor dele fá-lo-ia andar para baixo. Em vez disso, faz girar a roda dele com um motor da tua caixa.',
+  },
+  'grand-quarry': {
+    title: 'Pedreira',
+    goal: 'Põe o pedregulho na vagoneta.',
+    hint: 'Faz a bola pesada saltar por cima do muro. Ligado à tomada, o tapete rolante andaria para o lado errado. E alguma coisa tem de travar o pedregulho depois do estoiro.',
+  },
+  'grand-air-ball': {
+    title: 'Balão de ensaio',
+    goal: 'Mete a bola grande no balde.',
+    hint: 'Solta o balão: ele pode acionar o interruptor. Para um balão, uma rampa funciona de pernas para o ar, e no cano há o espaço certo para uma ventoinha.',
+  },
+  'grand-crane': {
+    title: 'Operador de grua',
+    goal: 'Rebenta o balão.',
+    hint: 'Só o caixote consegue chegar ao interruptor no telhado. Uma corda por cima de duas roldanas transforma um peso a cair numa grua.',
+  },
+  'grand-airlift': {
+    title: 'Ponte aérea',
+    goal: 'Põe o caixote na plataforma alta.',
+    hint: 'Um balão pode levar o caixote, e o vento pode guiá-lo. A tomada de parede já está toda ocupada, mas o motor em andamento pode fazer girar um gerador.',
+  },
+  'grand-power-plant': {
+    title: 'Central elétrica',
+    goal: 'Rebenta o balão.',
+    hint: 'Faz girar a roda de pás para pôr o gerador e o tapete rolante a funcionar. Depois do estoiro, o peso a cair pode içar o caixote até ao interruptor.',
+  },
+  'grand-fireworks': {
+    title: 'Fogo de artifício',
+    goal: 'Rebenta os três balões da festa.',
+    hint: 'Liberta o balão pequeno e guia-o até ao interruptor, lá em cima. Ligado à tomada, o tapete rolante andaria para o lado errado.',
+  },
+  'grand-showstopper': {
+    title: 'Grande final',
+    goal: 'Acende a lâmpada e rebenta o balão grande.',
+    hint: 'A vela liberta o balão pequeno a caminho da dinamite. Depois do estoiro, um peso a cair pode içar o caixote.',
   },
 };
