@@ -10,7 +10,6 @@ const ES: Record<string, string> = {
   'Free play': 'Juego libre',
   Workshop: 'Taller',
   Settings: 'Ajustes',
-  'Powered by physics. Approved by a beagle.': 'Impulsado por la física. Aprobado por una beagle.',
   '◀ Back': '◀ Volver',
   '◀ Menu': '◀ Menú',
   'Back (Esc)': 'Volver (Esc)',

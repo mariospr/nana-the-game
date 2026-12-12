@@ -45,8 +45,9 @@ export class TitleScreen implements Screen {
         h('p', { class: 'subtitle' }, t('Nifty Apparatus for Needless Automation')),
         h(
           'p',
-          { class: 'slogan' },
-          t('Powered by physics. Approved by a beagle.'),
+          // Always in English, like the game's name.
+          { class: 'slogan', lang: 'en' },
+          'Powered by physics. Approved by a beagle.',
           ' ',
           h('img', { class: 'paws', src: pawPrints(), alt: '🐾', draggable: 'false' }),
         ),
