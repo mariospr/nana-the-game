@@ -1,0 +1,54 @@
+name: Deploy
+
+# Tests and builds the web version on every push to main, then mirrors it to
+# the web server over SFTP. Uses the same kind of secrets as
+# the blog's deploy: DEPLOY_FTP_HOST, DEPLOY_FTP_USER, DEPLOY_FTP_PASSWORD,
+# DEPLOY_KNOWN_HOSTS, and DEPLOY_FTP_PATH, the game's full directory on the
+# server (such as /www/games/nana).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push supersedes a queued one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      # The build is small (well under 1 MB), so everything is uploaded each
+      # time; --delete drops assets from older builds (their names are hashed).
+      # dist/ includes .htaccess, which lftp uploads like any other file.
+      - name: Deploy
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          lftp -c "
+            set sftp:connect-program 'ssh -a -x -o UserKnownHostsFile=$HOME/.ssh/known_hosts';
+            open -u '${{ secrets.DEPLOY_FTP_USER }}','${{ secrets.DEPLOY_FTP_PASSWORD }}' sftp://${{ secrets.DEPLOY_FTP_HOST }}:22;
+            mkdir -p -f '${{ secrets.DEPLOY_FTP_PATH }}';
+            mirror --reverse --delete --verbose dist/ '${{ secrets.DEPLOY_FTP_PATH }}';
+          "
