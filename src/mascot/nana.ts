@@ -49,6 +49,8 @@ const SNIFFING: State[] = ['sniff', 'track', 'sniffAir', 'inspect'];
 const FLOOR = 1;
 /** Half her width, in blocks: how close she can get to walls and parts. */
 const HALF = 1.5;
+/** The narrowest stretch of floor she will live on, in blocks. */
+const ROOM = 4;
 /** How tall a gap she needs, in blocks. */
 const HEIGHT = 2;
 const WALK = 2.8;
@@ -122,6 +124,15 @@ export class Nana {
     this.x = Math.min(best[1], best[0] + 1.5);
     this.target = this.x;
     this.say('heart', 1.5);
+  }
+
+  /**
+   * Whether a board leaves her somewhere to be: a stretch of free floor at
+   * least ROOM wide. On a board built up wall to wall she sits it out rather
+   * than squeeze into a gap.
+   */
+  static hasRoom(sim: Simulation, width: number): boolean {
+    return freeFloor(sim, width).some(([a, b]) => b - a >= ROOM);
   }
 
   /** What she's up to (for tests and debugging). */

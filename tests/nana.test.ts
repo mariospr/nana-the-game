@@ -23,6 +23,16 @@ describe('Nana, the beagle', () => {
     expect(segs[1][1]).toBeLessThan(39);
   });
 
+  it('sits out a board with no room for her', () => {
+    expect(Nana.hasRoom(board(), 40)).toBe(true);
+    // Walls over all the floor but a 2-block gap.
+    const crowded = board([
+      { id: 'a', type: 'wall.brick', x: 10, y: 3, w: 18, h: 4 },
+      { id: 'b', type: 'wall.brick', x: 30, y: 3, w: 18, h: 4 },
+    ]);
+    expect(Nana.hasRoom(crowded, 40)).toBe(false);
+  });
+
   it('never wanders through a wall', () => {
     const sim = board([{ id: 'w', type: 'wall.brick', x: 20, y: 2, w: 2, h: 2 }]);
     const nana = new Nana(40, sim);

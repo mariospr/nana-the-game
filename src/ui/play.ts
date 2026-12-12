@@ -260,7 +260,7 @@ export class PlayScreen {
       window.addEventListener(type, active);
       this.cleanup.push(() => window.removeEventListener(type, active));
     }
-    if (settings().showNana) {
+    if (settings().showNana && Nana.hasRoom(this.model.sim, start.scene.width)) {
       this.nana = new Nana(start.scene.width, this.model.sim);
       this.nana.onBark = () => sfx.bark();
       this.nana.onWoof = () => sfx.woof();
