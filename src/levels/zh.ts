@@ -29,55 +29,55 @@ export const LEVELS_ZH: Record<string, Partial<Record<LevelField, string>>> = {
     hint: '铁球就是跷跷板的配重：用和之前一样的办法把它从高台上撞下来。网球会笔直往上飞，除非有东西让它转向。',
   },
   // Chapter 2: Strings attached
-  'rope-wrecking-crate': {
-    title: '拆迁木箱',
-    goal: '把大球撞到栅栏另一边。',
-    hint: '在上面挂个挂钩，把木箱拴上去：吊在绳子上，它就会荡起来，而不是直接掉下去。',
+  'ropes-raise-the-gate': {
+    title: '升起闸门',
+    goal: '让大球滚进院子。',
+    hint: '从闸门拉一根绳子，绕过两个滑轮。在另一端挂上重物，而且要挂得高。',
   },
-  'rope-counterweight': {
-    title: '配重',
-    goal: '把木箱吊进标出的区域。',
-    hint: '从木箱拉一根绳子绕过滑轮。另一头挂的东西要更重，而且要从高处开始。',
+  'ropes-air-mail': {
+    title: '航空邮件',
+    goal: '把木箱送到高处的架子上。',
+    hint: '气球能带起木箱，屋顶会引导它的方向。针能在合适的位置让木箱落下。',
   },
-  'rope-up-and-away': {
-    title: '飞上天',
-    goal: '让木箱飘进标出的区域。',
-    hint: '气球能用绳子吊起木箱。让它躲开针：气球会顺着斜面的底下滑走。',
+  'ropes-swing-shot': {
+    title: '荡来一击',
+    goal: '把铁球送进坑里。',
+    hint: '铁球上方什么都放不下，那就从侧面撞它：挂在绳子上的秤砣会荡起来。然后给铁球一条越过栅栏的路。',
   },
-  'rope-slow-burn': {
-    title: '慢火细烧',
-    goal: '把弹力球弹上天空区域。',
-    hint: '绳子从蜡烛火苗旁边经过就会被烧断。给蜡烛找个能站的地方。',
+  'ropes-hot-drop': {
+    title: '重磅空投',
+    goal: '把保险箱吊进标记区域。',
+    hint: '空水桶拉不动保险箱。附近有没有什么重东西，能丢进水桶里？',
   },
-  'rope-ballast': {
-    title: '压舱物',
-    goal: '把秤砣升进标出的区域。',
-    hint: '水桶和秤砣挂在同一根绳子上。让水桶变得更重。',
+  'ropes-snip-snap': {
+    title: '咔嚓咔嚓',
+    goal: '把网球甩上去，穿过圆环。',
+    hint: '只要有东西碰到按钮，剪刀就会剪断刀刃间所有的绳子。倒过来装时，只有从下面上来的东西才能按到按钮。',
   },
-  'rope-let-it-go': {
-    title: '随它去吧',
-    goal: '放走气球，让它飘到顶上的角落。',
-    hint: '在下面烧断拴绳，那里的火离气球远。然后让它躲开那些针。',
+  'ropes-tight-spot': {
+    title: '见缝插针',
+    goal: '把网球送进坑里。',
+    hint: '那根短绳旁边放不下火焰，但剪刀的刀刃能伸进去。不过，得有东西去按它的按钮。',
   },
-  'rope-dumbwaiter': {
-    title: '送餐电梯',
-    goal: '把网球升到竖井顶上，而且不能让它掉出水桶。',
-    hint: '两个水桶互相平衡。轻轻打破平衡就好：太重的话，这趟旅程会很刺激。',
+  'ropes-heavy-lifting': {
+    title: '力气活儿',
+    goal: '把保险箱吊进标记区域。',
+    hint: '空水桶对保险箱来说实在太轻了。闸门后面的铁球倒是够重，只要它能进到水桶里。',
   },
-  'rope-unblocked': {
-    title: '让开让开',
-    goal: '把秤砣升进标出的区域。',
-    hint: '木箱挡住了铁球。有个又轻又会飘的东西，就能把木箱带走。',
+  'ropes-chain-of-events': {
+    title: '环环相扣',
+    goal: '把网球甩上去，穿过圆环。',
+    hint: '只有剪刀够得着那根短绳，而倒挂时只有上升的东西才能按到它的按钮。那个方块能升起来，只要有重东西掉进水桶。',
   },
-  'rope-special-delivery': {
-    title: '特快专递',
-    goal: '把木箱送上高处的架子。',
-    hint: '让木箱飞到屋顶的尖角里，再用火把它放下来。别让火碰到气球。',
+  'ropes-iron-gate': {
+    title: '铁闸门',
+    goal: '让大球滚进坑里。',
+    hint: '铁闸门很重：水桶里得装比网球更重的东西。槽里的方块就行，只要先剪断那根短绳。',
   },
-  'rope-needless-automation': {
-    title: '多此一举',
-    goal: '把网球升到竖井顶上。',
-    hint: '让木箱荡过去撞大球，再把大球引进吊着的水桶。它的重量刚好能打破平衡。',
+  'ropes-grand-tangle': {
+    title: '一团乱麻',
+    goal: '让大球滚进坑里。',
+    hint: '倒着推：铁闸门需要槽里的方块，槽需要剪刀，倒挂的剪刀需要上升的东西，而要有东西上升，就得有重东西落下。',
   },
   // Chapter 3: Power up
   'power-lights-on': {

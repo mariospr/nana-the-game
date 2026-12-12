@@ -29,55 +29,55 @@ export const LEVELS_GL: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'A bóla pesada é o peso do balancín: tíraa do seu sitio igual ca antes. A pelota de tenis sae disparada en vertical cara arriba, agás que algo a desvíe.',
   },
   // Chapter 2: Strings attached
-  'rope-wrecking-crate': {
-    title: 'Caixa demoledora',
-    goal: 'Tira a pelota grande ao outro lado do valado.',
-    hint: 'Colga un gancho arriba e ata a caixa a el: cunha corda, abanea en vez de caer.',
+  'ropes-raise-the-gate': {
+    title: 'Arriba a comporta',
+    goal: 'Deixa que a pelota grande rode ata o patio.',
+    hint: 'Pasa unha corda desde a comporta polas dúas poleas. Colga algo pesado do outro extremo, e cólgao alto.',
   },
-  'rope-counterweight': {
-    title: 'Contrapeso',
-    goal: 'Sube a caixa ata a zona marcada.',
-    hint: 'Pasa unha corda desde a caixa pola polea. O que colgue do outro extremo ten que pesar máis e comezar arriba.',
+  'ropes-air-mail': {
+    title: 'Correo aéreo',
+    goal: 'Entrega a caixa no andel alto.',
+    hint: 'Un globo pode levar unha caixa, e o teito guíao. Unha agulla solta a caixa no sitio xusto.',
   },
-  'rope-up-and-away': {
-    title: 'Rumbo ao ceo',
-    goal: 'Fai flotar a caixa ata a zona marcada.',
-    hint: 'Un globo pode levar unha caixa cunha corda. Afástao da agulla: os globos esvaran pola parte de abaixo dunha pendente.',
+  'ropes-swing-shot': {
+    title: 'Golpe de péndulo',
+    goal: 'Mete a bóla pesada no foxo.',
+    hint: 'Enriba da bóla non cabe nada, así que golpéaa de lado: unha pesa colgada dunha corda abanea. Despois dálle á bóla un xeito de pasar por riba do valado.',
   },
-  'rope-slow-burn': {
-    title: 'A lume lento',
-    goal: 'Lanza a pelota saltarina á zona do ceo.',
-    hint: 'A chama dunha vela queima unha corda que pase xusto ao seu carón. Dálle á vela algo onde apoiarse.',
+  'ropes-hot-drop': {
+    title: 'Caída libre',
+    goal: 'Sube a caixa forte ata a zona marcada.',
+    hint: 'A caixa forte pesa de máis para un balde baleiro. Hai por aí algo pesado que poidas deixar caer dentro dun?',
   },
-  'rope-ballast': {
-    title: 'Lastre',
-    goal: 'Sube a pesa ata a zona marcada.',
-    hint: 'O balde e a pesa colgan da mesma corda. Fai que o balde pese máis.',
+  'ropes-snip-snap': {
+    title: 'Tris, tras',
+    goal: 'Lanza a pelota de tenis cara arriba a través do aro.',
+    hint: 'Cando algo toca o botón, as tesoiras cortan todas as cordas que crucen as súas follas. Boca abaixo, só algo que suba pode premelo.',
   },
-  'rope-let-it-go': {
-    title: 'Sóltao!',
-    goal: 'Libera o globo e fai que flote ata a esquina de arriba.',
-    hint: 'Queima a corda que o suxeita por abaixo, onde a chama queda lonxe do globo. Despois afástao das agullas.',
+  'ropes-tight-spot': {
+    title: 'Nun apuro',
+    goal: 'Mete a pelota de tenis no foxo.',
+    hint: 'Xunto a esa corda curta non cabe ningunha chama, pero as follas dunhas tesoiras si chegan. Iso si, algo ten que premer o botón.',
   },
-  'rope-dumbwaiter': {
-    title: 'Montapratos',
-    goal: 'Sube a pelota de tenis ata o alto do oco sen que saia do seu balde.',
-    hint: 'Os dous baldes equilíbranse entre si. Inclina a balanza con suavidade: se pesa de máis, a viaxe vólvese unha tolemia.',
+  'ropes-heavy-lifting': {
+    title: 'Halterofilia',
+    goal: 'Sube a caixa forte ata a zona marcada.',
+    hint: 'Un balde baleiro é lixeiro de máis para a caixa forte. A bóla pesada de detrás da comporta valería, se puidese meterse no balde.',
   },
-  'rope-unblocked': {
-    title: 'Quita de aí!',
-    goal: 'Sube a pesa ata a zona marcada.',
-    hint: 'A caixa está a frear a bóla pesada. Algo lixeiro que flote podería levar a caixa de aí.',
+  'ropes-chain-of-events': {
+    title: 'Unha cousa leva á outra',
+    goal: 'Lanza a pelota de tenis cara arriba a través do aro.',
+    hint: 'Só as tesoiras chegan á corda curta, e colgadas boca abaixo só algo que suba preme o seu botón. O bloque podería subir, se algo pesado caese nun balde.',
   },
-  'rope-special-delivery': {
-    title: 'Envío especial',
-    goal: 'Deixa a caixa no andel alto.',
-    hint: 'Sube a caixa voando ata o pico do teito e despois sóltaa cunha chama. Mantén a chama lonxe do globo.',
+  'ropes-iron-gate': {
+    title: 'A comporta de ferro',
+    goal: 'Deixa que a pelota grande rode ata o foxo.',
+    hint: 'A comporta de ferro pesa: un balde precisa algo máis pesado ca unha pelota de tenis. O bloque da fenda valería, unha vez cortada a corda curta.',
   },
-  'rope-needless-automation': {
-    title: 'Automatización innecesaria',
-    goal: 'Sube a pelota de tenis ata o alto do oco.',
-    hint: 'Abanea a caixa contra a pelota grande e despois guía a pelota ata o balde colgado. Pesa xusto o suficiente para inclinar a balanza.',
+  'ropes-grand-tangle': {
+    title: 'O gran enguedello',
+    goal: 'Deixa que a pelota grande rode ata o foxo.',
+    hint: 'Pensa cara atrás: a comporta de ferro precisa o bloque da fenda, a fenda precisa tesoiras, unhas tesoiras boca abaixo precisan algo que suba, e para que algo suba ten que caer algo pesado.',
   },
   // Chapter 3: Power up
   'power-lights-on': {

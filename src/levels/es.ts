@@ -29,55 +29,55 @@ export const LEVELS_ES: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'La bola pesada es el peso del balancín: tírala de su sitio igual que antes. La pelota de tenis sale disparada en vertical hacia arriba, salvo que algo la desvíe.',
   },
   // Chapter 2: Strings attached
-  'rope-wrecking-crate': {
-    title: 'Caja de demolición',
-    goal: 'Tira la pelota grande al otro lado de la valla.',
-    hint: 'Cuelga un gancho arriba y ata la caja a él: con una cuerda, se balancea en vez de caer.',
+  'ropes-raise-the-gate': {
+    title: 'Arriba la compuerta',
+    goal: 'Deja que la pelota grande ruede hasta el patio.',
+    hint: 'Pasa una cuerda desde la compuerta por las dos poleas. Cuelga algo pesado del otro extremo, y cuélgalo alto.',
   },
-  'rope-counterweight': {
-    title: 'Contrapeso',
-    goal: 'Sube la caja hasta la zona marcada.',
-    hint: 'Pasa una cuerda desde la caja por la polea. Lo que cuelgue del otro extremo debe pesar más y empezar arriba.',
+  'ropes-air-mail': {
+    title: 'Correo aéreo',
+    goal: 'Entrega la caja en el estante alto.',
+    hint: 'Un globo puede llevar una caja, y el techo lo guía. Una aguja suelta la caja en el sitio justo.',
   },
-  'rope-up-and-away': {
-    title: 'Hacia el cielo',
-    goal: 'Haz flotar la caja hasta la zona marcada.',
-    hint: 'Un globo puede llevar una caja con una cuerda. Aléjalo de la aguja: los globos se deslizan por la parte de abajo de una pendiente.',
+  'ropes-swing-shot': {
+    title: 'Golpe de péndulo',
+    goal: 'Mete la bola pesada en el foso.',
+    hint: 'Encima de la bola no cabe nada, así que golpéala de lado: una pesa colgada de una cuerda se balancea. Luego dale a la bola una forma de pasar por encima de la valla.',
   },
-  'rope-slow-burn': {
-    title: 'A fuego lento',
-    goal: 'Lanza la pelota saltarina a la zona del cielo.',
-    hint: 'La llama de una vela quema una cuerda que pase justo a su lado. Dale a la vela algo sobre lo que apoyarse.',
+  'ropes-hot-drop': {
+    title: 'Caída libre',
+    goal: 'Sube la caja fuerte hasta la zona marcada.',
+    hint: 'La caja fuerte pesa demasiado para un cubo vacío. ¿Hay por ahí algo pesado que puedas dejar caer dentro de uno?',
   },
-  'rope-ballast': {
-    title: 'Lastre',
-    goal: 'Sube la pesa hasta la zona marcada.',
-    hint: 'El cubo y la pesa cuelgan de la misma cuerda. Haz que el cubo pese más.',
+  'ropes-snip-snap': {
+    title: 'Tris, tras',
+    goal: 'Lanza la pelota de tenis hacia arriba a través del aro.',
+    hint: 'Cuando algo toca el botón, las tijeras cortan todas las cuerdas que crucen sus hojas. Boca abajo, solo algo que suba puede pulsarlo.',
   },
-  'rope-let-it-go': {
-    title: 'Suéltalo',
-    goal: 'Libera el globo y haz que flote hasta la esquina de arriba.',
-    hint: 'Quema la cuerda que lo sujeta por abajo, donde la llama queda lejos del globo. Luego aléjalo de las agujas.',
+  'ropes-tight-spot': {
+    title: 'En un aprieto',
+    goal: 'Mete la pelota de tenis en el foso.',
+    hint: 'Junto a esa cuerda corta no cabe ninguna llama, pero las hojas de unas tijeras sí llegan. Eso sí, algo tiene que pulsar el botón.',
   },
-  'rope-dumbwaiter': {
-    title: 'Montaplatos',
-    goal: 'Sube la pelota de tenis hasta lo alto del hueco sin que se salga de su cubo.',
-    hint: 'Los dos cubos se equilibran entre sí. Inclina la balanza con suavidad: si pesa demasiado, el viaje se vuelve una locura.',
+  'ropes-heavy-lifting': {
+    title: 'Halterofilia',
+    goal: 'Sube la caja fuerte hasta la zona marcada.',
+    hint: 'Un cubo vacío es demasiado ligero para la caja fuerte. La bola pesada de detrás de la compuerta serviría, si pudiera meterse en el cubo.',
   },
-  'rope-unblocked': {
-    title: 'Fuera de en medio',
-    goal: 'Sube la pesa hasta la zona marcada.',
-    hint: 'La caja está frenando la bola pesada. Algo ligero que flote podría llevarse la caja de en medio.',
+  'ropes-chain-of-events': {
+    title: 'Una cosa lleva a la otra',
+    goal: 'Lanza la pelota de tenis hacia arriba a través del aro.',
+    hint: 'Solo las tijeras llegan a la cuerda corta, y colgadas boca abajo solo algo que suba pulsa su botón. El bloque podría subir, si algo pesado cayera en un cubo.',
   },
-  'rope-special-delivery': {
-    title: 'Envío especial',
-    goal: 'Deja la caja en la estantería alta.',
-    hint: 'Sube la caja volando hasta el pico del techo y luego suéltala con una llama. Mantén la llama lejos del globo.',
+  'ropes-iron-gate': {
+    title: 'La compuerta de hierro',
+    goal: 'Deja que la pelota grande ruede hasta el foso.',
+    hint: 'La compuerta de hierro pesa: un cubo necesita algo más pesado que una pelota de tenis. El bloque de la ranura serviría, una vez cortada la cuerda corta.',
   },
-  'rope-needless-automation': {
-    title: 'Automatización innecesaria',
-    goal: 'Sube la pelota de tenis hasta lo alto del hueco.',
-    hint: 'Balancea la caja contra la pelota grande y luego guía la pelota hasta el cubo colgante. Pesa justo lo suficiente para inclinar la balanza.',
+  'ropes-grand-tangle': {
+    title: 'El gran enredo',
+    goal: 'Deja que la pelota grande ruede hasta el foso.',
+    hint: 'Piensa hacia atrás: la compuerta de hierro necesita el bloque de la ranura, la ranura necesita tijeras, unas tijeras boca abajo necesitan algo que suba, y para que algo suba tiene que caer algo pesado.',
   },
   // Chapter 3: Power up
   'power-lights-on': {

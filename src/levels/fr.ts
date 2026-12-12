@@ -29,55 +29,55 @@ export const LEVELS_FR: Record<string, Partial<Record<LevelField, string>>> = {
     hint: "La boule lourde sert de poids à la bascule : fais-la tomber de son perchoir comme tout à l’heure. La balle de tennis s’envole tout droit vers le haut, sauf si quelque chose la dévie.",
   },
   // Chapter 2: Strings attached
-  'rope-wrecking-crate': {
-    title: "La caisse-bélier",
-    goal: "Fais passer la grosse balle par-dessus la clôture.",
-    hint: "Accroche un crochet en hauteur et attache-y la caisse : au bout d’une corde, elle se balance au lieu de tomber.",
+  'ropes-raise-the-gate': {
+    title: "Lève la barrière",
+    goal: "Laisse la grosse balle rouler jusque dans la cour.",
+    hint: "Passe une corde de la barrière par-dessus les deux poulies. Accroche quelque chose de lourd à l’autre bout, et accroche-le en hauteur.",
   },
-  'rope-counterweight': {
-    title: "Contrepoids",
-    goal: "Monte la caisse jusqu’à la zone marquée.",
-    hint: "Passe une corde de la caisse par-dessus la poulie. Ce qui pend à l’autre bout doit être plus lourd, et partir de haut.",
-  },
-  'rope-up-and-away': {
-    title: "Haut les caisses !",
-    goal: "Fais flotter la caisse jusqu’à la zone marquée.",
-    hint: "Un ballon peut porter une caisse au bout d’une corde. Évite l’aiguille : les ballons glissent le long du dessous d’une pente.",
-  },
-  'rope-slow-burn': {
-    title: "À petit feu",
-    goal: "Envoie la super balle dans la zone du ciel.",
-    hint: "La flamme d’une bougie brûle une corde qui passe juste à côté. Donne à la bougie quelque chose sur quoi se poser.",
-  },
-  'rope-ballast': {
-    title: "Lest",
-    goal: "Monte le poids jusqu’à la zone marquée.",
-    hint: "Le seau et le poids pendent à la même corde. Fais en sorte que le seau soit le plus lourd.",
-  },
-  'rope-let-it-go': {
-    title: "Libéré, délivré",
-    goal: "Libère le ballon et fais-le monter dans le coin du haut.",
-    hint: "Brûle l’attache tout en bas, là où la flamme est loin du ballon. Puis guide-le loin des aiguilles.",
-  },
-  'rope-dumbwaiter': {
-    title: "Monte-plats",
-    goal: "Monte la balle de tennis en haut du conduit, sans qu’elle quitte son seau.",
-    hint: "Les deux seaux s’équilibrent. Fais pencher la balance en douceur : trop lourd, et le voyage devient sportif.",
-  },
-  'rope-unblocked': {
-    title: "Pousse-toi de là",
-    goal: "Monte le poids jusqu’à la zone marquée.",
-    hint: "La caisse retient la boule lourde. Quelque chose de léger qui flotte pourrait emporter la caisse ailleurs.",
-  },
-  'rope-special-delivery': {
-    title: "Livraison express",
+  'ropes-air-mail': {
+    title: "Par avion",
     goal: "Livre la caisse sur l’étagère du haut.",
-    hint: "Fais monter la caisse tout en haut du toit, puis détache-la avec une flamme. Garde la flamme loin du ballon.",
+    hint: "Un ballon peut porter une caisse, et le toit le guide. Une aiguille lâche la caisse au bon endroit.",
   },
-  'rope-needless-automation': {
-    title: "Automatisation inutile",
-    goal: "Monte la balle de tennis en haut du conduit.",
-    hint: "Lance la caisse contre la grosse balle, puis guide la balle dans le seau suspendu. Elle est juste assez lourde pour faire pencher la balance.",
+  'ropes-swing-shot': {
+    title: "Coup de balancier",
+    goal: "Fais tomber la boule lourde dans la fosse.",
+    hint: "Rien ne tient au-dessus de la boule, alors frappe-la par le côté : un poids au bout d’une corde, ça se balance. Ensuite, donne à la boule un moyen de passer la clôture.",
+  },
+  'ropes-hot-drop': {
+    title: "Ça chauffe !",
+    goal: "Hisse le coffre-fort jusqu’à la zone marquée.",
+    hint: "Le coffre-fort est trop lourd pour un seau vide. Y a-t-il dans le coin quelque chose de lourd que tu pourrais faire tomber dans un seau ?",
+  },
+  'ropes-snip-snap': {
+    title: "Clic-clac",
+    goal: "Propulse la balle de tennis vers le haut, à travers le cerceau.",
+    hint: "Les ciseaux coupent toutes les cordes qui passent entre leurs lames quand quelque chose touche le bouton. À l’envers, seul un objet qui monte peut appuyer dessus.",
+  },
+  'ropes-tight-spot': {
+    title: "Ça coince",
+    goal: "Fais tomber la balle de tennis dans la fosse.",
+    hint: "Aucune flamme ne tient à côté de cette corde courte, mais les lames des ciseaux peuvent l’atteindre. Encore faut-il que quelque chose appuie sur le bouton.",
+  },
+  'ropes-heavy-lifting': {
+    title: "Haltérophilie",
+    goal: "Hisse le coffre-fort jusqu’à la zone marquée.",
+    hint: "Un seau vide est bien trop léger pour le coffre-fort. La boule lourde derrière la barrière ferait l’affaire, si elle pouvait entrer dans le seau.",
+  },
+  'ropes-chain-of-events': {
+    title: "De fil en aiguille",
+    goal: "Propulse la balle de tennis vers le haut, à travers le cerceau.",
+    hint: "Seuls des ciseaux atteignent la corde courte, et suspendus à l’envers, seul un objet qui monte appuie sur leur bouton. Le bloc pourrait monter, si quelque chose de lourd tombait dans un seau.",
+  },
+  'ropes-iron-gate': {
+    title: "La grille de fer",
+    goal: "Laisse la grosse balle rouler dans la fosse.",
+    hint: "La grille de fer est lourde : il faut au seau quelque chose de plus lourd qu’une balle de tennis. Le bloc dans la fente ferait l’affaire, une fois la corde courte coupée.",
+  },
+  'ropes-grand-tangle': {
+    title: "Le grand sac de nœuds",
+    goal: "Laisse la grosse balle rouler dans la fosse.",
+    hint: "Pars de la fin : la grille de fer a besoin du bloc de la fente, la fente a besoin des ciseaux, des ciseaux à l’envers ont besoin d’un objet qui monte, et pour monter, il faut quelque chose de lourd qui tombe.",
   },
   // Chapter 3: Power up
   'power-lights-on': {

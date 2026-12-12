@@ -29,55 +29,55 @@ export const LEVELS_PT: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'A bola pesada é o peso do balancé: tira-a do poleiro da mesma maneira que antes. A bola de ténis voa a direito para cima, a não ser que algo a desvie.',
   },
   // Chapter 2: Strings attached
-  'rope-wrecking-crate': {
-    title: 'Caixote demolidor',
-    goal: 'Atira a bola grande para o outro lado da vedação.',
-    hint: 'Pendura um gancho lá em cima e ata-lhe o caixote: preso a uma corda, baloiça em vez de cair.',
+  'ropes-raise-the-gate': {
+    title: 'Abre-te, portão',
+    goal: 'Deixa a bola grande rolar até ao pátio.',
+    hint: 'Passa uma corda do portão por cima das duas roldanas. Pendura algo pesado na outra ponta, e pendura-o bem alto.',
   },
-  'rope-counterweight': {
-    title: 'Contrapeso',
-    goal: 'Sobe o caixote até à zona marcada.',
-    hint: 'Passa uma corda do caixote pela roldana. O que ficar pendurado na outra ponta tem de pesar mais e começar lá em cima.',
-  },
-  'rope-up-and-away': {
-    title: 'Para o alto!',
-    goal: 'Faz o caixote flutuar até à zona marcada.',
-    hint: 'Um balão consegue levar um caixote preso a uma corda. Desvia-o da agulha: os balões deslizam por baixo de uma rampa inclinada.',
-  },
-  'rope-slow-burn': {
-    title: 'Em lume brando',
-    goal: 'Atira a bola saltitona para a zona do céu.',
-    hint: 'A chama de uma vela queima uma corda que passe mesmo ao lado dela. Dá à vela algo onde se apoiar.',
-  },
-  'rope-ballast': {
-    title: 'Lastro',
-    goal: 'Sobe o peso até à zona marcada.',
-    hint: 'O balde e o peso estão pendurados na mesma corda. Faz com que o balde seja o mais pesado.',
-  },
-  'rope-let-it-go': {
-    title: 'Solta-o!',
-    goal: 'Liberta o balão e fá-lo flutuar até ao canto de cima.',
-    hint: 'Queima a corda que o prende lá em baixo, onde a chama fica longe do balão. Depois desvia-o das agulhas.',
-  },
-  'rope-dumbwaiter': {
-    title: 'Monta-pratos',
-    goal: 'Sobe a bola de ténis até ao topo do poço, sem a deixar sair do balde.',
-    hint: 'Os dois baldes equilibram-se um ao outro. Desequilibra-os com jeitinho: se pesar demais, a viagem fica uma loucura.',
-  },
-  'rope-unblocked': {
-    title: 'Sai da frente',
-    goal: 'Sobe o peso até à zona marcada.',
-    hint: 'O caixote está a segurar a bola pesada. Algo leve que flutue podia levar o caixote para fora do caminho.',
-  },
-  'rope-special-delivery': {
-    title: 'Entrega especial',
+  'ropes-air-mail': {
+    title: 'Correio aéreo',
     goal: 'Entrega o caixote na prateleira alta.',
-    hint: 'Leva o caixote a voar até ao bico do telhado e depois solta-o com uma chama. Mantém a chama longe do balão.',
+    hint: 'Um balão consegue levar um caixote, e o telhado guia-o. Uma agulha larga o caixote no sítio certo.',
   },
-  'rope-needless-automation': {
-    title: 'Automação desnecessária',
-    goal: 'Sobe a bola de ténis até ao topo do poço.',
-    hint: 'Faz o caixote baloiçar contra a bola grande e depois guia a bola até ao balde pendurado. Pesa mesmo o suficiente para desequilibrar a balança.',
+  'ropes-swing-shot': {
+    title: 'Em balanço',
+    goal: 'Mete a bola pesada no fosso.',
+    hint: 'Não cabe nada por cima da bola, por isso acerta-lhe de lado: um peso numa corda baloiça. Depois, dá à bola um caminho por cima da vedação.',
+  },
+  'ropes-hot-drop': {
+    title: 'Queda a quente',
+    goal: 'Iça o cofre até à zona marcada.',
+    hint: 'O cofre é demasiado pesado para um balde vazio. Há por aí alguma coisa pesada que possas deixar cair dentro de um?',
+  },
+  'ropes-snip-snap': {
+    title: 'Zás-trás',
+    goal: 'Atira a bola de ténis para cima, através do aro.',
+    hint: 'A tesoura corta todas as cordas que passam entre as lâminas quando algo lhe toca no botão. De pernas para o ar, só algo que venha de baixo o consegue carregar.',
+  },
+  'ropes-tight-spot': {
+    title: 'Sem espaço',
+    goal: 'Mete a bola de ténis no fosso.',
+    hint: 'Não cabe nenhuma chama ao lado dessa corda curta, mas as lâminas de uma tesoura chegam lá. Só que alguma coisa tem de carregar no botão.',
+  },
+  'ropes-heavy-lifting': {
+    title: 'Trabalho pesado',
+    goal: 'Iça o cofre até à zona marcada.',
+    hint: 'Um balde vazio é leve demais para o cofre. A bola pesada atrás do portão servia, se conseguisse entrar no balde.',
+  },
+  'ropes-chain-of-events': {
+    title: 'Uma coisa leva à outra',
+    goal: 'Atira a bola de ténis para cima, através do aro.',
+    hint: 'Só uma tesoura chega à corda curta e, pendurada de pernas para o ar, só algo a subir lhe carrega no botão. O bloco podia subir, se algo pesado caísse num balde.',
+  },
+  'ropes-iron-gate': {
+    title: 'O portão de ferro',
+    goal: 'Deixa a bola grande rolar até ao fosso.',
+    hint: 'O portão de ferro é pesado: um balde precisa de algo mais pesado do que uma bola de ténis. O bloco na ranhura servia, depois de cortada a corda curta.',
+  },
+  'ropes-grand-tangle': {
+    title: 'Cordas à molhada',
+    goal: 'Deixa a bola grande rolar até ao fosso.',
+    hint: 'Pensa de trás para a frente: o portão de ferro precisa do bloco da ranhura, a ranhura precisa de uma tesoura, uma tesoura de pernas para o ar precisa de algo a subir, e para algo subir é preciso algo pesado a cair.',
   },
   // Chapter 3: Power up
   'power-lights-on': {

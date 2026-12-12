@@ -29,55 +29,55 @@ export const LEVELS_IT: Record<string, Partial<Record<LevelField, string>>> = {
     hint: "La palla pesante fa da peso all'altalena: falla cadere dal suo trespolo come prima. La pallina da tennis vola dritta in su, a meno che qualcosa non la devii.",
   },
   // Chapter 2: Strings attached
-  'rope-wrecking-crate': {
-    title: 'Cassa demolitrice',
-    goal: "Butta la palla grande dall'altra parte dello steccato.",
-    hint: 'Appendi un gancio in alto e legaci la cassa: con una corda oscilla invece di cadere.',
+  'ropes-raise-the-gate': {
+    title: 'Su il cancello!',
+    goal: 'Fai rotolare la palla grande nel cortile.',
+    hint: "Fai passare una corda dal cancello sopra tutte e due le carrucole. Appendi qualcosa di pesante all'altro capo, e appendilo in alto.",
   },
-  'rope-counterweight': {
-    title: 'Contrappeso',
-    goal: 'Solleva la cassa fino alla zona segnata.',
-    hint: "Fai passare una corda dalla cassa sopra la carrucola. Quello che pende dall'altro capo deve pesare di più e partire in alto.",
+  'ropes-air-mail': {
+    title: 'Posta aerea',
+    goal: 'Consegna la cassa sulla mensola in alto.',
+    hint: 'Un palloncino può portare una cassa, e il tetto lo guida. Un ago sgancia la cassa nel punto giusto.',
   },
-  'rope-up-and-away': {
-    title: 'Su, su, nel cielo',
-    goal: 'Fai volare la cassa fino alla zona segnata.',
-    hint: "Un palloncino può portare una cassa con una corda. Tienilo lontano dall'ago: i palloncini scivolano lungo il lato di sotto di un pendio.",
+  'ropes-swing-shot': {
+    title: 'Colpo di pendolo',
+    goal: 'Porta la palla pesante nella fossa.',
+    hint: "Sopra la palla non c'entra niente, quindi colpiscila di lato: un peso appeso a una corda oscilla. Poi dai alla palla un modo per superare lo steccato.",
   },
-  'rope-slow-burn': {
-    title: 'A fuoco lento',
-    goal: 'Lancia la palla rimbalzina su nella zona del cielo.',
-    hint: 'La fiamma di una candela brucia una corda che le passa proprio accanto. Dai alla candela qualcosa su cui stare.',
+  'ropes-hot-drop': {
+    title: 'Scotta!',
+    goal: 'Solleva la cassaforte fino alla zona segnata.',
+    hint: "La cassaforte è troppo pesante per un secchio vuoto. C'è qualcosa di pesante qui intorno che potresti far cadere in un secchio?",
   },
-  'rope-ballast': {
-    title: 'Zavorra',
-    goal: 'Solleva il peso fino alla zona segnata.',
-    hint: 'Il secchio e il peso pendono dalla stessa corda. Fai in modo che il secchio pesi di più.',
+  'ropes-snip-snap': {
+    title: 'Zac zac',
+    goal: 'Lancia la pallina da tennis in su, attraverso il cerchio.',
+    hint: 'Le forbici tagliano tutte le corde che passano tra le loro lame quando qualcosa tocca il pulsante. A testa in giù, solo qualcosa che sale può premerlo.',
   },
-  'rope-let-it-go': {
-    title: 'Lascia andare',
-    goal: "Libera il palloncino e fallo volare fino all'angolo in alto.",
-    hint: 'Brucia la corda che lo trattiene in basso, dove la fiamma è lontana dal palloncino. Poi tienilo lontano dagli aghi.',
+  'ropes-tight-spot': {
+    title: 'Alle strette',
+    goal: 'Porta la pallina da tennis nella fossa.',
+    hint: "Accanto a quella corda corta non c'entra nessuna fiamma, ma le lame delle forbici ci arrivano. Però qualcosa deve premere il pulsante.",
   },
-  'rope-dumbwaiter': {
-    title: 'Montavivande',
-    goal: 'Porta la pallina da tennis in cima al pozzo, senza farla uscire dal suo secchio.',
-    hint: 'I due secchi si fanno da contrappeso. Sbilancia piano: se pesa troppo, il viaggio diventa un rodeo.',
+  'ropes-heavy-lifting': {
+    title: 'Sollevamento pesi',
+    goal: 'Solleva la cassaforte fino alla zona segnata.',
+    hint: 'Un secchio vuoto è decisamente troppo leggero per la cassaforte. La palla pesante dietro il cancello andrebbe bene, se riuscisse a finire nel secchio.',
   },
-  'rope-unblocked': {
-    title: 'Togliti di mezzo',
-    goal: 'Solleva il peso fino alla zona segnata.',
-    hint: 'La cassa sta trattenendo la palla pesante. Qualcosa di leggero che galleggia in aria potrebbe portare via la cassa.',
+  'ropes-chain-of-events': {
+    title: "Una cosa tira l'altra",
+    goal: 'Lancia la pallina da tennis in su, attraverso il cerchio.',
+    hint: 'Solo le forbici arrivano alla corda corta, e appese a testa in giù solo qualcosa che sale preme il loro pulsante. Il blocco potrebbe salire, se qualcosa di pesante cadesse in un secchio.',
   },
-  'rope-special-delivery': {
-    title: 'Consegna speciale',
-    goal: 'Porta la cassa sulla mensola alta.',
-    hint: 'Fai volare la cassa fino al punto più alto del tetto, poi sganciala con una fiamma. Tieni la fiamma lontana dal palloncino.',
+  'ropes-iron-gate': {
+    title: 'Il cancello di ferro',
+    goal: 'Fai rotolare la palla grande nella fossa.',
+    hint: 'Il cancello di ferro è pesante: al secchio serve qualcosa di più pesante di una pallina da tennis. Il blocco nella fessura andrebbe bene, una volta tagliata la corda corta.',
   },
-  'rope-needless-automation': {
-    title: 'Automazione inutile',
-    goal: 'Porta la pallina da tennis in cima al pozzo.',
-    hint: 'Fai oscillare la cassa contro la palla grande, poi guida la palla nel secchio appeso. Pesa giusto quanto basta per sbilanciare tutto.',
+  'ropes-grand-tangle': {
+    title: 'Il grande groviglio',
+    goal: 'Fai rotolare la palla grande nella fossa.',
+    hint: 'Parti dalla fine: il cancello di ferro ha bisogno del blocco nella fessura, la fessura ha bisogno delle forbici, le forbici a testa in giù hanno bisogno di qualcosa che sale, e per salire serve qualcosa di pesante che cade.',
   },
   // Chapter 3: Power up
   'power-lights-on': {

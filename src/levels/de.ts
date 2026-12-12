@@ -29,55 +29,55 @@ export const LEVELS_DE: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Die schwere Kugel ist das Gewicht für die Wippe: Stoß sie genauso von ihrem Platz wie vorhin. Der Tennisball fliegt senkrecht nach oben, wenn ihn nichts umlenkt.',
   },
   // Chapter 2: Strings attached
-  'rope-wrecking-crate': {
-    title: 'Abrisskiste',
-    goal: 'Stoß den großen Ball über den Zaun.',
-    hint: 'Häng oben einen Haken auf und binde die Kiste daran: Am Seil schwingt sie, statt zu fallen.',
+  'ropes-raise-the-gate': {
+    title: 'Tor auf!',
+    goal: 'Lass den großen Ball in den Hof rollen.',
+    hint: 'Führ ein Seil vom Tor über beide Umlenkrollen. Häng etwas Schweres ans andere Ende, und zwar weit oben.',
   },
-  'rope-counterweight': {
-    title: 'Gegengewicht',
-    goal: 'Heb die Kiste hoch in die markierte Zone.',
-    hint: 'Führ ein Seil von der Kiste über die Umlenkrolle. Was am anderen Ende hängt, muss schwerer sein und weit oben anfangen.',
-  },
-  'rope-up-and-away': {
-    title: 'Ab nach oben',
-    goal: 'Lass die Kiste hoch in die markierte Zone schweben.',
-    hint: 'Ein Ballon kann eine Kiste am Seil tragen. Halte ihn von der Nadel fern: Ballons gleiten an der Unterseite von Schrägen entlang.',
-  },
-  'rope-slow-burn': {
-    title: 'Langsam angebrannt',
-    goal: 'Schleudere den Flummi hoch in die Himmelszone.',
-    hint: 'Eine Kerzenflamme brennt ein Seil durch, das direkt daran vorbeiführt. Gib der Kerze etwas, worauf sie stehen kann.',
-  },
-  'rope-ballast': {
-    title: 'Ballast',
-    goal: 'Heb das Gewicht in die markierte Zone.',
-    hint: 'Eimer und Gewicht hängen am selben Seil. Mach den Eimer zum schwereren der beiden.',
-  },
-  'rope-let-it-go': {
-    title: 'Lass ihn los',
-    goal: 'Befreie den Ballon und lass ihn in die obere Ecke schweben.',
-    hint: 'Brenn die Leine weit unten durch, wo die Flamme weit vom Ballon weg ist. Dann lenk ihn an den Nadeln vorbei.',
-  },
-  'rope-dumbwaiter': {
-    title: 'Speiseaufzug',
-    goal: 'Heb den Tennisball ganz nach oben in den Schacht, und zwar in seinem Eimer.',
-    hint: 'Die beiden Eimer halten sich die Waage. Bring sie sanft aus dem Gleichgewicht: Zu schwer, und die Fahrt wird wild.',
-  },
-  'rope-unblocked': {
-    title: 'Aus dem Weg!',
-    goal: 'Heb das Gewicht in die markierte Zone.',
-    hint: 'Die Kiste hält die schwere Kugel zurück. Etwas Leichtes, das schwebt, könnte die Kiste wegtragen.',
-  },
-  'rope-special-delivery': {
-    title: 'Luftpost-Paket',
+  'ropes-air-mail': {
+    title: 'Luftpost',
     goal: 'Liefere die Kiste auf das hohe Regal.',
-    hint: 'Lass die Kiste hoch in die Dachspitze fliegen und schneide sie dann mit einer Flamme los. Halte die Flamme vom Ballon fern.',
+    hint: 'Ein Ballon kann eine Kiste tragen, und das Dach lenkt ihn. Eine Nadel lässt die Kiste an der richtigen Stelle los.',
   },
-  'rope-needless-automation': {
-    title: 'Unnötige Automatik',
-    goal: 'Heb den Tennisball ganz nach oben in den Schacht.',
-    hint: 'Lass die Kiste gegen den großen Ball schwingen und lenk den Ball dann in den hängenden Eimer. Er ist gerade schwer genug, um das Gleichgewicht zu kippen.',
+  'ropes-swing-shot': {
+    title: 'Mit Schwung',
+    goal: 'Bring die schwere Kugel in die Grube.',
+    hint: 'Über die Kugel passt nichts, also triff sie von der Seite: Ein Gewicht am Seil schwingt. Dann gib der Kugel einen Weg über den Zaun.',
+  },
+  'ropes-hot-drop': {
+    title: 'Heißer Abwurf',
+    goal: 'Heb den Tresor hoch in die markierte Zone.',
+    hint: 'Für einen leeren Eimer ist der Tresor zu schwer. Liegt hier irgendetwas Schweres herum, das du in einen hineinfallen lassen könntest?',
+  },
+  'ropes-snip-snap': {
+    title: 'Schnipp, schnapp',
+    goal: 'Schleudere den Tennisball hoch durch den Ring.',
+    hint: 'Eine Schere schneidet jedes Seil zwischen ihren Klingen durch, wenn etwas ihren Knopf berührt. Kopfüber kann ihn nur etwas drücken, das von unten kommt.',
+  },
+  'ropes-tight-spot': {
+    title: 'In der Klemme',
+    goal: 'Bring den Tennisball in die Grube.',
+    hint: 'Neben das kurze Seil passt keine Flamme, aber Scherenklingen kommen heran. Allerdings muss etwas den Knopf drücken.',
+  },
+  'ropes-heavy-lifting': {
+    title: 'Schwerstarbeit',
+    goal: 'Heb den Tresor hoch in die markierte Zone.',
+    hint: 'Ein leerer Eimer ist viel zu leicht für den Tresor. Die schwere Kugel hinter dem Tor würde reichen, wenn sie in den Eimer käme.',
+  },
+  'ropes-chain-of-events': {
+    title: 'Eins führt zum anderen',
+    goal: 'Schleudere den Tennisball hoch durch den Ring.',
+    hint: 'Nur eine Schere reicht an das kurze Seil heran, und kopfüber hängend drückt nur etwas Aufsteigendes ihren Knopf. Der Klotz könnte aufsteigen, wenn etwas Schweres in einen Eimer fiele.',
+  },
+  'ropes-iron-gate': {
+    title: 'Das eiserne Tor',
+    goal: 'Lass den großen Ball in die Grube rollen.',
+    hint: 'Das eiserne Tor ist schwer: Ein Eimer braucht etwas Schwereres als einen Tennisball. Der Klotz im Schlitz würde reichen, sobald das kurze Seil durchgeschnitten ist.',
+  },
+  'ropes-grand-tangle': {
+    title: 'Seilsalat',
+    goal: 'Lass den großen Ball in die Grube rollen.',
+    hint: 'Denk rückwärts: Das eiserne Tor braucht den Klotz aus dem Schlitz, der Schlitz braucht eine Schere, eine Schere kopfüber braucht etwas Aufsteigendes, und damit etwas aufsteigt, muss etwas Schweres fallen.',
   },
   // Chapter 3: Power up
   'power-lights-on': {
