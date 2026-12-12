@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compile, midiOf, TUNES, tuneFor } from '../src/audio/tunes';
+import { compile, ENDING, midiOf, TUNES, tuneFor } from '../src/audio/tunes';
 
 describe('music', () => {
   it('has ten tunes that all compile', () => {
@@ -48,5 +48,15 @@ describe('music', () => {
 
   it('plays the tunes in turn, one per puzzle', () => {
     expect([0, 1, 9, 10, 11, 19, 20, 44].map(tuneFor)).toEqual([0, 1, 9, 0, 1, 9, 0, 4]);
+  });
+
+  it('has its own one-minute tune that lands on the finale', () => {
+    const song = compile(ENDING);
+    const seconds = (song.length / 4) * (60 / ENDING.bpm);
+    expect(seconds).toBe(60);
+    expect(ENDING.once).toBe(true);
+    // The final chord's section starts with the fireworks.
+    const finaleBar = (52 / (60 / ENDING.bpm) / 4) * 16;
+    expect(song.events.some((e) => e.voice === 'lead' && e.at === finaleBar)).toBe(true);
   });
 });

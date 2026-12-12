@@ -35,6 +35,8 @@ export interface Tune {
   arp?: string | string[];
   arpWave?: OscillatorType;
   drums: string | string[];
+  /** Plays once instead of looping. */
+  once?: boolean;
 }
 
 export interface NoteEvent {
@@ -343,3 +345,49 @@ export const TUNES: Tune[] = [
 
 /** The tune for the puzzle at this position in the game (counting from 0): they take turns. */
 export const tuneFor = (puzzle: number) => ((puzzle % TUNES.length) + TUNES.length) % TUNES.length;
+
+const bars = (n: number, pattern: string) => Array<string>(n).fill(pattern);
+
+/**
+ * The ending's own tune, heard nowhere else: one minute that plays once, in
+ * step with the parade. It starts gently, grows a little with every section,
+ * changes key for the last stretch and lands on its final chord as the
+ * fireworks start (bar 27, at 52 s).
+ */
+export const ENDING: Tune = {
+  name: 'Good Dog',
+  bpm: 120,
+  beats: 4,
+  once: true,
+  leadWave: 'square',
+  leadPeak: 0.055,
+  legato: true,
+  echo: 3,
+  lead: `. . . . . . . . | . . . . . . . . |
+         E5 - G5 - C6 - B5 A5 | C6 - - A5 E5 - - . | F5 - A5 - C6 - D6 C6 | B5 - - G5 D5 - - . |
+         E5 - G5 - C6 - E6 D6 | C6 - A5 - E5 - A5 B5 | A5 - F5 - G5 - B5 - | C6 - - - - - . . |
+         A5 - - G5 F5 - C5 - | D5 - - E5 F5 - G5 - | G5 - - E5 B4 - E5 - | A5 - - G5 E5 - C5 - |
+         A5 - C6 - A5 - F5 - | B5 - D6 - B5 - G5 - | A5 - - F5 D5 - F5 A5 | C#6 - - A5 E5 - G5 - |
+         F#5 - A5 - D6 - C#6 B5 | D6 - - B5 F#5 - - . | G5 - B5 - D6 - E6 D6 | C#6 - - A5 E5 - - . |
+         F#5 - A5 - D6 - - E6 | D6 - B5 - F#5 - B5 C#6 | B5 - G5 - A5 - C#6 - | D6 - - - - - A5 B5 |
+         D6 - B5 - G5 - B5 D6 | E6 - C#6 - A5 - C#6 E6 | D6 - - A5 F#5 - A5 - | D6 - - - - - - -`,
+  chords: `C G
+           C Am F G C Am Dm,G C
+           F G Em Am F G Dm A7
+           D Bm G A D Bm Em,A D
+           G A D D`,
+  bass: [...bars(2, '1---'), ...bars(8, '1.5.1.5.'), ...bars(8, '1.5.8.5.'), ...bars(8, '18181818'), ...bars(3, '1.1.1.1.'), '1---'],
+  arp: [...bars(2, '135T'.repeat(4)), ...bars(8, '.'), ...bars(8, '1358'), ...bars(8, '158T'.repeat(4)), ...bars(3, 'c.c.c.c.'), 'c...'],
+  drums: [
+    ...bars(2, '.'),
+    ...bars(8, 'k.h...h.'),
+    ...bars(7, 'k.h.s.h.'),
+    'k.h.s.s.',
+    ...bars(7, 'x.h.s.h.x.k.s.hh'),
+    'x.h.s.h.s.s.ssss',
+    'x.h.s.h.x.h.s.so',
+    'x.h.s.h.x.h.s.so',
+    'k.s.k.s.ssssssss',
+    'x...',
+  ],
+};

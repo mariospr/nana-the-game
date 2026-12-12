@@ -1,11 +1,12 @@
 import type { Impact } from '../core/sim';
 import type { Material } from '../parts/types';
 import { onSettings, settings } from '../ui/settings';
-import { compile, TUNES, type NoteEvent } from './tunes';
+import { compile, ENDING, TUNES, type NoteEvent } from './tunes';
 
 // Every sound is synthesised on the fly with Web Audio: no sample files.
 
 let ctx: AudioContext | null = null;
+let master: GainNode;
 let sfxBus: GainNode;
 let musicBus: GainNode;
 let noise: AudioBuffer;
@@ -16,7 +17,7 @@ function audio(): AudioContext | null {
   const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AC) return null;
   ctx = new AC();
-  const master = ctx.createGain();
+  master = ctx.createGain();
   master.connect(ctx.destination);
   sfxBus = ctx.createGain();
   musicBus = ctx.createGain();
@@ -137,6 +138,13 @@ export const sfx = {
       hiss('bandpass', 1400, { attack: 0.005, decay: 0.06, peak: 0.16 }, d);
     });
   },
+  /** A firework bursting far away: a soft thump and a crackle. */
+  firework: () => {
+    const p = 0.8 + Math.random() * 0.4;
+    tone('sine', 140 * p, 50, { attack: 0.01, decay: 0.35, peak: 0.18 });
+    hiss('lowpass', 1200, { attack: 0.01, decay: 0.4, peak: 0.12 });
+    for (let i = 0; i < 6; i++) hiss('highpass', 4000, { decay: 0.02, peak: 0.05 + Math.random() * 0.05 }, 0.25 + i * 0.05 + Math.random() * 0.04);
+  },
   /** Nana's happy little bark. */
   woof: () => {
     tone('sawtooth', 420, 240, { attack: 0.01, decay: 0.12, peak: 0.12 });
@@ -199,6 +207,7 @@ export function playImpacts(impacts: readonly Impact[], afterTick: number): numb
 
 const NOTE = (n: number) => 440 * 2 ** ((n - 69) / 12);
 const SONGS = TUNES.map(compile);
+const ENDING_SONG = compile(ENDING);
 
 let musicTimer = 0;
 let song = SONGS[0];
@@ -207,6 +216,8 @@ let songBus: GainNode | null = null;
 let songStart = 0;
 let loop = 0;
 let next = 0;
+/** A tune that plays once has played. */
+let done = false;
 
 /** A held note for the music: quick attack, a gentle sag while held, then a short release. */
 function note(type: OscillatorType, midi: number, at: number, dur: number, peak: number, legato: boolean, bus: AudioNode): void {
@@ -262,7 +273,7 @@ function playEvent(e: NoteEvent, at: number, s16: number): void {
 
 function scheduleMusic(): void {
   const a = audio();
-  if (!a || a.state !== 'running' || !songBus) return;
+  if (!a || a.state !== 'running' || !songBus || done) return;
   const s16 = 60 / song.tune.bpm / 4;
   const swing = (song.tune.swing ?? 0) * s16;
   for (;;) {
@@ -274,6 +285,10 @@ function scheduleMusic(): void {
     if (++next === song.events.length) {
       next = 0;
       loop++;
+      if (song.tune.once) {
+        done = true;
+        return;
+      }
     }
   }
 }
@@ -282,11 +297,52 @@ function begin(a: AudioContext): void {
   songStart = a.currentTime + 0.1;
   loop = 0;
   next = 0;
+  done = false;
 }
+
+/** The puzzle tune last asked for, to go back to after the ending. */
+let puzzleTune = 0;
 
 /** Switches to a tune (by its number in TUNES), fading out the one playing. */
 export function playTune(index: number): void {
-  const wanted = SONGS[index % SONGS.length];
+  puzzleTune = index % SONGS.length;
+  switchTo(SONGS[puzzleTune]);
+}
+
+/**
+ * Starts the ending's tune from its first note (it plays once). Returns the
+ * audio clock time of that first note, to keep pictures in step, or null
+ * without audio.
+ */
+export function playEnding(): number | null {
+  if (song === ENDING_SONG) song = SONGS[puzzleTune];
+  switchTo(ENDING_SONG);
+  return ctx && songBus && ctx.state === 'running' ? songStart : null;
+}
+
+/** Back to the puzzles' music after the ending. */
+export function resumeTunes(): void {
+  switchTo(SONGS[puzzleTune]);
+}
+
+/** The audio clock's time in seconds, or null without audio. */
+export function audioTime(): number | null {
+  return ctx && ctx.state === 'running' ? ctx.currentTime : null;
+}
+
+/**
+ * Development: a stream of everything the game plays, to record it along
+ * with the picture (see the ending's recording tool).
+ */
+export function audioStream(): MediaStream | null {
+  const a = audio();
+  if (!a) return null;
+  const out = a.createMediaStreamDestination();
+  master.connect(out);
+  return out.stream;
+}
+
+function switchTo(wanted: typeof song): void {
   if (wanted === song) return;
   song = wanted;
   const a = ctx;
@@ -299,6 +355,7 @@ export function playTune(index: number): void {
   songBus.connect(musicBus);
   begin(a);
   songStart += 0.3;
+  if (!musicTimer) musicTimer = window.setInterval(scheduleMusic, 100);
 }
 
 /** Starts the background music (it keeps looping until stopped). */
