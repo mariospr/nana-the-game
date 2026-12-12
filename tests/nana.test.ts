@@ -72,6 +72,31 @@ describe('Nana, the beagle', () => {
     expect(nana.mood === 'dodge' || nana.mood === 'watch').toBe(true);
   });
 
+  it('leaps over a ball she cannot outrun, only as high as it takes', () => {
+    // Backed against the left wall, as in the first chapter's ramp puzzles.
+    const sim = new Simulation({ width: 40, height: 24, parts: [...frame(), { id: 'b', type: 'ball.basket', x: 10, y: 1.6 }] });
+    const nana = new Nana(40, sim);
+    nana.x = 2.5;
+    let ball = sim.world.getBodyList()!;
+    for (let b = sim.world.getBodyList(); b; b = b.getNext()) if (b.isDynamic()) ball = b;
+    ball.setLinearVelocity({ x: -9, y: 0 });
+    let top = 0;
+    let takeoffs = 0;
+    let airborne = false;
+    live(nana, { sim, running: true }, 1.2, () => {
+      sim.step();
+      sim.step();
+      const y = nana.height;
+      top = Math.max(top, y);
+      if (y > 0.02 && !airborne) takeoffs++;
+      airborne = y > 0.02;
+    });
+    // One jump, clearing the big ball (1.2 blocks) with a small margin: not half the board.
+    expect(takeoffs).toBe(1);
+    expect(top).toBeGreaterThan(1.2);
+    expect(top).toBeLessThan(2);
+  });
+
   it("doesn't bark at a ball rolling away from her", () => {
     const { sim, nana, barks } = rolling(3, 8);
     live(nana, { sim, running: true }, 1, () => {

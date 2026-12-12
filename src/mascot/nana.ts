@@ -44,6 +44,12 @@ const HEIGHT = 2;
 const WALK = 2.8;
 const TROT = 4.5;
 const HOP = 7;
+/** Her top speed, running or leaping. */
+const DASH = TROT * 1.5;
+/** How high above a ball she clears it when she leaps over it, in blocks. */
+const CLEARANCE = 0.35;
+/** She leaps over something when it is this close, in seconds, to hitting her. */
+const LEAP_WHEN = 0.18;
 const FALL = 30;
 const SLEEPY_AFTER = 30;
 /** Seconds between alarm barks, so a busy machine doesn't make her yap nonstop. */
@@ -132,6 +138,7 @@ export class Nana {
       if (this.y <= FLOOR) {
         this.y = FLOOR;
         this.vy = 0;
+        this.segmentAge = Infinity; // She may have landed on the other side of something.
       }
     }
 
@@ -158,13 +165,14 @@ export class Nana {
       const d = this.target - this.x;
       if (Math.abs(d) < 0.05) {
         if (this.state === 'walk') this.arrive(w);
-        else this.go(w.running ? 'watch' : 'sit', rand(2, 4));
+        else if (this.y === FLOOR) this.go(w.running ? 'watch' : 'sit', rand(2, 4));
       } else {
         this.dir = d > 0 ? 1 : -1;
         this.x += Math.sign(d) * Math.min(Math.abs(d), this.speed * dt);
       }
     }
-    this.x = Math.max(lo, Math.min(hi, this.x));
+    // Mid-leap she may pass over things; on the floor she keeps to her stretch.
+    if (this.y === FLOOR) this.x = Math.max(lo, Math.min(hi, this.x));
   }
 
   private whileBuilding(w: NanaWorld, lo: number, hi: number): void {
@@ -232,9 +240,9 @@ export class Nana {
         busiest = speed;
         if (Math.abs(pos.x - this.x) > 0.3) this.dir = pos.x > this.x ? 1 : -1;
       }
-      if (this.state === 'dodge') continue;
+      if (this.state === 'dodge' || this.y > FLOOR) continue;
       const threat = this.threat(b);
-      if (threat) this.dodge(threat, lo, hi);
+      if (threat) this.dodge(threat, b, w.sim, lo, hi);
     }
     // Now and then, a machine in full swing is just too exciting.
     if (this.state === 'watch' && busiest > 5 && this.y === FLOOR && this.clock - this.lastWoof > WOOF_EVERY && this.clock - this.lastBark > 3) {
@@ -247,19 +255,21 @@ export class Nana {
    * (falling bodies speed up) and checks it against the space she takes up.
    * Returns where it comes from, or null if she's safe.
    */
-  private threat(b: Body): { x: number; from: 'above' | 'side' } | null {
+  private threat(b: Body): Threat | null {
     const v = b.getLinearVelocity();
     if (Math.hypot(v.x, v.y) < 2.5) return null;
     // The body's extent, from its fixtures.
     let x0 = Infinity;
     let x1 = -Infinity;
     let y0 = Infinity;
+    let y1 = -Infinity;
     for (let f = b.getFixtureList(); f; f = f.getNext()) {
       if (f.isSensor()) continue;
       const a = f.getAABB(0);
       x0 = Math.min(x0, a.lowerBound.x);
       x1 = Math.max(x1, a.upperBound.x);
       y0 = Math.min(y0, a.lowerBound.y);
+      y1 = Math.max(y1, a.upperBound.y);
     }
     if (x0 > x1) return null;
     // Too far away to matter, even in the time she looks ahead.
@@ -276,7 +286,7 @@ export class Nana {
         if (this.sheltered(b, Math.max(x0 + dx, this.x - HALF), Math.min(x1 + dx, this.x + HALF), y0)) return null;
         // Coming down on her, or sweeping in from one side?
         const from = y0 > this.y + HEIGHT * 0.75 && v.y < 0 ? 'above' : 'side';
-        return { x: cx, from };
+        return { x: cx, from, t, vx: v.x, width: x1 - x0, height: y1 - y0 };
       }
     }
     return null;
@@ -299,17 +309,55 @@ export class Nana {
     return true;
   }
 
-  /** Bark and get out of the way: run from it, or hop over it if there's no room to run. */
-  private dodge(threat: { x: number; from: 'above' | 'side' }, lo: number, hi: number): void {
-    const away = threat.x > this.x ? -1 : 1;
-    const run = threat.from === 'above' ? 3.5 : 5;
-    let to = this.x + away * run;
-    if (to < lo || to > hi) to = threat.from === 'above' ? this.x - away * run : this.x;
-    this.target = Math.max(lo, Math.min(hi, to));
-    this.speed = TROT * 1.5;
-    this.vy = HOP;
-    this.go('dodge', 1);
+  /**
+   * Bark and get out of the way. From something falling she runs aside with
+   * a startled little hop. From something coming along the floor she runs
+   * if she can outrun it; if not, she faces it and, just before it reaches
+   * her, leaps over it: no higher than it takes to clear it.
+   */
+  private dodge(threat: Threat, body: Body, sim: Simulation, lo: number, hi: number): void {
     this.bark();
+    const away = threat.x > this.x ? -1 : 1;
+    if (threat.from === 'above') {
+      let to = this.x + away * 3.5;
+      if (to < lo || to > hi) to = this.x - away * 3.5;
+      this.run(Math.max(lo, Math.min(hi, to)));
+      this.vy = HOP * 0.45;
+      return;
+    }
+    const room = away > 0 ? hi - this.x : this.x - lo;
+    if (Math.abs(threat.vx) < DASH * 0.8 && room > 4) {
+      this.run(this.x + away * Math.min(room, 5));
+      return;
+    }
+    this.dir = away > 0 ? -1 : 1; // Eyes on it.
+    if (threat.t > LEAP_WHEN) return;
+    this.leap(threat, body, sim);
+  }
+
+  private run(to: number): void {
+    this.target = to;
+    this.speed = DASH;
+    this.go('dodge', 1);
+  }
+
+  /** A leap over the threat, towards where it came from, just high and long enough to clear it. */
+  private leap(threat: Threat, body: Body, sim: Simulation): void {
+    const toward = threat.x > this.x ? 1 : -1;
+    // How far it must pass under her (relative to her), and how high she must be.
+    const across = 2 * HALF + threat.width;
+    const high = threat.height + CLEARANCE;
+    // Long enough in the air for it to pass under, high enough to clear it.
+    const time = Math.max(2 * Math.sqrt((2 * high) / FALL), across / (Math.abs(threat.vx) + DASH));
+    const reach = Math.max(0.5, across - Math.abs(threat.vx) * time);
+    // Land on floor that's free once the threat has moved on.
+    const segs = freeFloor(sim, this.width, body);
+    const seg = segs.find(([a, b]) => this.x >= a - 0.01 && this.x <= b + 0.01) ?? [this.x, this.x];
+    const to = Math.max(seg[0], Math.min(seg[1], this.x + toward * reach));
+    this.target = to;
+    this.speed = Math.max(0.1, Math.abs(to - this.x) / time);
+    this.vy = (FALL * time) / 2;
+    this.go('dodge', time);
   }
 
   /** A happy woof with a little hop. */
@@ -329,6 +377,11 @@ export class Nana {
     if (this.clock - this.lastBark < BARK_EVERY) return;
     this.lastBark = this.clock;
     this.onBark?.();
+  }
+
+  /** How high off the floor she is, in blocks (for tests). */
+  get height(): number {
+    return this.y - FLOOR;
   }
 
   /** Whether she has barked at anything yet (for tests). */
@@ -409,6 +462,19 @@ export class Nana {
   }
 }
 
+/** Something about to hit her. */
+interface Threat {
+  /** Where it is (its centre). */
+  x: number;
+  from: 'above' | 'side';
+  /** Seconds until it hits her. */
+  t: number;
+  /** Its horizontal speed. */
+  vx: number;
+  width: number;
+  height: number;
+}
+
 function airborne(b: Body): boolean {
   for (let c = b.getContactList(); c; c = c.next) {
     if (c.contact.isTouching() && !c.contact.getFixtureA().isSensor() && !c.contact.getFixtureB().isSensor()) return false;
@@ -424,10 +490,10 @@ function dist([a, b]: [number, number], x: number): number {
  * The stretches of floor where she fits: the board's floor minus anything
  * standing on it (walls, parts), as [left, right] ranges for her centre.
  */
-export function freeFloor(sim: Simulation, width: number): [number, number][] {
+export function freeFloor(sim: Simulation, width: number, ignore?: Body): [number, number][] {
   const blocked: [number, number][] = [];
   for (let b = sim.world.getBodyList(); b; b = b.getNext()) {
-    if (sim.isRemoved(b)) continue;
+    if (sim.isRemoved(b) || b === ignore) continue;
     for (let f = b.getFixtureList(); f; f = f.getNext()) {
       if (f.isSensor()) continue;
       const a = f.getAABB(0);
