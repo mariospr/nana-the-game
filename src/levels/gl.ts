@@ -2,33 +2,33 @@ import type { LevelField } from './text';
 
 /** Galician texts of the built-in levels, by level id. */
 export const LEVELS_GL: Record<string, Partial<Record<LevelField, string>>> = {
-  'roll-with-it': {
-    title: 'Roda que roda',
-    goal: 'Mete a bóla pesada no balde.',
-    hint: 'Dúas ramplas fan un tobogán longo. A parede detrás do balde frea unha bóla que chega moi á présa.',
+  // Chapter 1: First contraptions
+  'basics-bridge-out': {
+    title: 'Ponte cortada',
+    goal: 'Leva a bóla pesada ao outro lado do oco, ata a bandeira.',
+    hint: 'Unha táboa solta pode atravesar o oco. Apoia o seu extremo esquerdo no chanzo baixo para que a bóla rode directa sobre ela.',
   },
-  boing: {
-    title: 'Boing!',
-    goal: 'Fai que a pelota de tenis bote por riba do muro.',
-    hint: 'Unha cama elástica devolve unha pelota case á mesma altura desde a que caeu.',
+  'basics-heavy-hop': {
+    title: 'Peso pluma',
+    goal: 'Sube a bóla pesada ao rebordo alto.',
+    hint: 'Unha cama elástica fai botar mesmo unha bóla pesada, pero só de volta por onde veu. Primeiro desvía cara a un lado a bóla que cae.',
   },
-  'knock-on': {
-    title: 'Efecto dominó',
-    goal: 'Fai caer a pelota grande no balde.',
-    hint: 'As fichas de dominó están listas para caer. Só falta algo pesado que as empece.',
+  'basics-missing-pieces': {
+    title: 'Faltan pezas',
+    goal: 'Fai caer a pelota grande polo extremo do andel ata o balde.',
+    hint: 'Faltan dúas fichas de dominó na fila. E a pelota que roda precisa un xeito de baixar ao andel.',
   },
-  catapult: {
-    title: 'Catapulta',
-    goal: 'Lanza a pelota saltarina á zona do ceo.',
-    hint: 'Mete un balancín baixo a pelota saltarina, co extremo baixo pegado ao bloquiño e o alto onde cae a bóla pesada.',
+  'basics-wake-up': {
+    title: 'Arriba, preguiceira',
+    goal: 'Esperta a bóla pesada e fai que caia no balde.',
+    hint: 'A pelota grande non pode subir o chanzo, pero unha ficha de dominó, ao caer, chega por riba del. Primeiro, sube a pelota grande ao andel.',
   },
-  topple: {
-    title: 'Abaixo a torre',
-    goal: 'Tira a caixa de arriba ao chan, máis alá da torre.',
-    hint: 'Unha bóla pesada que sae dunha rampla segue voando un bo anaco. Apunta ao alto da torre.',
+  'basics-grand-chain': {
+    title: 'Reacción en cadea',
+    goal: 'Sube a pelota de tenis ao alto da torre.',
+    hint: 'A bóla pesada é o peso do balancín: tíraa do seu sitio igual ca antes. A pelota de tenis sae disparada en vertical cara arriba, agás que algo a desvíe.',
   },
-
-  // Chapter 2: ropes
+  // Chapter 2: Strings attached
   'rope-wrecking-crate': {
     title: 'Caixa demoledora',
     goal: 'Tira a pelota grande ao outro lado do valado.',
@@ -79,8 +79,7 @@ export const LEVELS_GL: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Sube a pelota de tenis ata o alto do oco.',
     hint: 'Abanea a caixa contra a pelota grande e despois guía a pelota ata o balde colgado. Pesa xusto o suficiente para inclinar a balanza.',
   },
-
-  // Chapter 3: power
+  // Chapter 3: Power up
   'power-lights-on': {
     title: 'Fágase a luz',
     goal: 'Acende as dúas lámpadas.',
@@ -131,8 +130,7 @@ export const LEVELS_GL: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Acende a lámpada.',
     hint: 'Segue a electricidade: roda de paletas, xerador, motor, engrenaxes, cinta transportadora. A cinta ten que levar a pelota á esquerda, e cada engrenaxe dunha cadea xira ao revés ca anterior.',
   },
-
-  // Chapter 4: air
+  // Chapter 4: Hot air
   'air-tailwind': {
     title: 'Vento a favor',
     goal: 'Rebenta o globo.',
@@ -183,8 +181,7 @@ export const LEVELS_GL: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Rebenta o globo.',
     hint: 'O vento atravesa as caixas, pero non os globos. Un ventilador pode facer dous traballos.',
   },
-
-  // Chapter 5: grand contraptions
+  // Chapter 5: Grand contraptions
   'grand-wrong-way': {
     title: 'Ao revés',
     goal: 'Rebenta o globo.',

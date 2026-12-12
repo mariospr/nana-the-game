@@ -2,33 +2,33 @@ import type { LevelField } from './text';
 
 /** Italian texts of the built-in levels, by level id. */
 export const LEVELS_IT: Record<string, Partial<Record<LevelField, string>>> = {
-  'roll-with-it': {
-    title: 'Rotola che ti passa',
-    goal: 'Fai finire la palla pesante nel secchio.',
-    hint: 'Due rampe fanno un lungo scivolo. Il muro dietro il secchio ferma una palla che arriva troppo veloce.',
+  // Chapter 1: First contraptions
+  'basics-bridge-out': {
+    title: "Il ponte che non c'è",
+    goal: "Porta la palla pesante dall'altra parte del vuoto, fino alla bandiera.",
+    hint: "Un'asse libera può stare di traverso sul vuoto. Appoggia la sua estremità sinistra sul gradino basso, così la palla ci rotola sopra dritta.",
   },
-  boing: {
-    title: 'Boing!',
-    goal: 'Fai rimbalzare la pallina da tennis oltre il muro.',
-    hint: 'Un trampolino rimanda una palla in alto quasi fin dove è caduta.',
+  'basics-heavy-hop': {
+    title: 'Salto da peso massimo',
+    goal: 'Porta la palla pesante sulla sporgenza in alto.',
+    hint: 'Un trampolino fa rimbalzare anche una palla pesante, ma solo indietro da dove è arrivata. Prima manda di lato la palla che cade.',
   },
-  'knock-on': {
-    title: 'Effetto domino',
-    goal: 'Fai cadere la palla grande nel secchio.',
-    hint: 'Le tessere del domino sono pronte a cadere. Basta qualcosa di pesante che le faccia partire.',
+  'basics-missing-pieces': {
+    title: 'Pezzi mancanti',
+    goal: 'Fai cadere la palla grande dalla fine della mensola dentro il secchio.',
+    hint: 'Nella fila mancano due tessere del domino. E alla palla che rotola serve un modo per scendere sulla mensola.',
   },
-  catapult: {
-    title: 'Catapulta',
-    goal: 'Lancia la palla rimbalzina su nella zona del cielo.',
-    hint: "Infila un'altalena sotto la palla rimbalzina, con il lato basso contro il blocchetto e quello alto dove atterra la palla pesante.",
+  'basics-wake-up': {
+    title: 'Sveglia!',
+    goal: 'Sveglia la palla pesante e falla cadere nel secchio.',
+    hint: 'La palla grande non riesce a salire il gradino, ma una tessera del domino che cade ci arriva sopra. Prima porta la palla grande sulla mensola.',
   },
-  topple: {
-    title: 'Giù la torre',
-    goal: 'Butta giù la cassa in cima, oltre la torre.',
-    hint: "Una palla pesante che esce da una rampa continua a volare per un po'. Mirala alla cima della torre.",
+  'basics-grand-chain': {
+    title: 'Reazione a catena',
+    goal: 'Porta la pallina da tennis in cima alla torre.',
+    hint: "La palla pesante fa da peso all'altalena: falla cadere dal suo trespolo come prima. La pallina da tennis vola dritta in su, a meno che qualcosa non la devii.",
   },
-
-  // Chapter 2: ropes
+  // Chapter 2: Strings attached
   'rope-wrecking-crate': {
     title: 'Cassa demolitrice',
     goal: "Butta la palla grande dall'altra parte dello steccato.",
@@ -79,8 +79,7 @@ export const LEVELS_IT: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Porta la pallina da tennis in cima al pozzo.',
     hint: 'Fai oscillare la cassa contro la palla grande, poi guida la palla nel secchio appeso. Pesa giusto quanto basta per sbilanciare tutto.',
   },
-
-  // Chapter 3: power
+  // Chapter 3: Power up
   'power-lights-on': {
     title: 'Sia la luce',
     goal: 'Accendi tutte e due le lampadine.',
@@ -131,8 +130,7 @@ export const LEVELS_IT: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Accendi la lampadina.',
     hint: 'Segui la corrente: ruota a pale, generatore, motore, ingranaggi, nastro trasportatore. Il nastro deve portare la palla a sinistra, e ogni ingranaggio di una catena gira al contrario del precedente.',
   },
-
-  // Chapter 4: air
+  // Chapter 4: Hot air
   'air-tailwind': {
     title: 'Vento in poppa',
     goal: 'Fai scoppiare il palloncino.',
@@ -183,8 +181,7 @@ export const LEVELS_IT: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Fai scoppiare il palloncino.',
     hint: 'Il vento passa attraverso le casse, ma non attraverso i palloncini. Un ventilatore può fare due lavori.',
   },
-
-  // Chapter 5: grand contraptions
+  // Chapter 5: Grand contraptions
   'grand-wrong-way': {
     title: 'Tutto al contrario',
     goal: 'Fai scoppiare il palloncino.',

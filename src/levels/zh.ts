@@ -2,33 +2,33 @@ import type { LevelField } from './text';
 
 /** Simplified Chinese texts of the built-in levels, by level id. */
 export const LEVELS_ZH: Record<string, Partial<Record<LevelField, string>>> = {
-  'roll-with-it': {
-    title: '一路滚下去',
-    goal: '把铁球送进水桶。',
-    hint: '两块斜坡能连成一条长滑道。水桶后面的墙能挡住冲得太快的球。',
+  // Chapter 1: First contraptions
+  'basics-bridge-out': {
+    title: '断桥',
+    goal: '把铁球送过缺口，送到旗子那里。',
+    hint: '一块木板可以横搭在缺口上。让它的左端搁在低台阶上，铁球就能直接滚上去。',
   },
-  boing: {
-    title: '嘣！',
-    goal: '让网球弹过那堵墙。',
-    hint: '蹦床能把球弹回到差不多落下时那么高。',
+  'basics-heavy-hop': {
+    title: '铁球跳一跳',
+    goal: '把铁球送上高处的平台。',
+    hint: '蹦床连铁球也能弹起来，但只会顺着来的方向弹回去。先让下落的铁球往侧面走。',
   },
-  'knock-on': {
-    title: '多米诺效应',
-    goal: '让大球掉进水桶。',
-    hint: '骨牌已经摆好，就等着倒了。只差一个重东西来推第一下。',
+  'basics-missing-pieces': {
+    title: '缺了几块',
+    goal: '把大球从架子尽头撞下去，落进水桶。',
+    hint: '这排骨牌缺了两块。另外，滚动的球需要一条路下到架子上。',
   },
-  catapult: {
-    title: '投石机',
-    goal: '把弹力球弹上天空区域。',
-    hint: '把跷跷板塞到弹力球下面，低的一头紧贴小方块，高的一头放在铁球落下的地方。',
+  'basics-wake-up': {
+    title: '叫醒服务',
+    goal: '叫醒铁球，让它掉进水桶。',
+    hint: '大球爬不上那级台阶，但倒下的骨牌能越过台阶碰到铁球。首先，得让大球上到架子上。',
   },
-  topple: {
-    title: '推倒高塔',
-    goal: '把顶上的木箱撞下去，落到塔的另一边。',
-    hint: '从斜坡上滚出去的铁球会飞上好一段。瞄准塔顶吧。',
+  'basics-grand-chain': {
+    title: '连锁反应',
+    goal: '把网球送上塔顶。',
+    hint: '铁球就是跷跷板的配重：用和之前一样的办法把它从高台上撞下来。网球会笔直往上飞，除非有东西让它转向。',
   },
-
-  // Chapter 2: ropes
+  // Chapter 2: Strings attached
   'rope-wrecking-crate': {
     title: '拆迁木箱',
     goal: '把大球撞到栅栏另一边。',
@@ -79,8 +79,7 @@ export const LEVELS_ZH: Record<string, Partial<Record<LevelField, string>>> = {
     goal: '把网球升到竖井顶上。',
     hint: '让木箱荡过去撞大球，再把大球引进吊着的水桶。它的重量刚好能打破平衡。',
   },
-
-  // Chapter 3: power
+  // Chapter 3: Power up
   'power-lights-on': {
     title: '开灯啦',
     goal: '点亮两个灯泡。',
@@ -131,8 +130,7 @@ export const LEVELS_ZH: Record<string, Partial<Record<LevelField, string>>> = {
     goal: '点亮灯泡。',
     hint: '跟着电走：叶轮、发电机、马达、齿轮、传送带。传送带得把球往左送，而且一串齿轮里每个都和前一个转向相反。',
   },
-
-  // Chapter 4: air
+  // Chapter 4: Hot air
   'air-tailwind': {
     title: '顺风',
     goal: '弄爆气球。',
@@ -183,8 +181,7 @@ export const LEVELS_ZH: Record<string, Partial<Record<LevelField, string>>> = {
     goal: '弄爆气球。',
     hint: '风能穿过木箱，却穿不过气球。一台风扇可以干两份活。',
   },
-
-  // Chapter 5: grand contraptions
+  // Chapter 5: Grand contraptions
   'grand-wrong-way': {
     title: '反着来',
     goal: '弄爆气球。',

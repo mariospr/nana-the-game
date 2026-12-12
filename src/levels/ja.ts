@@ -2,33 +2,33 @@ import type { LevelField } from './text';
 
 /** Japanese texts of the built-in levels, by level id. */
 export const LEVELS_JA: Record<string, Partial<Record<LevelField, string>>> = {
-  'roll-with-it': {
-    title: 'ころころ転がれ',
-    goal: '鉄球をバケツに入れよう。',
-    hint: 'スロープを2つつなげば長いすべり台になるよ。バケツの後ろの壁が、速すぎる球を止めてくれる。',
+  // Chapter 1: First contraptions
+  'basics-bridge-out': {
+    title: '橋が落ちた！',
+    goal: '鉄球にすき間をわたらせて、旗まで運ぼう。',
+    hint: '板をすき間にわたせるよ。左はしを低い段にのせれば、鉄球がそのまま板の上へ転がっていく。',
   },
-  boing: {
-    title: 'ボヨーン！',
-    goal: 'テニスボールをはずませて壁を越えよう。',
-    hint: 'トランポリンは、ボールを落ちてきた高さの近くまではね返すよ。',
+  'basics-heavy-hop': {
+    title: '鉄球ジャンプ',
+    goal: '鉄球を高い台の上まで運ぼう。',
+    hint: 'トランポリンは鉄球でもはね返すけど、来た方向にもどるだけ。まずは落ちてくる鉄球を横に向けよう。',
   },
-  'knock-on': {
-    title: 'ドミノたおし',
-    goal: '大きなボールをバケツに落とそう。',
-    hint: 'ドミノはたおれる準備ができているよ。あとは何か重いものできっかけを作るだけ。',
+  'basics-missing-pieces': {
+    title: 'たりないピース',
+    goal: '大きなボールを棚のはしから落として、バケツに入れよう。',
+    hint: 'ドミノの列から2つ欠けているよ。それに、転がるボールが棚へ下りる道も必要だ。',
   },
-  catapult: {
-    title: 'カタパルト',
-    goal: 'ゴムボールを空のゾーンまで飛ばそう。',
-    hint: 'ゴムボールの下にシーソーを置こう。低い方の端は小さなブロックにくっつけて、高い方の端は鉄球が落ちてくる場所に。',
+  'basics-wake-up': {
+    title: 'モーニングコール',
+    goal: '鉄球を起こして、バケツに落とそう。',
+    hint: '大きなボールは段をのぼれないけど、たおれるドミノなら段の向こうまでとどく。まずは大きなボールを棚の上に乗せよう。',
   },
-  topple: {
-    title: 'タワーをくずせ',
-    goal: 'いちばん上の木箱を、タワーの向こうまで落とそう。',
-    hint: 'スロープから飛び出した鉄球は、しばらく飛び続けるよ。タワーのてっぺんをねらおう。',
+  'basics-grand-chain': {
+    title: '連鎖反応',
+    goal: 'テニスボールをタワーの上まで運ぼう。',
+    hint: '鉄球はシーソーのおもり役。さっきと同じやり方で台から落とそう。テニスボールは、何かで向きを変えないとまっすぐ上に飛んでいくよ。',
   },
-
-  // Chapter 2: ropes
+  // Chapter 2: Strings attached
   'rope-wrecking-crate': {
     title: 'ぶらんこ木箱',
     goal: '大きなボールをさくの向こうへはじき飛ばそう。',
@@ -79,8 +79,7 @@ export const LEVELS_JA: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'テニスボールをたて穴のてっぺんまで上げよう。',
     hint: '木箱をふって大きなボールに当てて、つるしたバケツにボールを入れよう。ちょうどバランスがくずれる重さだよ。',
   },
-
-  // Chapter 3: power
+  // Chapter 3: Power up
   'power-lights-on': {
     title: '明かりをつけよう',
     goal: '電球を両方つけよう。',
@@ -131,8 +130,7 @@ export const LEVELS_JA: Record<string, Partial<Record<LevelField, string>>> = {
     goal: '電球をつけよう。',
     hint: '電気の流れを追ってみよう。水車、発電機、モーター、歯車、コンベア。コンベアはボールを左に運ばないといけないし、つながった歯車は1つごとに逆向きに回るよ。',
   },
-
-  // Chapter 4: air
+  // Chapter 4: Hot air
   'air-tailwind': {
     title: '追い風',
     goal: '風船を割ろう。',
@@ -183,8 +181,7 @@ export const LEVELS_JA: Record<string, Partial<Record<LevelField, string>>> = {
     goal: '風船を割ろう。',
     hint: '風は木箱を通りぬけるけど、風船は通りぬけないよ。扇風機1つで2つの仕事ができるよ。',
   },
-
-  // Chapter 5: grand contraptions
+  // Chapter 5: Grand contraptions
   'grand-wrong-way': {
     title: 'あべこべ',
     goal: '風船を割ろう。',

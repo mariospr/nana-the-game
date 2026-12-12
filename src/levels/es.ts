@@ -2,33 +2,33 @@ import type { LevelField } from './text';
 
 /** Spanish texts of the built-in levels, by level id. */
 export const LEVELS_ES: Record<string, Partial<Record<LevelField, string>>> = {
-  'roll-with-it': {
-    title: 'Rueda que rueda',
-    goal: 'Mete la bola pesada en el cubo.',
-    hint: 'Dos rampas forman un tobogán largo. La pared detrás del cubo frena una bola que llega muy deprisa.',
+  // Chapter 1: First contraptions
+  'basics-bridge-out': {
+    title: 'Puente cortado',
+    goal: 'Lleva la bola pesada al otro lado del hueco, hasta la bandera.',
+    hint: 'Un tablón suelto puede cruzar el hueco. Apoya su extremo izquierdo en el escalón bajo para que la bola ruede directa sobre él.',
   },
-  boing: {
-    title: '¡Boing!',
-    goal: 'Haz que la pelota de tenis bote por encima del muro.',
-    hint: 'Una cama elástica devuelve una pelota casi a la altura desde la que cayó.',
+  'basics-heavy-hop': {
+    title: 'Peso pluma',
+    goal: 'Sube la bola pesada a la repisa alta.',
+    hint: 'Una cama elástica hace botar incluso una bola pesada, pero solo de vuelta por donde vino. Primero desvía hacia un lado la bola que cae.',
   },
-  'knock-on': {
-    title: 'Efecto dominó',
-    goal: 'Haz caer la pelota grande en el cubo.',
-    hint: 'Las fichas de dominó están listas para caer. Solo falta algo pesado que empiece.',
+  'basics-missing-pieces': {
+    title: 'Faltan piezas',
+    goal: 'Haz caer la pelota grande por el extremo del estante hasta el cubo.',
+    hint: 'Faltan dos fichas de dominó en la fila. Y la pelota que rueda necesita una forma de bajar al estante.',
   },
-  catapult: {
-    title: 'Catapulta',
-    goal: 'Lanza la pelota saltarina a la zona del cielo.',
-    hint: 'Mete un balancín bajo la pelota saltarina, con el extremo bajo pegado al bloquecito y el alto donde cae la bola pesada.',
+  'basics-wake-up': {
+    title: 'Arriba, dormilona',
+    goal: 'Despierta la bola pesada y haz que caiga en el cubo.',
+    hint: 'La pelota grande no puede subir el escalón, pero una ficha de dominó, al caer, llega por encima de él. Primero, sube la pelota grande al estante.',
   },
-  topple: {
-    title: 'Derriba la torre',
-    goal: 'Tira la caja de arriba al suelo, más allá de la torre.',
-    hint: 'Una bola pesada que sale de una rampa sigue volando un buen rato. Apunta a lo alto de la torre.',
+  'basics-grand-chain': {
+    title: 'Reacción en cadena',
+    goal: 'Sube la pelota de tenis a lo alto de la torre.',
+    hint: 'La bola pesada es el peso del balancín: tírala de su sitio igual que antes. La pelota de tenis sale disparada en vertical hacia arriba, salvo que algo la desvíe.',
   },
-
-  // Chapter 2: ropes
+  // Chapter 2: Strings attached
   'rope-wrecking-crate': {
     title: 'Caja de demolición',
     goal: 'Tira la pelota grande al otro lado de la valla.',
@@ -79,8 +79,7 @@ export const LEVELS_ES: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Sube la pelota de tenis hasta lo alto del hueco.',
     hint: 'Balancea la caja contra la pelota grande y luego guía la pelota hasta el cubo colgante. Pesa justo lo suficiente para inclinar la balanza.',
   },
-
-  // Chapter 3: power
+  // Chapter 3: Power up
   'power-lights-on': {
     title: 'Que se haga la luz',
     goal: 'Enciende las dos bombillas.',
@@ -131,8 +130,7 @@ export const LEVELS_ES: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Enciende la bombilla.',
     hint: 'Sigue la electricidad: rueda de paletas, generador, motor, engranajes, cinta transportadora. La cinta tiene que llevar la pelota a la izquierda, y cada engranaje de una cadena gira al revés que el anterior.',
   },
-
-  // Chapter 4: air
+  // Chapter 4: Hot air
   'air-tailwind': {
     title: 'Viento a favor',
     goal: 'Revienta el globo.',
@@ -183,8 +181,7 @@ export const LEVELS_ES: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Revienta el globo.',
     hint: 'El viento atraviesa las cajas, pero no los globos. Un ventilador puede hacer dos trabajos.',
   },
-
-  // Chapter 5: grand contraptions
+  // Chapter 5: Grand contraptions
   'grand-wrong-way': {
     title: 'Al revés',
     goal: 'Revienta el globo.',

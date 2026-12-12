@@ -2,33 +2,33 @@ import type { LevelField } from './text';
 
 /** European Portuguese texts of the built-in levels, by level id. */
 export const LEVELS_PT: Record<string, Partial<Record<LevelField, string>>> = {
-  'roll-with-it': {
-    title: 'Deixa rolar',
-    goal: 'Mete a bola pesada no balde.',
-    hint: 'Duas rampas fazem um escorrega comprido. A parede atrás do balde trava uma bola que chegue depressa demais.',
+  // Chapter 1: First contraptions
+  'basics-bridge-out': {
+    title: 'Ponte caída',
+    goal: 'Leva a bola pesada por cima do vão até à bandeira.',
+    hint: 'Uma tábua solta pode ficar atravessada sobre o vão. Apoia a ponta esquerda no degrau baixo, para que a bola role diretamente para cima dela.',
   },
-  boing: {
-    title: 'Boing!',
-    goal: 'Faz a bola de ténis saltar por cima do muro.',
-    hint: 'Um trampolim devolve uma bola quase à altura de onde caiu.',
+  'basics-heavy-hop': {
+    title: 'Salto de peso',
+    goal: 'Põe a bola pesada em cima da plataforma alta.',
+    hint: 'Um trampolim faz saltar até uma bola pesada, mas só de volta para cima, pelo mesmo caminho por onde veio. Primeiro, desvia para o lado a bola que cai.',
   },
-  'knock-on': {
-    title: 'Efeito dominó',
-    goal: 'Faz cair a bola grande no balde.',
-    hint: 'As peças de dominó estão prontas para cair. Só falta algo pesado que as ponha a andar.',
+  'basics-missing-pieces': {
+    title: 'Peças em falta',
+    goal: 'Faz cair a bola grande da ponta da prateleira para dentro do balde.',
+    hint: 'Faltam duas peças de dominó na fila. E a bola que rola precisa de um caminho para descer até à prateleira.',
   },
-  catapult: {
-    title: 'Catapulta',
-    goal: 'Atira a bola saltitona para a zona do céu.',
-    hint: 'Põe um balancé debaixo da bola saltitona, com a ponta de baixo encostada ao bloquinho e a de cima onde cai a bola pesada.',
+  'basics-wake-up': {
+    title: 'Hora de acordar',
+    goal: 'Acorda a bola pesada e deixa-a cair no balde.',
+    hint: 'A bola grande não consegue subir o degrau, mas uma peça de dominó a cair chega por cima dele. Primeiro, põe a bola grande em cima da prateleira.',
   },
-  topple: {
-    title: 'Abaixo a torre',
-    goal: 'Deita o caixote de cima ao chão, para lá da torre.',
-    hint: 'Uma bola pesada que sai de uma rampa continua a voar durante um bocado. Aponta ao topo da torre.',
+  'basics-grand-chain': {
+    title: 'Reação em cadeia',
+    goal: 'Põe a bola de ténis no alto da torre.',
+    hint: 'A bola pesada é o peso do balancé: tira-a do poleiro da mesma maneira que antes. A bola de ténis voa a direito para cima, a não ser que algo a desvie.',
   },
-
-  // Chapter 2: ropes
+  // Chapter 2: Strings attached
   'rope-wrecking-crate': {
     title: 'Caixote demolidor',
     goal: 'Atira a bola grande para o outro lado da vedação.',
@@ -79,8 +79,7 @@ export const LEVELS_PT: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Sobe a bola de ténis até ao topo do poço.',
     hint: 'Faz o caixote baloiçar contra a bola grande e depois guia a bola até ao balde pendurado. Pesa mesmo o suficiente para desequilibrar a balança.',
   },
-
-  // Chapter 3: power
+  // Chapter 3: Power up
   'power-lights-on': {
     title: 'Faça-se luz',
     goal: 'Acende as duas lâmpadas.',
@@ -131,8 +130,7 @@ export const LEVELS_PT: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Acende a lâmpada.',
     hint: 'Segue a eletricidade: roda de pás, gerador, motor, engrenagens, tapete rolante. O tapete tem de levar a bola para a esquerda, e cada engrenagem de uma cadeia roda ao contrário da anterior.',
   },
-
-  // Chapter 4: air
+  // Chapter 4: Hot air
   'air-tailwind': {
     title: 'Vento de feição',
     goal: 'Rebenta o balão.',
@@ -183,8 +181,7 @@ export const LEVELS_PT: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Rebenta o balão.',
     hint: 'O vento atravessa os caixotes, mas não os balões. Uma ventoinha pode fazer dois trabalhos.',
   },
-
-  // Chapter 5: grand contraptions
+  // Chapter 5: Grand contraptions
   'grand-wrong-way': {
     title: 'Ao contrário',
     goal: 'Rebenta o balão.',

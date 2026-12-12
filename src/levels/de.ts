@@ -2,33 +2,33 @@ import type { LevelField } from './text';
 
 /** German texts of the built-in levels, by level id. */
 export const LEVELS_DE: Record<string, Partial<Record<LevelField, string>>> = {
-  'roll-with-it': {
-    title: 'Es rollt!',
-    goal: 'Bring die schwere Kugel in den Eimer.',
-    hint: 'Zwei Rampen ergeben eine lange Rutsche. Die Wand hinter dem Eimer bremst eine Kugel, die zu schnell ankommt.',
+  // Chapter 1: First contraptions
+  'basics-bridge-out': {
+    title: 'Brücke weg',
+    goal: 'Bring die schwere Kugel über die Lücke zur Fahne.',
+    hint: 'Ein loses Brett kann quer über der Lücke liegen. Leg sein linkes Ende auf die niedrige Stufe, damit die Kugel direkt darauf rollt.',
   },
-  boing: {
-    title: 'Boing!',
-    goal: 'Lass den Tennisball über die Mauer hüpfen.',
-    hint: 'Ein Trampolin schickt einen Ball fast so hoch zurück, wie er heruntergefallen ist.',
+  'basics-heavy-hop': {
+    title: 'Schwergewichtssprung',
+    goal: 'Bring die schwere Kugel hoch auf den hohen Sims.',
+    hint: 'Ein Trampolin lässt sogar eine schwere Kugel hüpfen, aber nur in die Richtung zurück, aus der sie kam. Lenk die fallende Kugel zuerst zur Seite.',
   },
-  'knock-on': {
-    title: 'Dominoeffekt',
-    goal: 'Lass den großen Ball in den Eimer fallen.',
-    hint: 'Die Dominosteine stehen bereit. Es braucht nur etwas Schweres, das sie anstößt.',
+  'basics-missing-pieces': {
+    title: 'Lückenhaft',
+    goal: 'Stoß den großen Ball vom Ende des Regals in den Eimer.',
+    hint: 'In der Reihe fehlen zwei Dominosteine. Und der rollende Ball braucht einen Weg hinunter aufs Regal.',
   },
-  catapult: {
-    title: 'Katapult',
-    goal: 'Schleudere den Flummi hoch in die Himmelszone.',
-    hint: 'Schieb eine Wippe unter den Flummi, sodass ihr unteres Ende am kleinen Klotz anliegt und das obere dort ist, wo die schwere Kugel landet.',
+  'basics-wake-up': {
+    title: 'Weckruf',
+    goal: 'Weck die schwere Kugel auf und lass sie in den Eimer fallen.',
+    hint: 'Der große Ball kommt die Stufe nicht hinauf, aber ein fallender Dominostein reicht darüber hinweg. Bring zuerst den großen Ball hoch aufs Regal.',
   },
-  topple: {
-    title: 'Turmsturz',
-    goal: 'Stoß die oberste Kiste herunter, bis hinter den Turm.',
-    hint: 'Eine schwere Kugel, die von einer Rampe rollt, fliegt noch ein Stück weiter. Ziel auf die Turmspitze.',
+  'basics-grand-chain': {
+    title: 'Kettenreaktion',
+    goal: 'Bring den Tennisball hoch auf den Turm.',
+    hint: 'Die schwere Kugel ist das Gewicht für die Wippe: Stoß sie genauso von ihrem Platz wie vorhin. Der Tennisball fliegt senkrecht nach oben, wenn ihn nichts umlenkt.',
   },
-
-  // Chapter 2: ropes
+  // Chapter 2: Strings attached
   'rope-wrecking-crate': {
     title: 'Abrisskiste',
     goal: 'Stoß den großen Ball über den Zaun.',
@@ -79,8 +79,7 @@ export const LEVELS_DE: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Heb den Tennisball ganz nach oben in den Schacht.',
     hint: 'Lass die Kiste gegen den großen Ball schwingen und lenk den Ball dann in den hängenden Eimer. Er ist gerade schwer genug, um das Gleichgewicht zu kippen.',
   },
-
-  // Chapter 3: power
+  // Chapter 3: Power up
   'power-lights-on': {
     title: 'Es werde Licht',
     goal: 'Bring beide Glühbirnen zum Leuchten.',
@@ -131,8 +130,7 @@ export const LEVELS_DE: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Bring die Glühbirne zum Leuchten.',
     hint: 'Folge dem Strom: Schaufelrad, Generator, Motor, Zahnräder, Förderband. Das Förderband muss die Kugel nach links bringen, und jedes Zahnrad in einer Kette dreht andersherum.',
   },
-
-  // Chapter 4: air
+  // Chapter 4: Hot air
   'air-tailwind': {
     title: 'Rückenwind',
     goal: 'Bring den Ballon zum Platzen.',
@@ -183,8 +181,7 @@ export const LEVELS_DE: Record<string, Partial<Record<LevelField, string>>> = {
     goal: 'Bring den Ballon zum Platzen.',
     hint: 'Wind pustet glatt durch Kisten hindurch, aber nicht durch Ballons. Ein Ventilator kann zwei Aufgaben erledigen.',
   },
-
-  // Chapter 5: grand contraptions
+  // Chapter 5: Grand contraptions
   'grand-wrong-way': {
     title: 'Verkehrte Welt',
     goal: 'Bring den Ballon zum Platzen.',

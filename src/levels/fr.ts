@@ -2,33 +2,33 @@ import type { LevelField } from './text';
 
 /** French texts of the built-in levels, by level id. */
 export const LEVELS_FR: Record<string, Partial<Record<LevelField, string>>> = {
-  'roll-with-it': {
-    title: "Roule ma poule",
-    goal: "Mets la boule lourde dans le seau.",
-    hint: "Deux rampes font un long toboggan. Le mur derrière le seau arrête une boule qui arrive trop vite.",
+  // Chapter 1: First contraptions
+  'basics-bridge-out': {
+    title: "Pont coupé",
+    goal: "Fais traverser le trou à la boule lourde, jusqu’au drapeau.",
+    hint: "Une planche libre peut se poser en travers du trou. Cale son bout gauche sur la petite marche pour que la boule roule droit dessus.",
   },
-  boing: {
-    title: "Boing !",
-    goal: "Fais rebondir la balle de tennis par-dessus le mur.",
-    hint: "Un trampoline renvoie une balle presque aussi haut que l’endroit d’où elle est tombée.",
+  'basics-heavy-hop': {
+    title: "Saut de poids lourd",
+    goal: "Fais monter la boule lourde sur la corniche du haut.",
+    hint: "Un trampoline fait rebondir même une boule lourde, mais seulement en la renvoyant par où elle est venue. Envoie d’abord sur le côté la boule qui tombe.",
   },
-  'knock-on': {
-    title: "Effet domino",
-    goal: "Fais tomber la grosse balle dans le seau.",
-    hint: "Les dominos sont prêts à tomber. Il suffit de quelque chose de lourd pour les lancer.",
+  'basics-missing-pieces': {
+    title: "Il en manque deux",
+    goal: "Fais tomber la grosse balle du bout de l’étagère, dans le seau.",
+    hint: "Il manque deux dominos dans la rangée. Et la balle qui roule a besoin d’un chemin pour descendre sur l’étagère.",
   },
-  catapult: {
-    title: "Catapulte",
-    goal: "Envoie la super balle dans la zone du ciel.",
-    hint: "Glisse une bascule sous la super balle, le bout bas calé contre le petit bloc, et le bout haut là où tombe la boule lourde.",
+  'basics-wake-up': {
+    title: "Debout là-dedans !",
+    goal: "Réveille la boule lourde et fais-la tomber dans le seau.",
+    hint: "La grosse balle ne peut pas monter la marche, mais un domino qui tombe passe par-dessus. D’abord, fais monter la grosse balle sur l’étagère.",
   },
-  topple: {
-    title: "Chamboule-tout",
-    goal: "Fais tomber la caisse du haut par terre, au-delà de la tour.",
-    hint: "Une boule lourde qui quitte une rampe continue de voler un bon moment. Vise le haut de la tour.",
+  'basics-grand-chain': {
+    title: "Réaction en chaîne",
+    goal: "Fais monter la balle de tennis en haut de la tour.",
+    hint: "La boule lourde sert de poids à la bascule : fais-la tomber de son perchoir comme tout à l’heure. La balle de tennis s’envole tout droit vers le haut, sauf si quelque chose la dévie.",
   },
-
-  // Chapter 2: ropes
+  // Chapter 2: Strings attached
   'rope-wrecking-crate': {
     title: "La caisse-bélier",
     goal: "Fais passer la grosse balle par-dessus la clôture.",
@@ -79,8 +79,7 @@ export const LEVELS_FR: Record<string, Partial<Record<LevelField, string>>> = {
     goal: "Monte la balle de tennis en haut du conduit.",
     hint: "Lance la caisse contre la grosse balle, puis guide la balle dans le seau suspendu. Elle est juste assez lourde pour faire pencher la balance.",
   },
-
-  // Chapter 3: power
+  // Chapter 3: Power up
   'power-lights-on': {
     title: "Que la lumière soit",
     goal: "Allume les deux ampoules.",
@@ -131,8 +130,7 @@ export const LEVELS_FR: Record<string, Partial<Record<LevelField, string>>> = {
     goal: "Allume l’ampoule.",
     hint: "Suis le courant : roue à aubes, générateur, moteur, engrenages, tapis roulant. Le tapis doit emmener la balle à gauche, et chaque engrenage d’une chaîne tourne dans l’autre sens.",
   },
-
-  // Chapter 4: air
+  // Chapter 4: Hot air
   'air-tailwind': {
     title: "Vent arrière",
     goal: "Fais éclater le ballon.",
@@ -183,8 +181,7 @@ export const LEVELS_FR: Record<string, Partial<Record<LevelField, string>>> = {
     goal: "Fais éclater le ballon.",
     hint: "Le vent traverse les caisses, mais pas les ballons. Un seul ventilateur peut faire deux boulots.",
   },
-
-  // Chapter 5: grand contraptions
+  // Chapter 5: Grand contraptions
   'grand-wrong-way': {
     title: "Sens dessus dessous",
     goal: "Fais éclater le ballon.",

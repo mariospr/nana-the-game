@@ -2,33 +2,33 @@ import type { LevelField } from './text';
 
 /** Korean texts of the built-in levels, by level id. */
 export const LEVELS_KO: Record<string, Partial<Record<LevelField, string>>> = {
-  'roll-with-it': {
-    title: '데굴데굴',
-    goal: '쇠공을 양동이에 넣으세요.',
-    hint: '경사로 두 개를 이으면 긴 미끄럼틀이 돼요. 너무 빨리 들어오는 공은 양동이 뒤의 벽이 막아 줘요.',
+  // Chapter 1: First contraptions
+  'basics-bridge-out': {
+    title: '다리가 끊겼어요',
+    goal: '쇠공을 틈 너머 깃발까지 보내세요.',
+    hint: '틈 위에 널빤지를 걸쳐 놓을 수 있어요. 널빤지 왼쪽 끝을 낮은 턱에 올려 두면 공이 곧장 그 위로 굴러가요.',
   },
-  boing: {
-    title: '띠용!',
-    goal: '테니스공을 튕겨서 벽을 넘기세요.',
-    hint: '트램펄린은 공을 떨어진 높이만큼 거의 다시 튕겨 올려요.',
+  'basics-heavy-hop': {
+    title: '쿵, 퐁!',
+    goal: '쇠공을 높은 선반 위로 올리세요.',
+    hint: '트램펄린은 쇠공도 튕겨 내지만, 들어온 길을 따라 위로 되돌려 보낼 뿐이에요. 먼저 떨어지는 공을 옆으로 보내세요.',
   },
-  'knock-on': {
-    title: '도미노 효과',
-    goal: '큰 공을 양동이에 떨어뜨리세요.',
-    hint: '도미노는 쓰러질 준비가 됐어요. 무거운 무언가가 첫 번째를 밀어 주기만 하면 돼요.',
+  'basics-missing-pieces': {
+    title: '빠진 조각',
+    goal: '큰 공을 선반 끝에서 쳐서 양동이에 떨어뜨리세요.',
+    hint: '줄지어 선 도미노 중 두 개가 빠졌어요. 그리고 굴러오는 공이 선반으로 내려갈 길이 필요해요.',
   },
-  catapult: {
-    title: '투석기',
-    goal: '탱탱볼을 하늘 구역까지 날려 보내세요.',
-    hint: '탱탱볼 아래에 시소를 끼워 넣으세요. 낮은 쪽 끝은 작은 블록에 딱 붙이고, 높은 쪽 끝은 쇠공이 떨어지는 곳에 두세요.',
+  'basics-wake-up': {
+    title: '일어나, 쇠공아!',
+    goal: '쇠공을 깨워서 양동이에 떨어뜨리세요.',
+    hint: '큰 공은 턱을 넘지 못하지만, 쓰러지는 도미노는 턱 너머까지 닿아요. 먼저 큰 공을 선반 위로 올리세요.',
   },
-  topple: {
-    title: '탑 무너뜨리기',
-    goal: '맨 위의 나무 상자를 탑 너머로 떨어뜨리세요.',
-    hint: '경사로에서 굴러 나온 쇠공은 한동안 날아가요. 탑 꼭대기를 노리세요.',
+  'basics-grand-chain': {
+    title: '연쇄 반응',
+    goal: '테니스공을 탑 위로 올리세요.',
+    hint: '쇠공은 시소를 누를 무게예요. 아까처럼 받침대에서 쳐서 떨어뜨리세요. 테니스공은 무언가가 방향을 바꿔 주지 않으면 곧장 위로 날아가요.',
   },
-
-  // Chapter 2: ropes
+  // Chapter 2: Strings attached
   'rope-wrecking-crate': {
     title: '철거용 상자',
     goal: '큰 공을 울타리 너머로 쳐 내세요.',
@@ -79,8 +79,7 @@ export const LEVELS_KO: Record<string, Partial<Record<LevelField, string>>> = {
     goal: '테니스공을 통로 꼭대기까지 올리세요.',
     hint: '나무 상자를 흔들어 큰 공을 치고, 그 공을 매달린 양동이로 보내세요. 균형을 기울이기에 딱 알맞은 무게예요.',
   },
-
-  // Chapter 3: power
+  // Chapter 3: Power up
   'power-lights-on': {
     title: '불을 켜요',
     goal: '전구 두 개를 모두 켜세요.',
@@ -131,8 +130,7 @@ export const LEVELS_KO: Record<string, Partial<Record<LevelField, string>>> = {
     goal: '전구를 켜세요.',
     hint: '전기를 따라가 보세요. 물레방아, 발전기, 모터, 톱니바퀴, 컨베이어. 컨베이어는 공을 왼쪽으로 옮겨야 하고, 이어진 톱니바퀴는 하나씩 반대로 돌아요.',
   },
-
-  // Chapter 4: air
+  // Chapter 4: Hot air
   'air-tailwind': {
     title: '순풍',
     goal: '풍선을 터뜨리세요.',
@@ -183,8 +181,7 @@ export const LEVELS_KO: Record<string, Partial<Record<LevelField, string>>> = {
     goal: '풍선을 터뜨리세요.',
     hint: '바람은 나무 상자를 그대로 통과하지만, 풍선은 통과하지 못해요. 선풍기 하나로 두 가지 일을 할 수 있어요.',
   },
-
-  // Chapter 5: grand contraptions
+  // Chapter 5: Grand contraptions
   'grand-wrong-way': {
     title: '거꾸로 빙글',
     goal: '풍선을 터뜨리세요.',
