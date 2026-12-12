@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { allLevels } from '../src/levels/index';
 import { LEVEL_TEXTS } from '../src/levels/text';
 import { ES } from '../src/locales/es';
+import { GL } from '../src/locales/gl';
 
 // Spanish was the first translation: every language has the same texts.
-const UI = { es: ES };
+const UI = { es: ES, gl: GL };
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 

@@ -1,5 +1,6 @@
 import { settings, type Lang } from '../ui/settings';
 import { LEVELS_ES } from './es';
+import { LEVELS_GL } from './gl';
 import type { Level } from './types';
 
 export type LevelField = 'title' | 'goal' | 'hint';
@@ -7,6 +8,7 @@ export type LevelField = 'title' | 'goal' | 'hint';
 /** Each language's texts of the built-in levels, by level id. */
 export const LEVEL_TEXTS: Record<Exclude<Lang, 'en'>, Record<string, Partial<Record<LevelField, string>>>> = {
   es: LEVELS_ES,
+  gl: LEVELS_GL,
 };
 
 /** A level's title, goal or hint in the current language (English if untranslated). */

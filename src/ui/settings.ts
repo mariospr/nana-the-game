@@ -4,6 +4,7 @@ const KEY = 'nana.settings.v1';
 export const LANGS = [
   ['en', 'English'],
   ['es', 'Español'],
+  ['gl', 'Galego'],
 ] as const;
 
 export type Lang = (typeof LANGS)[number][0];
