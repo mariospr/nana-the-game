@@ -131,55 +131,55 @@ export const LEVELS_IT: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Qui non ci sono prese: fai cadere il peso sulla ruota a pale e il suo generatore produce la corrente. Nel cambio ogni ingranaggio gira nel verso opposto.',
   },
   // Chapter 4: Hot air
-  'air-tailwind': {
-    title: 'Vento in poppa',
+  'air-make-a-wish': {
+    title: 'Esprimi un desiderio',
+    goal: 'Spegni tutte e tre le candele sulla torta.',
+    hint: 'Un ventilatore ha bisogno di corrente: collega la sua spina alla presa a muro con un cavo. Il suo vento spegne le candele, ma solo da vicino.',
+  },
+  'air-quarry': {
+    title: 'Cava',
+    goal: 'Fai finire il masso nel secchio.',
+    hint: "La dinamite esplode un attimo dopo che una fiamma ne ha toccato la miccia. Il nastro porta le cose fino in fondo, una dietro l'altra.",
+  },
+  'air-up-and-over': {
+    title: 'Oltre il muro',
+    goal: 'Porta la cassa nella zona di carico dietro il muro.',
+    hint: 'Un palloncino può portare una cassa. Poi gli serve solo una spinta nella direzione giusta.',
+  },
+  'air-going-up': {
+    title: "Verso l'alto",
+    goal: 'Fai finire la pallina da tennis nel cestino.',
+    hint: "Solo l'interruttore ha corrente, e solo un palloncino può raggiungerlo. I palloncini scivolano in su lungo i pendii come le palle li scendono rotolando.",
+  },
+  'air-lighthouse': {
+    title: 'Il faro',
+    goal: 'Accendi la lampada e fai atterrare la palla di cannone nel secchio.',
+    hint: "Un'esplosione spinge le cose lontano dalla dinamite. La palla deve superare il vuoto e rotolare sopra l'interruttore.",
+  },
+  'air-candle-lift': {
+    title: 'Ascensore a candela',
+    goal: 'Accendi la lampadina.',
+    hint: "La candela viaggia in un secchio. Rendi più pesante l'altro secchio e la candela sale.",
+  },
+  'air-dynamo': {
+    title: 'Dinamo',
     goal: 'Fai scoppiare il palloncino.',
-    hint: 'Un ventilatore ha bisogno di corrente: collega la sua spina alla pila con un cavo. Il vento spinge le cose leggere lontano dal ventilatore.',
+    hint: "Qui non c'è nessuna presa: un generatore produce corrente finché la sua ruota gira. Qualcosa di pesante può far girare la ruota a pale.",
   },
-  'air-gentle-flame': {
-    title: 'Fiamma gentile',
-    goal: 'Fai cadere la cassa nel secchio, ma senza far scoppiare il palloncino.',
-    hint: 'Una candela brucia una corda che resta per un attimo vicino alla sua fiamma. Tieni la fiamma lontana dal palloncino.',
+  'air-parcel-bomb': {
+    title: 'Pacco speciale',
+    goal: 'Fai finire il masso nel secchio.',
+    hint: "L'interruttore sotto la tramoggia avvia il nastro, e solo il pacco può premerlo. È chiuso da ogni lato, quindi dovrà volare.",
   },
-  'air-windbreak': {
-    title: 'Frangivento',
-    goal: 'Fai cadere la cassa nel secchio.',
-    hint: 'Quel ventilatore spegnerà la candela. I muri fermano il vento.',
+  'air-power-plant': {
+    title: 'Centrale elettrica',
+    goal: 'Accendi la lampadina.',
+    hint: "Non c'è nessuna presa: la corrente deve venire dalla palla che cade, e solo per un attimo. La candela sale quando l'altro secchio diventa più pesante.",
   },
-  'air-updraft': {
-    title: 'Corrente ascensionale',
-    goal: 'Porta la pallina da tennis su nel soppalco.',
-    hint: "Gira un ventilatore in modo che soffi verso l'alto.",
-  },
-  'air-drop': {
-    title: 'Lancio aereo',
-    goal: 'Fai cadere la cassa nel secchio.',
-    hint: 'Il vento spinge il palloncino, e la cassa con lui, lungo il soffitto. Fai scoppiare il palloncino nel punto giusto: la cassa continua a spostarsi mentre cade.',
-  },
-  'air-fuse': {
-    title: 'Miccia corta',
-    goal: 'Fai esplodere la dinamite.',
-    hint: 'I ventilatori spingono le cose leggere, ma spengono anche le candele vicine.',
-  },
-  'air-defuse': {
-    title: 'Disinnesco',
-    goal: 'La miccia è accesa! Fai restare in piedi la torre di casse.',
-    hint: 'Soffia via la dinamite dalla torre, e ben lontano, senza muovere le casse.',
-  },
-  'air-maze': {
-    title: 'Posta aerea',
-    goal: "Fai scoppiare il palloncino sull'ago in cima al camino.",
-    hint: 'I palloncini salgono da soli. I ventilatori li spingono dove salendo non arrivano.',
-  },
-  'air-crosswind': {
-    title: 'Vento di traverso',
-    goal: "Fai scoppiare il palloncino sull'ago in cima al camino.",
-    hint: 'Un ventilatore che soffia verso il basso tiene un palloncino qualche blocco più sotto. Tre ventilatori, tre direzioni.',
-  },
-  'air-clear-the-way': {
-    title: 'Fate largo',
-    goal: 'Fai scoppiare il palloncino.',
-    hint: 'Il vento passa attraverso le casse, ma non attraverso i palloncini. Un ventilatore può fare due lavori.',
+  'air-birthday-bash': {
+    title: 'Buon compleanno!',
+    goal: 'Accendi tutte e quattro le candele di compleanno e fai scoppiare il palloncino della festa.',
+    hint: 'La torta è un nastro trasportatore: deve portare le candele fino a quella accesa a sinistra. Gli ingranaggi che si incastrano girano in versi opposti.',
   },
   // Chapter 5: Grand contraptions
   'grand-wrong-way': {

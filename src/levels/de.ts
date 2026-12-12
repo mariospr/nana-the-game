@@ -131,55 +131,55 @@ export const LEVELS_DE: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Hier gibt es keine Steckdosen: Lass das Gewicht auf das Schaufelrad fallen, dann erzeugt sein Generator den Strom. Im Getriebe dreht jedes Zahnrad andersherum.',
   },
   // Chapter 4: Hot air
-  'air-tailwind': {
-    title: 'Rückenwind',
+  'air-make-a-wish': {
+    title: 'Wünsch dir was',
+    goal: 'Puste alle drei Kerzen auf dem Kuchen aus.',
+    hint: 'Ein Ventilator braucht Strom: Verbinde seinen Stecker mit der Steckdose. Sein Wind pustet Kerzen aus, aber nur aus der Nähe.',
+  },
+  'air-quarry': {
+    title: 'Steinbruch',
+    goal: 'Bring den Felsbrocken in den Eimer.',
+    hint: 'Dynamit explodiert einen Moment, nachdem eine Flamme seine Lunte berührt. Das Förderband trägt Dinge bis ans Ende, eins hinter dem anderen.',
+  },
+  'air-up-and-over': {
+    title: 'Hoch und drüber',
+    goal: 'Bring die Kiste in die Ladezone hinter der Mauer.',
+    hint: 'Ein Ballon kann eine Kiste tragen. Dann fehlt nur noch ein Schubs in die richtige Richtung.',
+  },
+  'air-going-up': {
+    title: 'Hoch hinaus',
+    goal: 'Bring den Tennisball in den Korb.',
+    hint: 'Nur der Schalter hat Strom, und nur ein Ballon kommt an ihn heran. Ballons gleiten Schrägen hinauf, so wie Bälle sie hinunterrollen.',
+  },
+  'air-lighthouse': {
+    title: 'Leuchtturm',
+    goal: 'Bring die Glühbirne zum Leuchten und die Kanonenkugel in den Eimer.',
+    hint: 'Eine Explosion stößt Dinge vom Dynamit weg. Die Kugel muss über die Lücke kommen und über den Schalter rollen.',
+  },
+  'air-candle-lift': {
+    title: 'Kerzenaufzug',
+    goal: 'Bring die Glühbirne zum Leuchten.',
+    hint: 'Die Kerze fährt in einem Eimer mit. Mach den anderen Eimer schwerer, dann fährt die Kerze nach oben.',
+  },
+  'air-dynamo': {
+    title: 'Dynamo',
     goal: 'Bring den Ballon zum Platzen.',
-    hint: 'Ein Ventilator braucht Strom: Verbinde seinen Stecker mit der Batterie. Wind pustet leichte Dinge vom Ventilator weg.',
+    hint: 'Hier gibt es keine Steckdose: Ein Generator erzeugt Strom, solange sich sein Rad dreht. Etwas Schweres kann das Schaufelrad drehen.',
   },
-  'air-gentle-flame': {
-    title: 'Sanfte Flamme',
-    goal: 'Lass die Kiste in den Eimer fallen, aber der Ballon muss heil bleiben.',
-    hint: 'Eine Kerze brennt ein Seil durch, das kurz in der Nähe ihrer Flamme bleibt. Halte die Flamme vom Ballon fern.',
+  'air-parcel-bomb': {
+    title: 'Sondersendung',
+    goal: 'Bring den Felsbrocken in den Eimer.',
+    hint: 'Der Schalter unter dem Trichter startet das Förderband, und nur das Paket kann ihn drücken. Es ist eingesperrt, also muss es fliegen.',
   },
-  'air-windbreak': {
-    title: 'Windschutz',
-    goal: 'Lass die Kiste in den Eimer fallen.',
-    hint: 'Der Ventilator da pustet die Kerze aus. Wind hört an Mauern auf.',
+  'air-power-plant': {
+    title: 'Kraftwerk',
+    goal: 'Bring die Glühbirne zum Leuchten.',
+    hint: 'Es gibt keine Steckdose: Der Strom muss von der fallenden Kugel kommen, und zwar nur für einen Moment. Die Kerze fährt nach oben, wenn der andere Eimer schwerer wird.',
   },
-  'air-updraft': {
-    title: 'Aufwind',
-    goal: 'Bring den Tennisball hoch auf den Dachboden.',
-    hint: 'Dreh einen Ventilator so, dass er nach oben pustet.',
-  },
-  'air-drop': {
-    title: 'Luftbrücke',
-    goal: 'Lass die Kiste in den Eimer fallen.',
-    hint: 'Der Wind trägt den Ballon, und mit ihm die Kiste, an der Decke entlang. Lass den Ballon an der richtigen Stelle platzen: Die Kiste treibt beim Fallen noch weiter.',
-  },
-  'air-fuse': {
-    title: 'Kurze Lunte',
-    goal: 'Bring das Dynamit zur Explosion.',
-    hint: 'Ventilatoren schieben leichte Dinge, aber sie pusten auch Kerzen in der Nähe aus.',
-  },
-  'air-defuse': {
-    title: 'Entschärft',
-    goal: 'Die Lunte brennt! Der Kistenturm muss stehen bleiben.',
-    hint: 'Puste das Dynamit vom Turm, und zwar weit weg, ohne die Kisten zu bewegen.',
-  },
-  'air-maze': {
-    title: 'Luftpost',
-    goal: 'Lass den Ballon an der Nadel oben im Schornstein platzen.',
-    hint: 'Ballons steigen von allein. Ventilatoren schieben sie dorthin, wo Steigen nicht hilft.',
-  },
-  'air-crosswind': {
-    title: 'Seitenwind',
-    goal: 'Lass den Ballon an der Nadel oben im Schornstein platzen.',
-    hint: 'Ein Ventilator, der nach unten pustet, hält einen Ballon ein paar Felder unter sich. Drei Ventilatoren, drei Richtungen.',
-  },
-  'air-clear-the-way': {
-    title: 'Freie Bahn',
-    goal: 'Bring den Ballon zum Platzen.',
-    hint: 'Wind pustet glatt durch Kisten hindurch, aber nicht durch Ballons. Ein Ventilator kann zwei Aufgaben erledigen.',
+  'air-birthday-bash': {
+    title: 'Geburtstagsparty',
+    goal: 'Zünde alle vier Geburtstagskerzen an und lass den Partyballon platzen.',
+    hint: 'Der Kuchen ist ein Förderband: Er muss die Kerzen zu der brennenden links bringen. Ineinandergreifende Zahnräder drehen sich gegenläufig.',
   },
   // Chapter 5: Grand contraptions
   'grand-wrong-way': {

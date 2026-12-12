@@ -131,55 +131,55 @@ export const LEVELS_FR: Record<string, Partial<Record<LevelField, string>>> = {
     hint: "Pas de prise ici : fais tomber le poids sur la roue à aubes, et son générateur produit le courant. Dans la boîte de vitesses, chaque engrenage tourne dans l’autre sens.",
   },
   // Chapter 4: Hot air
-  'air-tailwind': {
-    title: "Vent arrière",
+  'air-make-a-wish': {
+    title: "Fais un vœu",
+    goal: "Souffle les trois bougies du gâteau.",
+    hint: "Un ventilateur a besoin de courant : relie sa fiche à la prise murale avec un fil. Son souffle éteint les bougies, mais seulement de près.",
+  },
+  'air-quarry': {
+    title: "Carrière",
+    goal: "Mets le rocher dans le seau.",
+    hint: "La dynamite explose un instant après qu’une flamme a touché sa mèche. Le tapis emporte les objets jusqu’au bout, l’un derrière l’autre.",
+  },
+  'air-up-and-over': {
+    title: "Par-dessus le mur",
+    goal: "Mets la caisse dans la zone de chargement, derrière le mur.",
+    hint: "Un ballon peut porter une caisse. Ensuite, il lui faut juste une poussée dans la bonne direction.",
+  },
+  'air-going-up': {
+    title: "Ascension",
+    goal: "Mets la balle de tennis dans le panier.",
+    hint: "Seul l’interrupteur a du courant, et seul un ballon peut l’atteindre. Les ballons glissent vers le haut des pentes comme les balles les descendent en roulant.",
+  },
+  'air-lighthouse': {
+    title: "Le phare",
+    goal: "Allume la lampe et fais atterrir le boulet de canon dans le seau.",
+    hint: "Une explosion repousse les objets loin de la dynamite. Le boulet doit franchir le trou et rouler sur l’interrupteur.",
+  },
+  'air-candle-lift': {
+    title: "Bougie ascenseur",
+    goal: "Allume l’ampoule.",
+    hint: "La bougie voyage dans un seau. Rends l’autre seau plus lourd, et la bougie monte.",
+  },
+  'air-dynamo': {
+    title: "Dynamo",
     goal: "Fais éclater le ballon.",
-    hint: "Un ventilateur a besoin de courant : relie sa fiche à la pile. Le vent pousse les objets légers loin du ventilateur.",
+    hint: "Pas de prise ici : un générateur produit du courant tant que sa roue tourne. Quelque chose de lourd peut faire tourner la roue à aubes.",
   },
-  'air-gentle-flame': {
-    title: "Flamme douce",
-    goal: "Fais tomber la caisse dans le seau, mais garde le ballon intact.",
-    hint: "Une bougie brûle une corde qui reste un moment près de sa flamme. Garde la flamme loin du ballon.",
+  'air-parcel-bomb': {
+    title: "Colis spécial",
+    goal: "Mets le rocher dans le seau.",
+    hint: "L’interrupteur sous la trémie met en marche le tapis, et seul le colis peut appuyer dessus. Il est enfermé, alors il va devoir voler.",
   },
-  'air-windbreak': {
-    title: "Coupe-vent",
-    goal: "Fais tomber la caisse dans le seau.",
-    hint: "Ce ventilateur va souffler la bougie. Les murs arrêtent le vent.",
+  'air-power-plant': {
+    title: "Centrale électrique",
+    goal: "Allume l’ampoule.",
+    hint: "Il n’y a pas de prise : le courant doit venir de la balle qui tombe, et seulement un instant. La bougie monte quand l’autre seau devient plus lourd.",
   },
-  'air-updraft': {
-    title: "Courant ascendant",
-    goal: "Monte la balle de tennis jusqu’au grenier.",
-    hint: "Tourne un ventilateur pour qu’il souffle vers le haut.",
-  },
-  'air-drop': {
-    title: "Largage",
-    goal: "Fais tomber la caisse dans le seau.",
-    hint: "Le vent emporte le ballon, et la caisse avec lui, le long du plafond. Fais éclater le ballon au bon endroit : la caisse continue de dériver en tombant.",
-  },
-  'air-fuse': {
-    title: "Mèche courte",
-    goal: "Fais sauter la dynamite.",
-    hint: "Les ventilateurs poussent les objets légers, mais ils soufflent aussi les bougies proches.",
-  },
-  'air-defuse': {
-    title: "Désamorçage",
-    goal: "La mèche est allumée ! Garde la tour de caisses debout.",
-    hint: "Souffle la dynamite hors de la tour, et bien loin, sans bouger les caisses.",
-  },
-  'air-maze': {
-    title: "Par avion",
-    goal: "Fais éclater le ballon sur l’aiguille en haut de la cheminée.",
-    hint: "Les ballons montent tout seuls. Les ventilateurs les poussent là où ils ne monteraient pas.",
-  },
-  'air-crosswind': {
-    title: "Vent de travers",
-    goal: "Fais éclater le ballon sur l’aiguille en haut de la cheminée.",
-    hint: "Un ventilateur qui souffle vers le bas maintient un ballon quelques blocs en dessous. Trois ventilateurs, trois directions.",
-  },
-  'air-clear-the-way': {
-    title: "Place, place !",
-    goal: "Fais éclater le ballon.",
-    hint: "Le vent traverse les caisses, mais pas les ballons. Un seul ventilateur peut faire deux boulots.",
+  'air-birthday-bash': {
+    title: "Bon anniv’ !",
+    goal: "Allume les quatre bougies d’anniversaire et fais éclater le ballon de fête.",
+    hint: "Le gâteau est un tapis roulant : il doit amener les bougies jusqu’à celle qui brûle, à gauche. Des engrenages en prise tournent en sens inverse.",
   },
   // Chapter 5: Grand contraptions
   'grand-wrong-way': {

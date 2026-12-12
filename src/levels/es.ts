@@ -131,55 +131,55 @@ export const LEVELS_ES: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Aquí no hay enchufes: deja caer la pesa sobre la rueda de paletas y su generador producirá la electricidad. En la caja de cambios, cada engranaje gira al revés que el anterior.',
   },
   // Chapter 4: Hot air
-  'air-tailwind': {
-    title: 'Viento a favor',
+  'air-make-a-wish': {
+    title: 'Pide un deseo',
+    goal: 'Apaga de un soplo las tres velas de la tarta.',
+    hint: 'Un ventilador necesita electricidad: conecta su enchufe al enchufe de pared con un cable. Su viento apaga velas, pero solo de cerca.',
+  },
+  'air-quarry': {
+    title: 'Cantera',
+    goal: 'Mete la roca en el cubo.',
+    hint: 'La dinamita estalla un momento después de que una llama toque su mecha. La cinta lleva las cosas hasta el final, una detrás de otra.',
+  },
+  'air-up-and-over': {
+    title: 'Arriba y al otro lado',
+    goal: 'Mete la caja en el muelle de carga, detrás del muro.',
+    hint: 'Un globo puede llevar una caja. Luego solo le falta un empujón en la dirección correcta.',
+  },
+  'air-going-up': {
+    title: '¡Que sube!',
+    goal: 'Mete la pelota de tenis en la cesta.',
+    hint: 'Solo el interruptor tiene electricidad, y solo un globo puede llegar a él. Los globos se deslizan cuesta arriba por las pendientes igual que las pelotas ruedan cuesta abajo.',
+  },
+  'air-lighthouse': {
+    title: 'El faro',
+    goal: 'Enciende la lámpara y mete la bala de cañón en el cubo.',
+    hint: 'Una explosión empuja las cosas lejos de la dinamita. La bala tiene que cruzar el hueco y rodar por encima del interruptor.',
+  },
+  'air-candle-lift': {
+    title: 'Vela en ascensor',
+    goal: 'Enciende la bombilla.',
+    hint: 'La vela va dentro de un cubo. Haz que el otro cubo pese más y la vela subirá.',
+  },
+  'air-dynamo': {
+    title: 'Dinamo',
     goal: 'Revienta el globo.',
-    hint: 'Un ventilador necesita electricidad: conecta su enchufe a la pila con un cable. El viento empuja las cosas ligeras lejos del ventilador.',
+    hint: 'Aquí no hay enchufe: un generador produce electricidad mientras su rueda gira. Algo pesado puede hacer girar la rueda de paletas.',
   },
-  'air-gentle-flame': {
-    title: 'Llama suave',
-    goal: 'Mete la caja en el cubo, pero sin reventar el globo.',
-    hint: 'Una vela quema una cuerda que se quede un momento cerca de su llama. Mantén la llama lejos del globo.',
+  'air-parcel-bomb': {
+    title: 'Paquete especial',
+    goal: 'Mete la roca en el cubo.',
+    hint: 'El interruptor bajo la tolva pone en marcha la cinta, y solo el paquete puede pulsarlo. Está encerrado, así que tendrá que volar.',
   },
-  'air-windbreak': {
-    title: 'Cortavientos',
-    goal: 'Mete la caja en el cubo.',
-    hint: 'Ese ventilador apagará la vela. Las paredes paran el viento.',
+  'air-power-plant': {
+    title: 'Minicentral',
+    goal: 'Enciende la bombilla.',
+    hint: 'No hay enchufe: la electricidad tiene que salir de la bola que cae, y solo durante un momento. La vela sube cuando el otro cubo pesa más.',
   },
-  'air-updraft': {
-    title: 'Corriente ascendente',
-    goal: 'Sube la pelota de tenis hasta el altillo.',
-    hint: 'Gira un ventilador para que sople hacia arriba.',
-  },
-  'air-drop': {
-    title: 'Lanzamiento aéreo',
-    goal: 'Mete la caja en el cubo.',
-    hint: 'El viento arrastra el globo, y con él la caja, a lo largo del techo. Revienta el globo en el sitio justo: la caja sigue desplazándose mientras cae.',
-  },
-  'air-fuse': {
-    title: 'Mecha corta',
-    goal: 'Haz explotar la dinamita.',
-    hint: 'Los ventiladores empujan las cosas ligeras, pero también apagan las velas cercanas.',
-  },
-  'air-defuse': {
-    title: 'Desactivación',
-    goal: '¡La mecha está encendida! Que la torre de cajas siga en pie.',
-    hint: 'Sopla la dinamita fuera de la torre, y bien lejos, sin mover las cajas.',
-  },
-  'air-maze': {
-    title: 'Correo aéreo',
-    goal: 'Revienta el globo en la aguja de lo alto de la chimenea.',
-    hint: 'Los globos suben solos. Los ventiladores los empujan adonde subiendo no llegan.',
-  },
-  'air-crosswind': {
-    title: 'Viento cruzado',
-    goal: 'Revienta el globo en la aguja de lo alto de la chimenea.',
-    hint: 'Un ventilador que sopla hacia abajo mantiene un globo unos bloques por debajo. Tres ventiladores, tres direcciones.',
-  },
-  'air-clear-the-way': {
-    title: 'Abre paso',
-    goal: 'Revienta el globo.',
-    hint: 'El viento atraviesa las cajas, pero no los globos. Un ventilador puede hacer dos trabajos.',
+  'air-birthday-bash': {
+    title: 'Fiesta de cumpleaños',
+    goal: 'Enciende las cuatro velas de cumpleaños y revienta el globo de la fiesta.',
+    hint: 'La tarta es una cinta transportadora: tiene que llevar las velas hasta la que arde a la izquierda. Los engranajes que encajan giran en sentido contrario.',
   },
   // Chapter 5: Grand contraptions
   'grand-wrong-way': {

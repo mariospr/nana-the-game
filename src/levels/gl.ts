@@ -131,55 +131,55 @@ export const LEVELS_GL: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Aquí non hai enchufes: deixa caer a pesa sobre a roda de paletas e o seu xerador producirá a electricidade. Na caixa de cambios, cada engrenaxe xira ao revés ca anterior.',
   },
   // Chapter 4: Hot air
-  'air-tailwind': {
-    title: 'Vento a favor',
+  'air-make-a-wish': {
+    title: 'Pide un desexo',
+    goal: 'Apaga dun sopro as tres velas da torta.',
+    hint: 'Un ventilador precisa electricidade: conecta a súa clavixa ao enchufe de parede cun cable. O seu vento apaga velas, pero só de preto.',
+  },
+  'air-quarry': {
+    title: 'Canteira',
+    goal: 'Mete o penedo no balde.',
+    hint: 'A dinamita estoupa un intre despois de que unha chama lle toque a mecha. A cinta leva as cousas ata o final, unha detrás doutra.',
+  },
+  'air-up-and-over': {
+    title: 'Arriba e ao outro lado',
+    goal: 'Mete a caixa na zona de carga, detrás do muro.',
+    hint: 'Un globo pode levar unha caixa. Despois só lle falta un empurrón na dirección correcta.',
+  },
+  'air-going-up': {
+    title: 'Para arriba!',
+    goal: 'Mete a pelota de tenis na cesta.',
+    hint: 'Só o interruptor ten electricidade, e só un globo pode chegar a el. Os globos esvaran costa arriba polas pendentes igual que as pelotas rodan costa abaixo.',
+  },
+  'air-lighthouse': {
+    title: 'O faro',
+    goal: 'Acende a lámpada e mete a bala de canón no balde.',
+    hint: 'Unha explosión empurra as cousas lonxe da dinamita. A bala ten que cruzar o oco e rodar por riba do interruptor.',
+  },
+  'air-candle-lift': {
+    title: 'Vela en ascensor',
+    goal: 'Acende a lámpada.',
+    hint: 'A vela vai dentro dun balde. Fai que o outro balde pese máis e a vela subirá.',
+  },
+  'air-dynamo': {
+    title: 'Dínamo',
     goal: 'Rebenta o globo.',
-    hint: 'Un ventilador precisa electricidade: conecta a súa clavixa á pila cun cable. O vento empurra as cousas lixeiras lonxe do ventilador.',
+    hint: 'Aquí non hai enchufe: un xerador produce electricidade mentres a súa roda xira. Algo pesado pode facer xirar a roda de paletas.',
   },
-  'air-gentle-flame': {
-    title: 'Chama suave',
-    goal: 'Mete a caixa no balde, pero sen rebentar o globo.',
-    hint: 'Unha vela queima unha corda que quede un intre preto da súa chama. Mantén a chama lonxe do globo.',
+  'air-parcel-bomb': {
+    title: 'Paquete especial',
+    goal: 'Mete o penedo no balde.',
+    hint: 'O interruptor baixo a tolva pon en marcha a cinta, e só o paquete pode premelo. Está encerrado, así que terá que voar.',
   },
-  'air-windbreak': {
-    title: 'Cortavento',
-    goal: 'Mete a caixa no balde.',
-    hint: 'Ese ventilador apagará a vela. As paredes paran o vento.',
+  'air-power-plant': {
+    title: 'Minicentral',
+    goal: 'Acende a lámpada.',
+    hint: 'Non hai enchufe: a electricidade ten que saír da bóla que cae, e só durante un intre. A vela sobe cando o outro balde pesa máis.',
   },
-  'air-updraft': {
-    title: 'Corrente ascendente',
-    goal: 'Sube a pelota de tenis ata o faiado.',
-    hint: 'Xira un ventilador para que sopre cara arriba.',
-  },
-  'air-drop': {
-    title: 'Lanzamento aéreo',
-    goal: 'Mete a caixa no balde.',
-    hint: 'O vento leva o globo, e con el a caixa, ao longo do teito. Rebenta o globo no sitio xusto: a caixa segue desprazándose mentres cae.',
-  },
-  'air-fuse': {
-    title: 'Mecha curta',
-    goal: 'Fai estoupar a dinamita.',
-    hint: 'Os ventiladores empurran as cousas lixeiras, pero tamén apagan as velas próximas.',
-  },
-  'air-defuse': {
-    title: 'Desactivación',
-    goal: 'A mecha está acesa! Que a torre de caixas siga en pé.',
-    hint: 'Sopra a dinamita fóra da torre, e ben lonxe, sen mover as caixas.',
-  },
-  'air-maze': {
-    title: 'Correo aéreo',
-    goal: 'Rebenta o globo na agulla do alto da cheminea.',
-    hint: 'Os globos soben sós. Os ventiladores lévanos alí onde subindo non chegan.',
-  },
-  'air-crosswind': {
-    title: 'Vento cruzado',
-    goal: 'Rebenta o globo na agulla do alto da cheminea.',
-    hint: 'Un ventilador que sopra cara abaixo mantén un globo uns bloques por debaixo. Tres ventiladores, tres direccións.',
-  },
-  'air-clear-the-way': {
-    title: 'Abre camiño',
-    goal: 'Rebenta o globo.',
-    hint: 'O vento atravesa as caixas, pero non os globos. Un ventilador pode facer dous traballos.',
+  'air-birthday-bash': {
+    title: 'Festa de aniversario',
+    goal: 'Acende as catro velas de aniversario e rebenta o globo da festa.',
+    hint: 'A torta é unha cinta transportadora: ten que levar as velas ata a que arde á esquerda. As engrenaxes encaixadas xiran en sentido contrario.',
   },
   // Chapter 5: Grand contraptions
   'grand-wrong-way': {

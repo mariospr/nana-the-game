@@ -131,55 +131,55 @@ export const LEVELS_PT: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Aqui não há tomadas: deixa cair o peso na roda de pás e o gerador dela produz a eletricidade. Na caixa de velocidades, cada engrenagem roda no sentido contrário.',
   },
   // Chapter 4: Hot air
-  'air-tailwind': {
-    title: 'Vento de feição',
+  'air-make-a-wish': {
+    title: 'Pede um desejo',
+    goal: 'Apaga as três velas do bolo.',
+    hint: 'Uma ventoinha precisa de eletricidade: liga a ficha dela à tomada de parede. O vento dela apaga velas, mas só de perto.',
+  },
+  'air-quarry': {
+    title: 'Pedreira',
+    goal: 'Mete o pedregulho no balde.',
+    hint: 'A dinamite rebenta pouco depois de uma chama lhe tocar no rastilho. O tapete rolante leva as coisas até ao fim, umas atrás das outras.',
+  },
+  'air-up-and-over': {
+    title: 'Por cima e para lá',
+    goal: 'Leva o caixote até à zona de carga atrás do muro.',
+    hint: 'Um balão consegue levar um caixote. Depois, só falta um empurrão na direção certa.',
+  },
+  'air-going-up': {
+    title: 'Lá para cima',
+    goal: 'Mete a bola de ténis no cesto.',
+    hint: 'Só o interruptor tem eletricidade, e só um balão lá consegue chegar. Os balões deslizam pelas inclinações acima tal como as bolas rolam por elas abaixo.',
+  },
+  'air-lighthouse': {
+    title: 'Farol',
+    goal: 'Acende a lâmpada e faz a bala de canhão cair no balde.',
+    hint: 'Uma explosão empurra as coisas para longe da dinamite. A bola tem de atravessar o vão e passar a rolar por cima do interruptor.',
+  },
+  'air-candle-lift': {
+    title: 'Elevador de velas',
+    goal: 'Acende a lâmpada.',
+    hint: 'A vela vai dentro de um balde. Torna o outro balde mais pesado e a vela sobe.',
+  },
+  'air-dynamo': {
+    title: 'Dínamo',
     goal: 'Rebenta o balão.',
-    hint: 'Uma ventoinha precisa de eletricidade: liga a ficha dela à pilha com um fio. O vento afasta da ventoinha as coisas leves.',
+    hint: 'Aqui não há tomada: um gerador produz eletricidade enquanto a roda dele gira. Algo pesado pode fazer girar a roda de pás.',
   },
-  'air-gentle-flame': {
-    title: 'Chama suave',
-    goal: 'Deixa cair o caixote no balde, mas sem rebentar o balão.',
-    hint: 'Uma vela queima uma corda que fique um momento perto da chama. Mantém a chama longe do balão.',
+  'air-parcel-bomb': {
+    title: 'Encomenda especial',
+    goal: 'Mete o pedregulho no balde.',
+    hint: 'O interruptor debaixo do funil põe o tapete rolante a andar, e só a encomenda o consegue acionar. Está encurralada, por isso vai ter de voar.',
   },
-  'air-windbreak': {
-    title: 'Corta-vento',
-    goal: 'Deixa cair o caixote no balde.',
-    hint: 'Aquela ventoinha vai apagar a vela. As paredes travam o vento.',
+  'air-power-plant': {
+    title: 'Central elétrica',
+    goal: 'Acende a lâmpada.',
+    hint: 'Não há tomada: a eletricidade tem de vir da bola que cai, e só por um instante. A vela sobe quando o outro balde fica mais pesado.',
   },
-  'air-updraft': {
-    title: 'Corrente ascendente',
-    goal: 'Sobe a bola de ténis até ao sótão.',
-    hint: 'Roda uma ventoinha para soprar para cima.',
-  },
-  'air-drop': {
-    title: 'Largada aérea',
-    goal: 'Deixa cair o caixote no balde.',
-    hint: 'O vento leva o balão, e o caixote com ele, ao longo do teto. Rebenta o balão no sítio certo: o caixote continua a deslizar enquanto cai.',
-  },
-  'air-fuse': {
-    title: 'Pavio curto',
-    goal: 'Faz explodir a dinamite.',
-    hint: 'As ventoinhas empurram as coisas leves, mas também apagam as velas que estejam perto.',
-  },
-  'air-defuse': {
-    title: 'Desarmar',
-    goal: 'O rastilho está aceso! Mantém a torre de caixotes de pé.',
-    hint: 'Sopra a dinamite para fora da torre, e para bem longe, sem mexer nos caixotes.',
-  },
-  'air-maze': {
-    title: 'Correio aéreo',
-    goal: 'Rebenta o balão na agulha no topo da chaminé.',
-    hint: 'Os balões sobem sozinhos. As ventoinhas empurram-nos para onde subir não chega.',
-  },
-  'air-crosswind': {
-    title: 'Vento cruzado',
-    goal: 'Rebenta o balão na agulha no topo da chaminé.',
-    hint: 'Uma ventoinha a soprar para baixo segura um balão uns blocos abaixo dela. Três ventoinhas, três direções.',
-  },
-  'air-clear-the-way': {
-    title: 'Abram alas!',
-    goal: 'Rebenta o balão.',
-    hint: 'O vento atravessa os caixotes, mas não os balões. Uma ventoinha pode fazer dois trabalhos.',
+  'air-birthday-bash': {
+    title: 'Festa de anos',
+    goal: 'Acende as quatro velas de aniversário e rebenta o balão da festa.',
+    hint: 'O bolo é um tapete rolante: tem de levar as velas até à que está acesa, à esquerda. Engrenagens encaixadas rodam em sentidos opostos.',
   },
   // Chapter 5: Grand contraptions
   'grand-wrong-way': {
