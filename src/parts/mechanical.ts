@@ -216,9 +216,10 @@ export const MECHANICAL_PARTS: PartDef[] = [
           },
           preSolve(_sim, ownFixture, _other, contact) {
             if (ownFixture !== surface) return;
-            // Tangent speed is measured along the contact tangent from fixture A to B.
-            const v = state.speed * CONVEYOR_GEARING;
-            contact.setTangentSpeed(contact.getFixtureA() === surface ? v : -v);
+            // The same sign works whichever fixture is A: Planck measures the tangent speed
+            // so that swapping them already reverses it. (Negating it for B, as Box2D's
+            // conveyor example does, sent boxes the wrong way when they were created first.)
+            contact.setTangentSpeed(state.speed * CONVEYOR_GEARING);
           },
         },
       };

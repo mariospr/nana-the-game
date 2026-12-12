@@ -344,12 +344,13 @@ export const GADGET_PARTS: PartDef[] = [
             if (own !== button || state.snipped || other.isSensor() || !other.getBody().isDynamic()) return;
             state.snipped = true;
             // The blades reach from the pivot to the tip: local x from 0 to 1.
-            const pts = [worldOf(d, fx(d, -0.1), -0.3), worldOf(d, fx(d, 1.05), 0.3)];
+            // worldOf mirrors flipped parts itself: no fx() here.
+            const pts = [worldOf(d, -0.1, -0.3), worldOf(d, 1.05, 0.3)];
             const box = { x0: Math.min(pts[0].x, pts[1].x), y0: Math.min(pts[0].y, pts[1].y), x1: Math.max(pts[0].x, pts[1].x), y1: Math.max(pts[0].y, pts[1].y) };
             for (const link of sim.links.values()) {
               if (link.desc.kind === 'rope' && !link.cut && linkCrosses(link, box.x0, box.y0, box.x1, box.y1)) sim.cutLink(link.desc.id);
             }
-            const tip = worldOf(d, fx(d, 0.5), 0);
+            const tip = worldOf(d, 0.5, 0);
             sim.effects.push({ kind: 'snip', x: tip.x, y: tip.y, t: sim.time });
           },
         },

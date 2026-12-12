@@ -75,6 +75,28 @@ describe('ropes', () => {
     // The joint really goes: the crate falls (cuts made during a step are deferred).
     expect(pos(s, 'crate').y).toBeLessThan(2);
   });
+
+  it('get snipped by flipped scissors on the mirrored side', () => {
+    // Flipped, the button is on the right and the blades reach left.
+    const s = run(
+      sim(
+        [
+          { id: 'hook', type: 'hook', x: 9.5, y: 15 },
+          { id: 'crate', type: 'crate', x: 9.5, y: 8 },
+          { id: 'hook2', type: 'hook', x: 10.9, y: 15 },
+          { id: 'crate2', type: 'crate', x: 10.9, y: 8 },
+          { id: 'scissors', type: 'scissors', x: 10, y: 11, flip: true },
+          { id: 'ball', type: 'ball.tennis', x: 10.6, y: 13 },
+        ],
+        [rope('r', 'hook', 'crate'), rope('r2', 'hook2', 'crate2')],
+      ),
+      2,
+    );
+    expect(s.parts.get('scissors')!.state.snipped).toBe(true);
+    expect(s.links.get('r')!.cut).toBe(true);
+    // The rope by the handle is out of the blades' reach.
+    expect(s.links.get('r2')!.cut).toBeFalsy();
+  });
 });
 
 describe('power', () => {
@@ -109,6 +131,20 @@ describe('power', () => {
       1.5,
     );
     expect(pos(s, 'crate').x).toBeGreaterThan(10);
+  });
+
+  it('moves boxes the same way whichever was added first, the box or the belt', () => {
+    for (const first of [true, false]) {
+      const box: PartDesc = { id: 'crate', type: 'crate', x: 8, y: 3.75 };
+      const belt: PartDesc = { id: 'belt', type: 'conveyor', x: 10, y: 3, w: 8 };
+      const s = run(
+        sim([{ id: 'battery', type: 'battery', x: 2, y: 1.5 }, ...(first ? [box, belt] : [belt, box])], [
+          { id: 'w', kind: 'wire', a: { part: 'belt', port: 'plug' }, b: { part: 'battery', port: 'socket' } },
+        ]),
+        1.5,
+      );
+      expect(pos(s, 'crate').x, first ? 'box first' : 'belt first').toBeGreaterThan(10);
+    }
   });
 
   it('lights a bulb from a generator turned by a motor', () => {
