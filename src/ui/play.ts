@@ -263,6 +263,7 @@ export class PlayScreen {
     if (settings().showNana) {
       this.nana = new Nana(start.scene.width, this.model.sim);
       this.nana.onBark = () => sfx.bark();
+      this.nana.onWoof = () => sfx.woof();
     }
     const onKey = (e: KeyboardEvent) => this.onKey(e);
     const onResize = () => this.renderer.resize();
@@ -345,10 +346,7 @@ export class PlayScreen {
 
   private solved(time: number): void {
     sfx.win();
-    if (this.nana) {
-      this.nana.cheer();
-      setTimeout(() => sfx.woof(), 400);
-    }
+    this.nana?.cheer();
     if (this.editing) {
       toast(this.stage, t('All goals met in {t} s. Use Test to play it as a player.', { t: time.toFixed(1) }));
       return;

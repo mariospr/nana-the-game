@@ -98,6 +98,27 @@ describe('Nana, the beagle', () => {
     expect(barks).toBe(0);
   });
 
+  it('barks for joy when the machine works', () => {
+    const sim = board();
+    const nana = new Nana(40, sim);
+    let woofs = 0;
+    nana.onWoof = () => woofs++;
+    nana.cheer();
+    live(nana, { sim, running: true }, 3.5);
+    expect(woofs).toBe(3);
+  });
+
+  it('woofs now and then while you build, but not too often', () => {
+    const sim = board();
+    const nana = new Nana(40, sim);
+    const at: number[] = [];
+    let t = 0;
+    nana.onWoof = () => at.push(t);
+    live(nana, { sim }, 600, () => (t += 1 / 60));
+    expect(at.length).toBeGreaterThan(0);
+    for (let i = 1; i < at.length; i++) expect(at[i] - at[i - 1]).toBeGreaterThanOrEqual(25);
+  });
+
   it("doesn't bark nonstop at a busy machine", () => {
     const sim = board();
     const nana = new Nana(40, sim);

@@ -48,6 +48,10 @@ const FALL = 30;
 const SLEEPY_AFTER = 30;
 /** Seconds between alarm barks, so a busy machine doesn't make her yap nonstop. */
 const BARK_EVERY = 1.5;
+/** When, in seconds into her celebration, she barks for joy. */
+const CHEER_WOOFS = [0.45, 1.05, 1.75];
+/** At least this long between happy woofs out of the blue. */
+const WOOF_EVERY = 25;
 /** How far ahead, in seconds, she sees trouble coming. */
 const LOOKAHEAD = 0.6;
 /** The board's gravity, to guess where falling things will be. */
@@ -72,8 +76,12 @@ export class Nana {
   private segment: [number, number];
   private segmentAge = Infinity;
   private lastBark = -Infinity;
+  private lastWoof = -Infinity;
+  private cheerWoofs = 0;
   /** Called when she barks at something dangerous (the play screen plays the sound). */
   onBark: (() => void) | null = null;
+  /** Called when she barks for joy. */
+  onWoof: (() => void) | null = null;
 
   constructor(
     private readonly width: number,
@@ -103,6 +111,7 @@ export class Nana {
   cheer(): void {
     this.go('cheer', 3);
     this.say('heart', 3);
+    this.cheerWoofs = 0;
   }
 
   update(dt: number, w: NanaWorld): void {
@@ -134,11 +143,15 @@ export class Nana {
 
     if (this.state === 'cheer') {
       if (this.y === FLOOR && this.stateTime < this.stateLength - 0.5) this.vy = HOP * 0.8;
+      if (this.stateTime >= (CHEER_WOOFS[this.cheerWoofs] ?? Infinity)) {
+        this.cheerWoofs++;
+        this.woof();
+      }
       if (this.stateTime > this.stateLength) this.go(w.running ? 'watch' : 'sit', rand(2, 4));
       return;
     }
 
-    if (w.running) this.whileRunning(w, lo, hi);
+    if (w.running) this.whileRunning(w, lo, hi, dt);
     else this.whileBuilding(w, lo, hi);
 
     if (this.state === 'walk' || this.state === 'dodge') {
@@ -190,7 +203,11 @@ export class Nana {
     }
 
     if (this.state !== 'walk' && this.stateTime > this.stateLength) {
-      if (Math.random() < 0.3) {
+      if (this.y === FLOOR && Math.random() < 0.12 && this.clock - this.lastWoof > WOOF_EVERY) {
+        // Just because.
+        this.happyWoof();
+        this.go('sit', rand(1.5, 3));
+      } else if (Math.random() < 0.3) {
         this.go('sniff', rand(1.2, 2.2));
       } else {
         this.walkTo(rand(lo, hi), WALK);
@@ -200,7 +217,7 @@ export class Nana {
 
   private lookAt: number | null = null;
 
-  private whileRunning(w: NanaWorld, lo: number, hi: number): void {
+  private whileRunning(w: NanaWorld, lo: number, hi: number, dt: number): void {
     if (this.state === 'sleep' || this.state === 'sit' || this.state === 'sniff') this.go('watch', Infinity);
     if (this.state === 'walk') this.go('watch', Infinity);
 
@@ -218,6 +235,10 @@ export class Nana {
       if (this.state === 'dodge') continue;
       const threat = this.threat(b);
       if (threat) this.dodge(threat, lo, hi);
+    }
+    // Now and then, a machine in full swing is just too exciting.
+    if (this.state === 'watch' && busiest > 5 && this.y === FLOOR && this.clock - this.lastWoof > WOOF_EVERY && this.clock - this.lastBark > 3) {
+      if (Math.random() < dt * 0.08) this.happyWoof();
     }
   }
 
@@ -289,6 +310,18 @@ export class Nana {
     this.vy = HOP;
     this.go('dodge', 1);
     this.bark();
+  }
+
+  /** A happy woof with a little hop. */
+  private happyWoof(): void {
+    this.vy = HOP * 0.5;
+    this.say('heart', 1);
+    this.woof();
+  }
+
+  private woof(): void {
+    this.lastWoof = this.clock;
+    this.onWoof?.();
   }
 
   private bark(): void {
