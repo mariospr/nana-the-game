@@ -4,6 +4,7 @@ import { FR } from './locales/fr';
 import { GL } from './locales/gl';
 import { IT } from './locales/it';
 import { JA } from './locales/ja';
+import { KO } from './locales/ko';
 import { PT } from './locales/pt';
 import { ZH } from './locales/zh';
 import { settings, type Lang } from './ui/settings';
@@ -20,6 +21,7 @@ const DICTS: Record<Exclude<Lang, 'en'>, Record<string, string>> = {
   pt: PT,
   zh: ZH,
   ja: JA,
+  ko: KO,
 };
 
 export function t(en: string, vars: Record<string, string | number> = {}): string {

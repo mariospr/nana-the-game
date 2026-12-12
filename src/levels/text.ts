@@ -5,6 +5,7 @@ import { LEVELS_FR } from './fr';
 import { LEVELS_GL } from './gl';
 import { LEVELS_IT } from './it';
 import { LEVELS_JA } from './ja';
+import { LEVELS_KO } from './ko';
 import { LEVELS_PT } from './pt';
 import { LEVELS_ZH } from './zh';
 import type { Level } from './types';
@@ -21,6 +22,7 @@ export const LEVEL_TEXTS: Record<Exclude<Lang, 'en'>, Record<string, Partial<Rec
   pt: LEVELS_PT,
   zh: LEVELS_ZH,
   ja: LEVELS_JA,
+  ko: LEVELS_KO,
 };
 
 /** A level's title, goal or hint in the current language (English if untranslated). */

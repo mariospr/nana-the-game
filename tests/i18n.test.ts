@@ -8,11 +8,12 @@ import { FR } from '../src/locales/fr';
 import { GL } from '../src/locales/gl';
 import { IT } from '../src/locales/it';
 import { JA } from '../src/locales/ja';
+import { KO } from '../src/locales/ko';
 import { PT } from '../src/locales/pt';
 import { ZH } from '../src/locales/zh';
 
 // Spanish was the first translation: every language has the same texts.
-const UI = { es: ES, gl: GL, fr: FR, de: DE, it: IT, pt: PT, zh: ZH, ja: JA };
+const UI = { es: ES, gl: GL, fr: FR, de: DE, it: IT, pt: PT, zh: ZH, ja: JA, ko: KO };
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
@@ -45,7 +46,7 @@ const foreign = (ch: string) => {
 
 describe('fonts for non-Latin scripts', () => {
   it('have every character the translations use (else run tools/make-fonts.py)', () => {
-    for (const [lang, dict] of [['zh', ZH], ['ja', JA]] as const) {
+    for (const [lang, dict] of [['zh', ZH], ['ja', JA], ['ko', KO]] as const) {
       const texts = [...Object.values(dict), ...Object.values(LEVEL_TEXTS[lang]).flatMap((l) => Object.values(l))].join('');
       const missing = [...new Set([...texts].filter((ch) => foreign(ch) && !FONT_CHARS[lang]?.includes(ch)))];
       expect(missing.join(''), lang).toBe('');
