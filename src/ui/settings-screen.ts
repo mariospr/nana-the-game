@@ -60,7 +60,7 @@ export class SettingsScreen implements Screen {
           'div',
           { id: 'logo' },
           h('button', { type: 'button', title: t('Back (Esc)'), onclick: () => back() }, t('◀ Back')),
-          h('b', {}, 'N.A.N.A.'),
+          h('b', { dir: 'ltr' }, 'N.A.N.A.'),
           h('span', {}, t('Settings')),
         ),
       ),

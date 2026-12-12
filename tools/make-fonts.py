@@ -3,7 +3,8 @@
 
 The game's pixel fonts (Silkscreen, VT323) only have Latin letters, so other
 scripts use clean fonts:
-- Chinese, Japanese and Korean: Noto Sans CJK, in its variant for each language.
+- Chinese, Japanese and Korean: Noto Sans CJK, in its variant for each language;
+- Persian: Vazirmatn.
 All are under the SIL Open Font License, with no Reserved Font Names, so
 they may be cut down and bundled; their licences travel with them.
 
@@ -40,6 +41,10 @@ SOURCES = {
     'noto-kr-400': (f'{NOTO_CJK}/Sans/SubsetOTF/KR/NotoSansKR-Regular.otf', '69975a0ac8472717870aefeab0a4d52739308d90856b9955313b2ad5e0148d68'),
     'noto-kr-700': (f'{NOTO_CJK}/Sans/SubsetOTF/KR/NotoSansKR-Bold.otf', '5a6ceb287ed2fc6cfc6213144ebea68cbd94b20fc9eb873d8486493bf02d9bda'),
     'noto-cjk-licence': (f'{NOTO_CJK}/LICENSE', '6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2'),
+    'vazirmatn': (
+        'https://github.com/rastikerdar/vazirmatn/releases/download/v33.003/vazirmatn-v33.003.zip',
+        '0a9afd41967e6f57096a56a181a23f81a2b999b62f1f2a4e4b26736580854fdb',
+    ),
 }
 
 # Each font to make: (file name, source, font file in the archive or None,
@@ -51,16 +56,19 @@ FONTS = [
     ('nana-cjk-ja-700', 'noto-jp-700', None, ['ja']),
     ('nana-cjk-ko-400', 'noto-kr-400', None, ['ko']),
     ('nana-cjk-ko-700', 'noto-kr-700', None, ['ko']),
+    ('nana-arabic-400', 'vazirmatn', 'fonts/ttf/Vazirmatn-Regular.ttf', ['fa']),
+    ('nana-arabic-700', 'vazirmatn', 'fonts/ttf/Vazirmatn-Bold.ttf', ['fa']),
 ]
 
 # The licences to ship: (source, file in the archive or None, name in src/fonts,
 # copyright notice to put first when the licence file has none).
 LICENCES = [
     ('noto-cjk-licence', None, 'LICENSE-noto-sans-cjk.txt', 'Noto Sans CJK: © 2014-2021 Adobe (http://www.adobe.com/).\n\n'),
+    ('vazirmatn', 'OFL.txt', 'LICENSE-vazirmatn.txt', ''),
 ]
 
 # Each language's own name, shown in the language picker whatever the game's language.
-NAMES = {'zh': '中文', 'ja': '日本語', 'ko': '한국어'}
+NAMES = {'zh': '中文', 'ja': '日本語', 'ko': '한국어', 'fa': 'فارسی'}
 
 
 def foreign(ch):

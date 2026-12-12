@@ -1,6 +1,7 @@
 import { settings, type Lang } from '../ui/settings';
 import { LEVELS_DE } from './de';
 import { LEVELS_ES } from './es';
+import { LEVELS_FA } from './fa';
 import { LEVELS_FR } from './fr';
 import { LEVELS_GL } from './gl';
 import { LEVELS_IT } from './it';
@@ -23,6 +24,7 @@ export const LEVEL_TEXTS: Record<Exclude<Lang, 'en'>, Record<string, Partial<Rec
   zh: LEVELS_ZH,
   ja: LEVELS_JA,
   ko: LEVELS_KO,
+  fa: LEVELS_FA,
 };
 
 /** A level's title, goal or hint in the current language (English if untranslated). */

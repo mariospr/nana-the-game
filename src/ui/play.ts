@@ -189,7 +189,7 @@ export class PlayScreen {
           'div',
           { id: 'logo' },
           button(t('◀ Menu'), t('Back (Esc)'), () => options.onExit()),
-          h('b', {}, 'N.A.N.A.'),
+          h('b', { dir: 'ltr' }, 'N.A.N.A.'),
           h('span', {}, options.label ? `${options.label} · ${options.title}` : options.title),
         ),
         level && !this.editing

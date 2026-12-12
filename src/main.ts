@@ -20,8 +20,13 @@ import { WorkshopScreen } from './ui/workshop';
 
 const root = document.getElementById('app')!;
 
-// The page speaks the game's language (for screen readers and hyphenation).
-const setLang = () => (document.documentElement.lang = settings().lang);
+// The page speaks the game's language (for screen readers and hyphenation),
+// right to left for Persian.
+const setLang = () => {
+  const { lang } = settings();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+};
 setLang();
 onSettings(setLang);
 

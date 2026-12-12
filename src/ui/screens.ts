@@ -41,12 +41,12 @@ export class TitleScreen implements Screen {
       h(
         'div',
         { class: 'title-card' },
-        h('h1', {}, 'N.A.N.A.'),
-        h('p', { class: 'subtitle' }, t('Nifty Apparatus for Needless Automation')),
+        h('h1', { dir: 'ltr' }, 'N.A.N.A.'),
+        h('p', { class: 'subtitle', dir: 'ltr' }, t('Nifty Apparatus for Needless Automation')),
         h(
           'p',
           // Always in English, like the game's name.
-          { class: 'slogan', lang: 'en' },
+          { class: 'slogan', lang: 'en', dir: 'ltr' },
           'Powered by physics. Approved by a beagle.',
           ' ',
           h('img', { class: 'paws', src: pawPrints(), alt: '🐾', draggable: 'false' }),
@@ -192,7 +192,7 @@ export class LevelsScreen implements Screen {
           'div',
           { id: 'logo' },
           h('button', { type: 'button', title: t('Back (Esc)'), onclick: () => actions.back() }, t('◀ Back')),
-          h('b', {}, 'N.A.N.A.'),
+          h('b', { dir: 'ltr' }, 'N.A.N.A.'),
           h('span', {}, t('Puzzles')),
         ),
         h('div', { id: 'controls' }, h('span', { id: 'status' }, t('{n} / {total} solved', { n: solved.size, total }))),

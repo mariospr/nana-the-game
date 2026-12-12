@@ -12,6 +12,7 @@ export const LANGS = [
   ['zh', '中文'],
   ['ja', '日本語'],
   ['ko', '한국어'],
+  ['fa', 'فارسی'],
 ] as const;
 
 export type Lang = (typeof LANGS)[number][0];
