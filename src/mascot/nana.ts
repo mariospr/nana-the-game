@@ -30,9 +30,12 @@ export interface Sprite {
   scale: number;
 }
 
-/** Nana is drawn with each of her pixels as 2×2 texels: big enough to notice, still crisp. */
-const SCALE = 2;
+/** Nana is drawn at the board's own resolution, one of her pixels per texel. */
+const SCALE = 1;
 const PX = SCALE / TEXELS;
+/** Her speech icons are chunkier (2×2 texels a pixel), to read at a glance. */
+const ICON_SCALE = 2;
+const ICON_PX = ICON_SCALE / TEXELS;
 
 /**
  * sniff: nose to the floor where she stands. track: following a scent trail,
@@ -93,6 +96,8 @@ export class Nana {
   private segment: [number, number];
   private segmentAge = Infinity;
   private lastBark = -Infinity;
+  /** Until when her mouth is open, barking or woofing. */
+  private mouthOpenUntil = -Infinity;
   /** Seconds the board has been quiet, while a machine runs. */
   private quiet = 0;
   /** What she means to sniff when she gets there: a part or wall at x, or (null x) the floor. */
@@ -457,6 +462,7 @@ export class Nana {
 
   private woof(): void {
     this.lastWoof = this.clock;
+    this.mouthOpenUntil = this.clock + 0.3;
     this.onWoof?.();
   }
 
@@ -464,6 +470,7 @@ export class Nana {
     this.say('alarm', 0.9);
     if (this.clock - this.lastBark < BARK_EVERY) return;
     this.lastBark = this.clock;
+    this.mouthOpenUntil = this.clock + 0.35;
     this.onBark?.();
   }
 
@@ -529,44 +536,53 @@ export class Nana {
     let tail: TailPose;
     const excited = this.state === 'cheer' || this.state === 'watch' || this.state === 'dodge';
     const wag = Math.floor(this.clock / (excited ? 0.09 : 0.2)) % 2 === 0;
+    const barking = this.mouthOpenUntil > this.clock;
+    const cycle = <T>(frames: T[], every: number): T => frames[Math.floor(this.clock / every) % frames.length];
+    const trot: Pose[] = ['walkA', 'walkB', 'walkC', 'walkD'];
     switch (this.state) {
       case 'walk':
+        pose = cycle(trot, this.speed > WALK ? 0.07 : 0.1);
+        tail = wag ? 'up' : 'wag';
+        break;
       case 'dodge':
-        pose = Math.floor(this.clock / 0.12) % 2 ? 'walkA' : 'walkB';
+        pose = this.y > FLOOR ? 'leap' : cycle(trot, 0.06);
         tail = wag ? 'up' : 'wag';
         break;
       case 'sniff':
       case 'inspect':
         // The nose twitches as she sniffs.
-        pose = Math.floor(this.clock / 0.13) % 2 ? 'sniff' : 'sniffB';
+        pose = cycle<Pose>(['sniff', 'sniffB'], 0.13);
         tail = wag ? 'up' : 'wag';
         break;
       case 'track':
-        pose = Math.floor(this.clock / 0.22) % 2 ? 'trackA' : 'trackB';
+        pose = cycle<Pose>(['trackA', 'trackB', 'trackC', 'trackD'], 0.16);
         tail = wag ? 'up' : 'wag';
         break;
       case 'sniffAir':
-        pose = Math.floor(this.clock / 0.18) % 2 ? 'sniffAir' : 'sniffAirB';
+        pose = cycle<Pose>(['sniffAir', 'sniffAirB'], 0.18);
         tail = 'up';
         break;
       case 'sleep':
-        pose = 'lie';
+        // Slow, deep breaths.
+        pose = cycle<Pose>(['lie', 'lieB'], 1.1);
         tail = 'low';
         break;
       case 'cheer':
-        pose = this.y > FLOOR ? 'walkA' : 'stand';
+        pose = this.y > FLOOR ? 'leap' : barking ? 'bark' : 'stand';
         tail = wag ? 'up' : 'wag';
         break;
       default:
-        pose = 'sit';
+        pose = barking ? 'sitBark' : 'sit';
         tail = excited && wag ? 'lowWag' : 'low';
     }
+    if (barking && (pose === 'stand' || pose.startsWith('walk'))) pose = 'bark';
     const out: Sprite[] = [{ image: nanaFrame(pose, tail, this.dir), x: this.x, y: this.y - PX, scale: SCALE }];
     if (this.icon && this.icon.until > this.clock) {
-      const bob = Math.floor(this.clock * 3) % 2 ? PX : 0;
+      const bob = Math.floor(this.clock * 3) % 2 ? ICON_PX : 0;
       const drift = this.icon.kind === 'z' ? ((this.icon.until - this.clock) % 1.6) * -0.4 : 0;
-      const high = pose === 'lie' ? 1.4 : pose === 'sit' ? 2.6 : 2.3;
-      out.push({ image: iconFrame(this.icon.kind), x: this.x + this.dir * 1.2, y: this.y + high + bob - drift, scale: SCALE });
+      // Just above her head, wherever it is in this pose.
+      const high = pose === 'lie' || pose === 'lieB' ? 1.4 : pose === 'sit' || pose === 'sitBark' ? 2.3 : pose.startsWith('sniffAir') ? 2.5 : 2.25;
+      out.push({ image: iconFrame(this.icon.kind), x: this.x + this.dir * 1, y: this.y + high + bob - drift, scale: ICON_SCALE });
     }
     return out;
   }

@@ -1,17 +1,28 @@
-// Nana, the beagle: pixel-art frames drawn from character grids.
-// Facing right; '.' is transparent. A dark outline is added automatically
-// around every filled pixel, which keeps her readable on any background.
+// Nana, the beagle: pixel-art frames drawn from character grids (made by
+// tools/make-nana.py, in frames.ts). Facing right; '.' is transparent. A dark
+// outline is added automatically around every filled pixel, which keeps her
+// readable on any background.
+
+import { FRAME_HEIGHT, FRAME_WIDTH, FRAMES, TAIL_AT, TAILS } from './frames';
 
 const PALETTE: Record<string, string> = {
   W: '#f4efe6', // white coat
   w: '#d8cfc2', // white in shade
+  f: '#a99f92', // far legs, in the shadow of her body
+  F: '#c2b8aa',
   T: '#c8803c', // tan
   t: '#9a5a26', // tan in shade
   B: '#2b2433', // black saddle
+  b: '#463a52', // its sheen
   L: '#8a4a1e', // ear
+  l: '#6a3414', // ear in shade
   E: '#1a1c2c', // eye
+  e: '#ffffff', // its glint
   N: '#1a1c2c', // nose
+  n: '#5a5468', // its shine
+  M: '#5a2e1c', // mouth, closed eyes
   P: '#e85a6a', // tongue
+  O: '#2a1a14', // an inner outline
   H: '#e43b44', // heart
   Z: '#ffffff', // "!" and "?"
   K: '#1a1c2c', // sleep "z"
@@ -19,183 +30,18 @@ const PALETTE: Record<string, string> = {
 };
 const OUTLINE = '#2a1a14';
 
-/**
- * Head down, nose to the ground (13 rows; the legs show through the dots).
- * Laid over a set of legs by withLegs().
- */
-const NOSE_DOWN = [
-  '......................',
-  '......................',
-  '......................',
-  '...BBBBBBBBBB.........',
-  '..TBBBBBBBBBBBT.......',
-  '..TBBBBBBBBBBBTT......',
-  '..TTBBBBBBBBTTLTT.....',
-  '..tTWWWWWWWWWLLTTT....',
-  '...WWWWWWWWWWLLLTTT...',
-  '...WWWWWWWWWWWLLTTEW..',
-  '................TWWW..',
-  '.................WWWN.',
-  '......................',
-] as const;
-/** The same, nose drawn in a pixel: alternated, she snuffles. */
-const NOSE_DOWN_B = [
-  ...NOSE_DOWN.slice(0, 10),
-  '...............TWWW...',
-  '................WWWN..',
-  NOSE_DOWN[12],
-] as const;
-/** Head up, muzzle in the air, scenting the breeze. */
-const NOSE_UP = [
-  '..................WN..',
-  '................TTWW..',
-  '...............TTTWW..',
-  '...............TTEW...',
-  '...BBBBBBBBBB.TTTTT...',
-  '..TBBBBBBBBBBBLLTT....',
-  '..TBBBBBBBBBBBLLLW....',
-  '..TTBBBBBBBBTTLLW.....',
-  '..tTWWWWWWWWWTLL......',
-  '...WWWWWWWWWWWW.......',
-  '......................',
-  '......................',
-  '......................',
-] as const;
-/** The same, nose pushed forward a pixel. */
-const NOSE_UP_B = ['..................WWN.', ...NOSE_UP.slice(1)] as const;
-const LEGS_STAND = ['...WW.WW...WW.WW......', '...WW.WW...WW.WW......', '...Ww.Ww...Ww.Ww......'] as const;
-const LEGS_A = ['...WW..WW..WW..WW.....', '..WW....WW.WW...WW....', '..Ww.....w.w.....Ww...'] as const;
-const LEGS_B = ['....WWW.....WWW.......', '....WWW.....WWW.......', '....w.w.....w.w.......'] as const;
-
-/** A 13-row frame: the top over the given legs (in the bottom three rows). */
-function withLegs(top: readonly string[], legs: readonly string[]): string[] {
-  return top.map((row, y) => {
-    const under = legs[y - (top.length - legs.length)];
-    return under ? [...row].map((ch, x) => (ch === '.' ? under[x] : ch)).join('') : row;
-  });
-}
-
-/** Body frames without the tail; the tail is drawn separately so it can wag. */
-const BODY = {
-  stand: [
-    '................TTT...',
-    '...............TTTTT..',
-    '...............TTTEWW.',
-    '..............TTTTWWWN',
-    '...BBBBBBBBBB.TLLTWWW.',
-    '..TBBBBBBBBBBBLLLTWw..',
-    '..TBBBBBBBBBBBLLLW....',
-    '..TTBBBBBBBBTTLLW.....',
-    '..tTWWWWWWWWWTLL......',
-    '...WWWWWWWWWWWW.......',
-    '...WW.WW...WW.WW......',
-    '...WW.WW...WW.WW......',
-    '...Ww.Ww...Ww.Ww......',
-  ],
-  walkA: [
-    '................TTT...',
-    '...............TTTTT..',
-    '...............TTTEWW.',
-    '..............TTTTWWWN',
-    '...BBBBBBBBBB.TLLTWWW.',
-    '..TBBBBBBBBBBBLLLTWw..',
-    '..TBBBBBBBBBBBLLLW....',
-    '..TTBBBBBBBBTTLLW.....',
-    '..tTWWWWWWWWWTLL......',
-    '...WWWWWWWWWWWW.......',
-    '...WW..WW..WW..WW.....',
-    '..WW....WW.WW...WW....',
-    '..Ww.....w.w.....Ww...',
-  ],
-  walkB: [
-    '................TTT...',
-    '...............TTTTT..',
-    '...............TTTEWW.',
-    '..............TTTTWWWN',
-    '...BBBBBBBBBB.TLLTWWW.',
-    '..TBBBBBBBBBBBLLLTWw..',
-    '..TBBBBBBBBBBBLLLW....',
-    '..TTBBBBBBBBTTLLW.....',
-    '..tTWWWWWWWWWTLL......',
-    '...WWWWWWWWWWWW.......',
-    '....WWW.....WWW.......',
-    '....WWW.....WWW.......',
-    '....w.w.....w.w.......',
-  ],
-  sniff: withLegs(NOSE_DOWN, LEGS_STAND),
-  sniffB: withLegs(NOSE_DOWN_B, LEGS_STAND),
-  /** Following a scent trail: nose down, on the move. */
-  trackA: withLegs(NOSE_DOWN, LEGS_A),
-  trackB: withLegs(NOSE_DOWN_B, LEGS_B),
-  sniffAir: withLegs(NOSE_UP, LEGS_STAND),
-  sniffAirB: withLegs(NOSE_UP_B, LEGS_STAND),
-  sit: [
-    '.............TTT......',
-    '............TTTTT.....',
-    '............TTTEWW....',
-    '...........TTTTWWWN...',
-    '...........TLLTWWP....',
-    '......BBBBBLLLTW......',
-    '.....BBBBBBLLLW.......',
-    '....TBBBBBBTLLW.......',
-    '...TTBBBBBTTWW........',
-    '...tTTBBBTTWWW........',
-    '..tTTTTTTTWWWW........',
-    '..WWWWWWWWW.WW........',
-    '.wWWWWWWw...Ww........',
-  ],
-  lie: [
-    '......................',
-    '......................',
-    '......................',
-    '......................',
-    '......................',
-    '......................',
-    '.............TTT......',
-    '...BBBBBBBB.TTTTT.....',
-    '..TBBBBBBBBBTTTtWW....',
-    '.tTBBBBBBBBBLLTWWWN...',
-    '.tTTWWWWWWWLLLWWW.....',
-    '..TTWWWWWWWLLWW.......',
-    '.wWWWWWWWWWWWWWw......',
-  ],
-} as const;
-
-/** Tails, attached at their bottom-right pixel. */
-const TAIL = {
-  up: ['W..', 'WT.', '.T.', '.T.', '.TT'],
-  wag: ['...', 'W..', '.T.', '.TT', '..T'],
-  low: ['....', '....', '....', 'W...', '.TTT'],
-  lowWag: ['....', '....', '....', '....', 'WTTT'],
-} as const;
-
-export type Pose = keyof typeof BODY;
-export type TailPose = keyof typeof TAIL;
-
-/** Where each pose's tail attaches (its bottom-right pixel), in body grid coordinates. */
-const TAIL_AT: Record<Pose, [number, number]> = {
-  stand: [2, 5],
-  walkA: [2, 5],
-  walkB: [2, 5],
-  sniff: [2, 4],
-  sniffB: [2, 4],
-  trackA: [2, 4],
-  trackB: [2, 4],
-  sniffAir: [2, 5],
-  sniffAirB: [2, 5],
-  sit: [3, 10],
-  lie: [2, 11],
-};
+export type Pose = keyof typeof FRAMES;
+export type TailPose = keyof typeof TAILS;
 
 /** A grid of colours, transparent cells null. */
 type Pixels = (string | null)[][];
 
 function compose(pose: Pose, tail: TailPose): Pixels {
-  const body = BODY[pose];
-  const tg = TAIL[tail];
-  const pad = 4; // room on the left/top for the tail
-  const w = body[0].length + pad + 2;
-  const h = body.length + pad + 2;
+  const body = FRAMES[pose];
+  const tg = TAILS[tail];
+  const pad = 9; // room on the left/top for the tail
+  const w = FRAME_WIDTH + pad + 2;
+  const h = FRAME_HEIGHT + pad + 2;
   const px: Pixels = Array.from({ length: h }, () => Array<string | null>(w).fill(null));
   const put = (x: number, y: number, ch: string) => {
     if (ch !== '.' && x >= 0 && y >= 0 && x < w && y < h) px[y][x] = PALETTE[ch] ?? null;
