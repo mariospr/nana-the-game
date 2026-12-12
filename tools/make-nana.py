@@ -78,25 +78,25 @@ HEAD_SLEEP = HEAD[:3] + [
     '.TTTTTTTTTTWW..',
     'LLTTTTMMMTWWWW.',
 ] + HEAD[5:]
-# Nose to the ground.
+# Nose to the ground: her head tilts down in one line, from the crown to the nose.
 HEAD_DOWN = [
-    '.TTTTTT.......',
-    'TTTTTTTTT.....',
-    'LTTTTTTTTT....',
-    'LLLTTTEeTTTW..',
-    'LLLLTTEETTWWW.',
-    'LLLLLTTTTWWWW.',
-    'lLLLLLtTWWWWW.',
-    '.lLLLLtWWWWWW.',
-    '..lLLLtWWWWWM.',
-    '...lL..WWWWWM.',
-    '....l...WWWWM.',
-    '.........WWNN.',
-    '..........NNn.',
+    '.TTTTT..........',
+    'TTTTTTTT........',
+    'LTTTTTTTTT......',
+    'LLTTTTTTTTW.....',
+    'LLLTTTTTEeTW....',
+    'LLLLTTTTEETWW...',
+    'lLLLLLtTTTWWW...',
+    '.lLLLLtMTWWWWW..',
+    '..lLLL.MWWWWWW..',
+    '...lL...MWWWWWW.',
+    '....l....MWWWWW.',
+    '..........MWWWNN',
+    '...........MWNNn',
 ]
 HEAD_DOWN_B = HEAD_DOWN[:11] + [
-    '.........WWWN.',
-    '.........NNNn.',
+    '..........MWWWWN',
+    '...........MNNNn',
 ]
 # Nose in the air.
 HEAD_UP = [
@@ -121,24 +121,25 @@ HEAD_UP_B = [
 ] + HEAD_UP[3:]
 
 SIT = [
-    '......................TTT.........',
-    '....................bBTTTW........',
-    '..................bBBBTTWWW.......',
-    '.................bBBBBTTWWW.......',
-    '...............bBBBBBBTTWWWW......',
-    '..............BBBBBBBBBTTWWWW.....',
-    '.............TBBBBBBBBTTTWWWW.....',
-    '............TTBBBBBBBTTTWWWWW.....',
-    '..........tTTTTBBBBBTTTWWWWWW.....',
-    '.........tTTTTTTBBBTTTWWWWWW......',
-    '........tTTTTTTTTTTTTTOwWWW.OwWWW.',
-    '.......tTTTTTTTTTTTTTWOwWWW.OwWWW.',
-    '......tTTTTTTTTTTTTTTWOwWWW.OwWWW.',
-    '.....tTTTTTTTTTTTTTTWWOwWWW.OwWWW.',
-    '.....tTTTTTTTTTTTTTWWWOwWWW.OwWWW.',
-    '....tTTTTTTTTTTTTTWWWWOwWWW.OwWWW.',
-    '....ttTTTTTTTTTTTWWWWWOwWWW.OwWWW.',
-    '...wwwwwtttWWWWWWWWWWOwWWWW.OwWWWW',
+    '......................TTTWWWWWWWW.',
+    '....................bBTTTWWWWWWWW.',
+    '..................bBBBTTWWWWWWWW..',
+    '.................bBBBBTTWWWWWWWW..',
+    '...............bBBBBBBTTWWWWWWW...',
+    '..............BBBBBBBBBTTWWWWWWW..',
+    '.............TBBBBBBBBTTTWWWWWWW..',
+    '............TTBBBBBBBTTTWWWWWWWW..',
+    '..........tTTTTBBBBBTTTWWWWWWWW...',
+    '.........tTTTTTTBBBTTTWWWWWWWWW...',
+    # Front legs under the chest: the far one in shadow, the near one in front.
+    '........tTTTTTTTTTTTTWfFFFOwWWW...',
+    '.......tTTTTTTTTTTTTTWfFFFOwWWW...',
+    '......tTTTTTTTTTTTTTTWfFFFOwWWW...',
+    '.....tTTTTTTTTTTTTTTWWfFFFOwWWW...',
+    '.....tTTTTTTTTTTTTTWWWfFFFOwWWW...',
+    '....tTTTTTTTTTTTTTWWWWfFFFOwWWW...',
+    '....ttTTTTTTTTTTTWWWWWfFFFOwWWW...',
+    '...wwwwwtttWWWWWWWWWWffFFFOwWWWW..',
 ]
 # Lying down, chin on her front paws.
 LIE = [
@@ -236,7 +237,7 @@ def frame_stand(legs='stand', head=HEAD, head_at=(31, 5)):
 def frame_down(legs='stand', head=HEAD_DOWN):
     c = Canvas(W, H)
     body(c, legs)
-    c.stamp(['TTTT', 'TTTTT', 'TTTTTW', '.TTTWW', '..TTWW', '...TWW', '...TWW'], 28, 13)
+    c.stamp(['TTTT', 'TTTTT', 'TTTTTT', '.TTTTT', '..TTTT', '...TTT', '...TTT'], 28, 13)
     c.stamp(head, 31, 18)
     return c.grid()
 
