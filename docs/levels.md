@@ -134,6 +134,16 @@ CHAPTER=src/levels/chapter2.ts npx vitest run -c tools/vitest.lab.config.ts   # 
 CHAPTER=src/levels/chapter2.ts LEVEL=my-level TRACE=ball,crate npx vitest run -c tools/vitest.lab.config.ts
 ```
 
+```sh
+CHAPTER=src/levels/chapter2.ts npx vitest run -c tools/vitest.lab.config.ts tools/probe.lab.ts   # difficulty probe
+```
+
+The probe looks for shortcuts: parts of the known solution it still solves
+without (**redundant**), and how many random placements of the bin's parts
+solve the puzzle by luck, with the fewest pieces any of them needed. Aim for
+no redundant parts, at most 1 random solution in 300, and no random solution
+smaller than yours.
+
 The lab prints, for each level, whether its solution works (and how fast),
 whether it solves itself, placement problems, and the robustness score.
 In a development build, `?level=<id>&solution` opens a level with its
