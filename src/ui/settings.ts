@@ -21,24 +21,40 @@ function defaults(): Settings {
 }
 
 let current: Settings | null = null;
+/**
+ * Only what the player actually changed is saved, so anything left alone
+ * (the language above all) keeps following the browser and the system.
+ */
+let chosen: Partial<Settings> = {};
 const listeners = new Set<(s: Settings) => void>();
+
+function load(): Partial<Settings> {
+  let stored: Partial<Settings> & { chosenOnly?: boolean } = {};
+  try {
+    stored = JSON.parse(localStorage.getItem(KEY) ?? '{}') as typeof stored;
+  } catch {
+    return {};
+  }
+  // Older versions saved every setting, chosen or not. A saved language
+  // that matches the browser's tells nothing: let it follow the browser.
+  if (!stored.chosenOnly && stored.lang === defaults().lang) delete stored.lang;
+  delete stored.chosenOnly;
+  return stored;
+}
 
 export function settings(): Settings {
   if (current) return current;
-  let stored: Partial<Settings> = {};
-  try {
-    stored = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>;
-  } catch {
-    // Use the defaults.
-  }
-  current = { ...defaults(), ...stored };
+  chosen = load();
+  current = { ...defaults(), ...chosen };
   return current;
 }
 
 export function updateSettings(patch: Partial<Settings>): void {
-  current = { ...settings(), ...patch };
+  settings();
+  chosen = { ...chosen, ...patch };
+  current = { ...defaults(), ...chosen };
   try {
-    localStorage.setItem(KEY, JSON.stringify(current));
+    localStorage.setItem(KEY, JSON.stringify({ ...chosen, chosenOnly: true }));
   } catch {
     // Not fatal.
   }
