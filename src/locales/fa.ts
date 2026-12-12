@@ -215,4 +215,13 @@ export const FA: Record<string, string> = {
   Candle: 'شمع',
   Dynamite: 'دینامیت',
   Scissors: 'قیچی',
+
+  // The ending
+  'The end ▶': 'پایان ◀',
+  'Watch the ending': 'دیدن پایان',
+  'Skip ▶▶': 'رد شدن ◀◀',
+  'All {n} puzzles solved!': 'هر {n} پازل حل شد!',
+  'The End': 'پایان',
+  'Thank you, Nana, for your presence, company, joy and, of course, supervision.': 'ممنون، نانا، برای حضورت، همراهی‌ات، شادی‌ات و البته نظارتت.',
+  'Thanks for playing!': 'ممنون که بازی کردی!',
 };

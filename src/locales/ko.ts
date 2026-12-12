@@ -215,4 +215,13 @@ export const KO: Record<string, string> = {
   Candle: '양초',
   Dynamite: '다이너마이트',
   Scissors: '가위',
+
+  // The ending
+  'The end ▶': '엔딩 ▶',
+  'Watch the ending': '엔딩 보기',
+  'Skip ▶▶': '건너뛰기 ▶▶',
+  'All {n} puzzles solved!': '퍼즐 {n}개를 모두 풀었어요!',
+  'The End': '끝',
+  'Thank you, Nana, for your presence, company, joy and, of course, supervision.': '나나야, 곁에 있어 주고, 함께해 주고, 기쁨을 주고, 물론 감독까지 해 줘서 고마워.',
+  'Thanks for playing!': '플레이해 주셔서 고마워요!',
 };

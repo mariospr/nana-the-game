@@ -215,4 +215,13 @@ export const GL: Record<string, string> = {
   Candle: 'Vela',
   Dynamite: 'Dinamita',
   Scissors: 'Tesoiras',
+
+  // The ending
+  'The end ▶': 'O final ▶',
+  'Watch the ending': 'Ver o final',
+  'Skip ▶▶': 'Saltar ▶▶',
+  'All {n} puzzles solved!': 'Os {n} crebacabezas, resoltos!',
+  'The End': 'Fin',
+  'Thank you, Nana, for your presence, company, joy and, of course, supervision.': 'Grazas, Nana, pola túa presenza, a túa compaña, a túa alegría e, por suposto, a túa supervisión.',
+  'Thanks for playing!': 'Grazas por xogar!',
 };

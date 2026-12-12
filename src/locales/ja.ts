@@ -215,4 +215,13 @@ export const JA: Record<string, string> = {
   Candle: 'ロウソク',
   Dynamite: 'ダイナマイト',
   Scissors: 'ハサミ',
+
+  // The ending
+  'The end ▶': 'エンディング ▶',
+  'Watch the ending': 'エンディングを見る',
+  'Skip ▶▶': 'スキップ ▶▶',
+  'All {n} puzzles solved!': '全{n}問のパズルをクリア！',
+  'The End': 'おしまい',
+  'Thank you, Nana, for your presence, company, joy and, of course, supervision.': 'ナナ、そばにいてくれて、一緒にいてくれて、喜びをくれて、そしてもちろん監督してくれて、ありがとう。',
+  'Thanks for playing!': '遊んでくれてありがとう！',
 };

@@ -215,4 +215,13 @@ export const ZH: Record<string, string> = {
   Candle: '蜡烛',
   Dynamite: '炸药',
   Scissors: '剪刀',
+
+  // The ending
+  'The end ▶': '结局 ▶',
+  'Watch the ending': '观看结局',
+  'Skip ▶▶': '跳过 ▶▶',
+  'All {n} puzzles solved!': '全部 {n} 道谜题都解开了！',
+  'The End': '完',
+  'Thank you, Nana, for your presence, company, joy and, of course, supervision.': '谢谢你，娜娜：谢谢你的存在、陪伴和快乐，当然，还有你的监督。',
+  'Thanks for playing!': '感谢游玩！',
 };

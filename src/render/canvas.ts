@@ -166,7 +166,7 @@ export class CanvasRenderer implements Renderer {
 }
 
 /** Banded 90s-style sky with distant hills, clouds and a faint block grid. Painted once. */
-function paintBackground(bw: number, bh: number): HTMLCanvasElement {
+export function paintBackground(bw: number, bh: number): HTMLCanvasElement {
   const bg = document.createElement('canvas');
   bg.width = bw * TEXELS;
   bg.height = bh * TEXELS;

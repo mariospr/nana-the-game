@@ -454,3 +454,12 @@ html, body {
 
   .level-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
+
+/* The ending: the parade fills the window, with its buttons in a corner. */
+.screen.ending { position: relative; background: #000; }
+.ending-stage { position: absolute; inset: 0; }
+.ending-canvas { display: block; image-rendering: pixelated; }
+.ending-ui { position: absolute; inset-inline-end: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 12px; }
+.ending-ui button:not(.go) { opacity: 0.7; }
+.ending-font { position: absolute; visibility: hidden; pointer-events: none; margin: 0; }
+.levels .ending-button { margin-inline-end: 12px; }

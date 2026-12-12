@@ -215,4 +215,13 @@ export const DE: Record<string, string> = {
   Candle: 'Kerze',
   Dynamite: 'Dynamit',
   Scissors: 'Schere',
+
+  // The ending
+  'The end ▶': 'Das Ende ▶',
+  'Watch the ending': 'Das Ende ansehen',
+  'Skip ▶▶': 'Überspringen ▶▶',
+  'All {n} puzzles solved!': 'Alle {n} Rätsel gelöst!',
+  'The End': 'Ende',
+  'Thank you, Nana, for your presence, company, joy and, of course, supervision.': 'Danke, Nana, für deine Gegenwart, deine Gesellschaft, deine Freude und natürlich deine Aufsicht.',
+  'Thanks for playing!': 'Danke fürs Spielen!',
 };

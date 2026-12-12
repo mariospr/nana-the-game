@@ -215,4 +215,13 @@ export const HE: Record<string, string> = {
   Candle: 'נר',
   Dynamite: 'דינמיט',
   Scissors: 'מספריים',
+
+  // The ending
+  'The end ▶': 'הסוף ◀',
+  'Watch the ending': 'לצפות בסוף',
+  'Skip ▶▶': 'לדלג ◀◀',
+  'All {n} puzzles solved!': 'כל {n} החידות נפתרו!',
+  'The End': 'סוף',
+  'Thank you, Nana, for your presence, company, joy and, of course, supervision.': 'תודה, נאנה, על הנוכחות, על החברה, על השמחה וכמובן על הפיקוח.',
+  'Thanks for playing!': 'תודה ששיחקתם!',
 };

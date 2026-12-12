@@ -215,4 +215,13 @@ export const AR: Record<string, string> = {
   Candle: 'شمعة',
   Dynamite: 'ديناميت',
   Scissors: 'مقص',
+
+  // The ending
+  'The end ▶': 'النهاية ◀',
+  'Watch the ending': 'شاهد النهاية',
+  'Skip ▶▶': 'تخطَّ ◀◀',
+  'All {n} puzzles solved!': 'حُلَّت الألغاز كلها: {n} لغزًا!',
+  'The End': 'النهاية',
+  'Thank you, Nana, for your presence, company, joy and, of course, supervision.': 'شكرًا يا نانا على حضورك ورفقتك وفرحك، وبالطبع على إشرافك.',
+  'Thanks for playing!': 'شكرًا على اللعب!',
 };
