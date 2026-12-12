@@ -149,4 +149,5 @@ path, belted to a free wheel, spins like a flywheel and can replace a chain.
 The lab prints, for each level, whether its solution works (and how fast),
 whether it solves itself, placement problems, and the robustness score.
 In a development build, `?level=<id>&solution` opens a level with its
-solution in place, and `?unlock` unlocks every level.
+solution in place, `?unlock` unlocks every level (and the ending), and
+`?ending` opens the ending, which parades every level's solution.

@@ -38,6 +38,8 @@ export interface PlayOptions {
   onExit(): void;
   /** Go to the next puzzle (shown after solving, if given). */
   onNext?(): void;
+  /** After the last puzzle: watch the ending (shown after solving, if given). */
+  onEnding?(): void;
   /** Called with the player's machine when it solves the puzzle. */
   onSolved?(machine: Attempt): void;
   /** Level editor: edit this level's puzzle parts, texts, bin and goals. */
@@ -357,8 +359,10 @@ export class PlayScreen {
       links: (this.model.scene.links ?? []).filter((l) => !l.fixed),
     });
     const actions = [];
+    const onward = this.options.onNext ?? this.options.onEnding;
     if (this.options.onNext) actions.push({ label: t('Next puzzle ▶'), primary: true, onClick: () => this.options.onNext!() });
-    actions.push({ label: t('Keep tinkering'), primary: !this.options.onNext, onClick: () => {} });
+    else if (this.options.onEnding) actions.push({ label: t('The end ▶'), primary: true, onClick: () => this.options.onEnding!() });
+    actions.push({ label: t('Keep tinkering'), primary: !onward, onClick: () => {} });
     actions.push({ label: t('All puzzles'), onClick: () => this.options.onExit() });
     this.modal({
       title: t('It works!'),

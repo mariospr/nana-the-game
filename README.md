@@ -6,7 +6,8 @@ ropes, gears, motors, fans, balloons or dynamite, press **Start**, and watch.
 
 - 45 puzzles in five chapters, free play, and a **Workshop** to make and
   share your own.
-- Nana, a small beagle, supervises your machines.
+- Nana, a small beagle, supervises your machines, and stars in the
+  ending: a parade of every puzzle, with its own tune and fireworks.
 - Mouse, keyboard, touch and gamepad; desktop and phone; English and Spanish.
 
 It runs in any modern browser, and natively on Linux through a small

@@ -145,7 +145,7 @@ export class LevelsScreen implements Screen {
   private readonly first: HTMLButtonElement | null = null;
   private readonly onKey: (e: KeyboardEvent) => void;
 
-  constructor(actions: { back(): void; open(level: Level): void }, unlockAll = false) {
+  constructor(actions: { back(): void; open(level: Level): void; ending(): void }, unlockAll = false) {
     const progress = loadProgress();
     const solved = new Set(Object.keys(progress.solved));
     const unlocked = unlockedLevels(solved, unlockAll);
@@ -195,7 +195,15 @@ export class LevelsScreen implements Screen {
           h('b', { dir: 'ltr' }, 'N.A.N.A.'),
           h('span', {}, t('Puzzles')),
         ),
-        h('div', { id: 'controls' }, h('span', { id: 'status' }, t('{n} / {total} solved', { n: solved.size, total }))),
+        h(
+          'div',
+          { id: 'controls' },
+          // Every puzzle solved: the ending can be watched again.
+          solved.size >= total || unlockAll
+            ? h('button', { type: 'button', class: 'ending-button', onclick: () => actions.ending() }, t('Watch the ending'))
+            : null,
+          h('span', { id: 'status' }, t('{n} / {total} solved', { n: solved.size, total })),
+        ),
       ),
       h('main', { class: 'level-list' }, ...chapters),
     );

@@ -3,7 +3,7 @@ import { t } from './i18n';
 import { levelText } from './levels/text';
 import '@fontsource/silkscreen/700.css';
 import '@fontsource/vt323/400.css';
-import { playTune, sfx, startMusic, unlockAudio } from './audio/sound';
+import { audioStream, playTune, sfx, startMusic, unlockAudio } from './audio/sound';
 import { tuneFor } from './audio/tunes';
 import { demoScene } from './levels/demo';
 import { showcaseScene } from './levels/showcase';
@@ -18,6 +18,7 @@ import { startGamepadCursor } from './ui/gamepad';
 import { SettingsScreen } from './ui/settings-screen';
 import { onSettings, settings } from './ui/settings';
 import { WorkshopScreen } from './ui/workshop';
+import { EndingScreen } from './ui/ending';
 
 const root = document.getElementById('app')!;
 
@@ -77,7 +78,7 @@ function title(): void {
 }
 
 function levels(): void {
-  show(new LevelsScreen({ back: title, open: play }, unlockAll));
+  show(new LevelsScreen({ back: title, open: play, ending }, unlockAll));
 }
 
 function freePlay(scene = demoScene): void {
@@ -133,14 +134,24 @@ function play(level: Level): void {
       level,
       onExit: levels,
       onNext: next ? () => play(next) : undefined,
+      onEnding: next ? undefined : ending,
     }),
   );
 }
 
-// Development: ?level=<id> opens a level directly; add &solution to load its known solution.
+/** The ending: a parade of every puzzle, starring Nana. */
+function ending(): void {
+  show(new EndingScreen({ back: levels }));
+}
+
+// Development: ?ending opens the ending, ?level=<id> opens a level directly
+// (add &solution to load its known solution).
+if (import.meta.env.DEV) Object.assign(window, { nanaAudio: { audioStream } });
 const devLevel = import.meta.env.DEV && params.get('level');
 const level = devLevel ? findLevel(devLevel) : undefined;
-if (import.meta.env.DEV && params.get('scene') === 'showcase') {
+if (import.meta.env.DEV && params.has('ending')) {
+  ending();
+} else if (import.meta.env.DEV && params.get('scene') === 'showcase') {
   freePlay(showcaseScene);
 } else if (level) {
   if (params.has('solution')) saveAttempt(level.id, { parts: level.solution.parts, links: level.solution.links ?? [] });
