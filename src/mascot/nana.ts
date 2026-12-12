@@ -1,3 +1,4 @@
+import type { Body } from 'planck';
 import type { Simulation } from '../core/sim';
 import { TEXELS } from '../render/textures';
 import { iconFrame, nanaFrame, type Icon, type Pose, type TailPose } from './sprites';
@@ -45,6 +46,12 @@ const TROT = 4.5;
 const HOP = 7;
 const FALL = 30;
 const SLEEPY_AFTER = 30;
+/** Seconds between alarm barks, so a busy machine doesn't make her yap nonstop. */
+const BARK_EVERY = 1.5;
+/** How far ahead, in seconds, she sees trouble coming. */
+const LOOKAHEAD = 0.6;
+/** The board's gravity, to guess where falling things will be. */
+const GRAVITY = 20;
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
@@ -64,6 +71,9 @@ export class Nana {
   private interest: number | null = null;
   private segment: [number, number];
   private segmentAge = Infinity;
+  private lastBark = -Infinity;
+  /** Called when she barks at something dangerous (the play screen plays the sound). */
+  onBark: (() => void) | null = null;
 
   constructor(
     private readonly width: number,
@@ -194,7 +204,7 @@ export class Nana {
     if (this.state === 'sleep' || this.state === 'sit' || this.state === 'sniff') this.go('watch', Infinity);
     if (this.state === 'walk') this.go('watch', Infinity);
 
-    // Watch the busiest thing on the board; hop clear of anything falling on her.
+    // Watch the busiest thing on the board; bark and get clear of anything about to hit her.
     let busiest = 0.5;
     for (let b = w.sim.world.getBodyList(); b; b = b.getNext()) {
       if (!b.isDynamic() || w.sim.isRemoved(b)) continue;
@@ -205,19 +215,92 @@ export class Nana {
         busiest = speed;
         if (Math.abs(pos.x - this.x) > 0.3) this.dir = pos.x > this.x ? 1 : -1;
       }
-      const dx = pos.x - this.x;
-      const dy = pos.y - this.y;
-      if (this.state !== 'dodge' && Math.abs(dx) < 2.2 && dy > 0 && dy < 6 && v.y < -4) {
-        const away = dx > 0 ? -1 : 1;
-        let to = this.x + away * 3.5;
-        if (to < lo || to > hi) to = this.x - away * 3.5;
-        this.target = Math.max(lo, Math.min(hi, to));
-        this.speed = TROT * 1.5;
-        this.vy = HOP;
-        this.go('dodge', 1);
-        this.say('bang', 0.8);
+      if (this.state === 'dodge') continue;
+      const threat = this.threat(b);
+      if (threat) this.dodge(threat, lo, hi);
+    }
+  }
+
+  /**
+   * Is this body about to hit her? Looks a moment ahead along its path
+   * (falling bodies speed up) and checks it against the space she takes up.
+   * Returns where it comes from, or null if she's safe.
+   */
+  private threat(b: Body): { x: number; from: 'above' | 'side' } | null {
+    const v = b.getLinearVelocity();
+    if (Math.hypot(v.x, v.y) < 2.5) return null;
+    // The body's extent, from its fixtures.
+    let x0 = Infinity;
+    let x1 = -Infinity;
+    let y0 = Infinity;
+    for (let f = b.getFixtureList(); f; f = f.getNext()) {
+      if (f.isSensor()) continue;
+      const a = f.getAABB(0);
+      x0 = Math.min(x0, a.lowerBound.x);
+      x1 = Math.max(x1, a.upperBound.x);
+      y0 = Math.min(y0, a.lowerBound.y);
+    }
+    if (x0 > x1) return null;
+    // Too far away to matter, even in the time she looks ahead.
+    if (y0 > this.y + 8 || x1 < this.x - 7 || x0 > this.x + 7) return null;
+    // Airborne things fall; things touching something (rolling, sliding) keep going their way.
+    const fall = airborne(b) ? GRAVITY / 2 : 0;
+    for (let t = 0; t <= LOOKAHEAD; t += 0.1) {
+      const dx = v.x * t;
+      const bottom = Math.max(FLOOR, y0 + v.y * t - fall * t * t);
+      const overlapsX = x0 + dx < this.x + HALF && x1 + dx > this.x - HALF;
+      const overlapsY = bottom < this.y + HEIGHT;
+      if (overlapsX && overlapsY) {
+        const cx = (x0 + x1) / 2;
+        if (this.sheltered(b, Math.max(x0 + dx, this.x - HALF), Math.min(x1 + dx, this.x + HALF), y0)) return null;
+        // Coming down on her, or sweeping in from one side?
+        const from = y0 > this.y + HEIGHT * 0.75 && v.y < 0 ? 'above' : 'side';
+        return { x: cx, from };
       }
     }
+    return null;
+  }
+
+  /** Is there something solid (a shelf, a ramp) between the body and her, across x0..x1? */
+  private sheltered(body: Body, x0: number, x1: number, top: number): boolean {
+    const head = this.y + HEIGHT;
+    if (top <= head) return false;
+    const world = body.getWorld();
+    for (const x of [x0, (x0 + x1) / 2, x1]) {
+      let blocked = false;
+      world.rayCast({ x, y: top }, { x, y: head }, (f, _point, _normal, fraction) => {
+        if (f.isSensor() || f.getBody() === body) return -1; // Look through it.
+        blocked = true;
+        return fraction;
+      });
+      if (!blocked) return false;
+    }
+    return true;
+  }
+
+  /** Bark and get out of the way: run from it, or hop over it if there's no room to run. */
+  private dodge(threat: { x: number; from: 'above' | 'side' }, lo: number, hi: number): void {
+    const away = threat.x > this.x ? -1 : 1;
+    const run = threat.from === 'above' ? 3.5 : 5;
+    let to = this.x + away * run;
+    if (to < lo || to > hi) to = threat.from === 'above' ? this.x - away * run : this.x;
+    this.target = Math.max(lo, Math.min(hi, to));
+    this.speed = TROT * 1.5;
+    this.vy = HOP;
+    this.go('dodge', 1);
+    this.bark();
+  }
+
+  private bark(): void {
+    this.say('alarm', 0.9);
+    if (this.clock - this.lastBark < BARK_EVERY) return;
+    this.lastBark = this.clock;
+    this.onBark?.();
+  }
+
+  /** Whether she has barked at anything yet (for tests). */
+  get barked(): boolean {
+    return this.lastBark > -Infinity;
   }
 
   private arrive(w: NanaWorld): void {
@@ -291,6 +374,13 @@ export class Nana {
     }
     return out;
   }
+}
+
+function airborne(b: Body): boolean {
+  for (let c = b.getContactList(); c; c = c.next) {
+    if (c.contact.isTouching() && !c.contact.getFixtureA().isSensor() && !c.contact.getFixtureB().isSensor()) return false;
+  }
+  return true;
 }
 
 function dist([a, b]: [number, number], x: number): number {

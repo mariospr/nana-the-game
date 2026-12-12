@@ -218,12 +218,13 @@ export function pawPrints(): string {
   return c.toDataURL();
 }
 
-/** Little floating icons: a heart, sleep "z"s, a "!" and a "?". */
+/** Little floating icons: a heart, sleep "z"s, a "!", a "?" and a "!!" when she barks. */
 const ICONS = {
   heart: ['.HH.HH.', 'HHHHHHH', 'HHHHHHH', '.HHHHH.', '..HHH..', '...H...'],
   z: ['KKKK', '..K.', '.K..', 'KKKK'],
   bang: ['Z', 'Z', 'Z', '.', 'Z'],
   what: ['ZZZ', '..Z', '.ZZ', '...', '.Z.'],
+  alarm: ['Z.Z', 'Z.Z', 'Z.Z', '...', 'Z.Z'],
 } as const;
 
 export type Icon = keyof typeof ICONS;

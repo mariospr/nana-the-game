@@ -127,6 +127,15 @@ export const sfx = {
   },
   flip: () => tone('square', 1500, 1500, { decay: 0.015, peak: 0.08 }),
   light: () => tone('sine', 1200, 1800, { decay: 0.15, peak: 0.06 }),
+  /** Nana's alarmed double bark: look out! */
+  bark: () => {
+    const p = 0.94 + Math.random() * 0.12;
+    [0, 0.15].forEach((d, i) => {
+      tone('sawtooth', 720 * p - i * 50, 320 * p, { attack: 0.005, decay: 0.09, peak: 0.16 }, d);
+      tone('square', 360 * p, 170 * p, { attack: 0.005, decay: 0.08, peak: 0.06 }, d);
+      hiss('bandpass', 1400, { attack: 0.005, decay: 0.06, peak: 0.16 }, d);
+    });
+  },
   /** Nana's happy little bark. */
   woof: () => {
     tone('sawtooth', 420, 240, { attack: 0.01, decay: 0.12, peak: 0.12 });

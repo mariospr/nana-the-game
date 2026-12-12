@@ -48,5 +48,68 @@ describe('Nana, the beagle', () => {
     for (let i = 0; i < 30; i++) ball.step();
     live(nana, { sim: ball, running: true }, 1);
     expect(Math.abs(nana.x - x0)).toBeGreaterThan(1);
+    expect(nana.barked).toBe(true);
+  });
+
+  /** A board with a ball rolling along the floor at vx, starting dx from Nana. */
+  function rolling(dx: number, vx: number): { sim: Simulation; nana: Nana; barks: number[] } {
+    const sim = board();
+    const nana = new Nana(40, sim);
+    const barks: number[] = [];
+    nana.onBark = () => barks.push(nana.x);
+    const ball = new Simulation({ width: 40, height: 24, parts: [...frame(), { id: 'b', type: 'ball.rubber', x: nana.x + dx, y: 1.5 }] });
+    for (let b = ball.world.getBodyList(); b; b = b.getNext()) if (b.isDynamic()) b.setLinearVelocity({ x: vx, y: 0 });
+    return { sim: ball, nana, barks };
+  }
+
+  it('barks at a ball rolling straight at her, and gets out of its way', () => {
+    const { sim, nana, barks } = rolling(5, -8);
+    live(nana, { sim, running: true }, 0.5, () => {
+      sim.step();
+      sim.step();
+    });
+    expect(barks.length).toBe(1);
+    expect(nana.mood === 'dodge' || nana.mood === 'watch').toBe(true);
+  });
+
+  it("doesn't bark at a ball rolling away from her", () => {
+    const { sim, nana, barks } = rolling(3, 8);
+    live(nana, { sim, running: true }, 1, () => {
+      sim.step();
+      sim.step();
+    });
+    expect(barks).toHaveLength(0);
+  });
+
+  it("doesn't bark at a box sitting on a shelf above her", () => {
+    const sim = new Simulation({
+      width: 40,
+      height: 24,
+      parts: [...frame(), { id: 's', type: 'wall.brick', x: 20, y: 6, w: 8, h: 1 }, { id: 'c', type: 'crate', x: 20, y: 7.5 }],
+    });
+    const nana = new Nana(40, sim);
+    nana.x = 20;
+    let barks = 0;
+    nana.onBark = () => barks++;
+    live(nana, { sim, running: true }, 2, () => {
+      sim.step();
+      sim.step();
+    });
+    expect(barks).toBe(0);
+  });
+
+  it("doesn't bark nonstop at a busy machine", () => {
+    const sim = board();
+    const nana = new Nana(40, sim);
+    let barks = 0;
+    nana.onBark = () => barks++;
+    const drop = new Simulation({ width: 40, height: 24, parts: [...frame(), { id: 'b', type: 'ball.bowling', x: nana.x, y: 6 }] });
+    for (let i = 0; i < 30; i++) drop.step();
+    // A hail of threats, every frame for a second: she barks, but not every time.
+    for (let i = 0; i < 60; i++) {
+      nana.update(1 / 60, { sim: drop, running: true, pointer: null, idle: 0, still: false });
+    }
+    expect(barks).toBeGreaterThanOrEqual(1);
+    expect(barks).toBeLessThanOrEqual(1);
   });
 });
