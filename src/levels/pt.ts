@@ -80,55 +80,55 @@ export const LEVELS_PT: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Pensa de trás para a frente: o portão de ferro precisa do bloco da ranhura, a ranhura precisa de uma tesoura, uma tesoura de pernas para o ar precisa de algo a subir, e para algo subir é preciso algo pesado a cair.',
   },
   // Chapter 3: Power up
-  'power-lights-on': {
-    title: 'Faça-se luz',
-    goal: 'Acende as duas lâmpadas.',
-    hint: 'Uma tomada de parede tem duas entradas. Arrasta um fio de cada lâmpada para uma delas.',
+  'power-porch-light': {
+    title: 'Luz do alpendre',
+    goal: 'Acende a lâmpada do alpendre.',
+    hint: 'Um interruptor só deixa passar a corrente depois de algo lhe tocar na alavanca. Liga a lâmpada ao interruptor com um fio e depois manda a bola até ele.',
   },
-  'power-flip-it': {
-    title: 'Liga o interruptor',
+  'power-mine-shaft': {
+    title: 'Poço da mina',
+    goal: 'Tira a bola pesada da mina e põe-na na vagoneta.',
+    hint: 'Um tapete rolante leva as coisas enquanto a roda dele gira. Uma correia ligada ao motor que está a zumbir fá-la girar.',
+  },
+  'power-candle-power': {
+    title: 'Energia à vela',
+    goal: 'Mete a bola de ténis no cesto.',
+    hint: 'Queima a corda e o caixote cai em cima do interruptor. O tapete rolante tem de levar a bola para a esquerda.',
+  },
+  'power-gearbox': {
+    title: 'Caixa de velocidades',
     goal: 'Acende a lâmpada.',
-    hint: 'A pilha já alimenta o interruptor. Liga a lâmpada ao interruptor com um fio e depois põe a bola a rolar até à alavanca dele.',
+    hint: 'Engrenagens encaixadas rodam em sentidos opostos, e o tapete rolante tem de levar a bola para a esquerda. Atenção também ao espaço vazio entre as peças de dominó.',
   },
-  'power-belt-drive': {
-    title: 'Transmissão por correia',
-    goal: 'Mete a bola pesada no balde.',
-    hint: 'O motor já está a zumbir. Uma correia passa o movimento dele para o tapete rolante.',
-  },
-  'power-reverse': {
-    title: 'Marcha-atrás',
-    goal: 'Mete a bola pesada no balde da esquerda.',
-    hint: 'Um tapete rolante ligado à corrente anda para a direita. Um motor pode ser virado para rodar ao contrário.',
-  },
-  'power-gear-train': {
-    title: 'Trem de engrenagens',
-    goal: 'Leva o caixote para a direita.',
-    hint: 'As engrenagens que se tocam rodam em sentidos opostos. Conta-as.',
-  },
-  'power-mill': {
-    title: 'Força do moinho',
+  'power-going-up': {
+    title: 'Sempre a subir',
     goal: 'Acende a lâmpada.',
-    hint: 'Um gerador produz eletricidade enquanto a roda dele gira. A roda de pás gira se lhe cair alguma coisa em cima.',
+    hint: 'Deixa cair a bola pesada no balde e o peso sobe, passando pelo interruptor. Ligado à tomada, o tapete rolante anda para o lado errado.',
   },
-  'power-relay': {
-    title: 'Estafeta',
-    goal: 'Mete a bola de ténis no cercado do canto.',
-    hint: 'O interruptor pendurado liga o motor e o motor faz girar a roda de pás. Primeiro, a bola tem de saltar até à saliência.',
+  'power-spin-doctor': {
+    title: 'Dá-lhe à roda',
+    goal: 'Acende a lâmpada e mantém-na acesa.',
+    hint: 'Uma roda de pás a girar pode pôr um gerador a funcionar. O sentido em que a roda gira decide para onde vai a bola a seguir.',
   },
-  'power-dynamo': {
-    title: 'Dínamo',
-    goal: 'Mete a bola pesada no balde.',
-    hint: 'Ligado à corrente, este tapete rolante anda para o lado errado. Transforma o giro da roda de pás em eletricidade, e a eletricidade num motor que rode para o lado certo.',
-  },
-  'power-launch': {
-    title: 'Controlo de lançamento',
+  'power-balloon-post': {
+    title: 'Correio de balão',
     goal: 'Acende a lâmpada.',
-    hint: 'O interruptor está pendurado ao contrário, por isso alguma coisa tem de voar até ele. O balancé pode atirar a bola de ténis se a bola pesada cair na ponta levantada.',
+    hint: 'A parte de baixo de um tapete rolante anda no sentido oposto ao da parte de cima.',
   },
-  'power-grand-tour': {
-    title: 'A grande volta',
-    goal: 'Acende a lâmpada.',
-    hint: 'Segue a eletricidade: roda de pás, gerador, motor, engrenagens, tapete rolante. O tapete tem de levar a bola para a esquerda, e cada engrenagem de uma cadeia roda ao contrário da anterior.',
+  'power-double-feature': {
+    title: 'Sessão dupla',
+    goal: 'Acende as duas lâmpadas com uma só bola.',
+    hint: 'O interruptor está pendurado tão baixo que uma bola pesada lhe roça a alavanca ao passar. Depois disso, a bola ainda tem trabalho para fazer.',
+  },
+  'power-fire-drill': {
+    title: 'Simulacro de incêndio',
+    goal: 'Dá o alarme: acende a lâmpada.',
+    hint: 'A vela pode queimar a corda se o tapete rolante a levar para a direita. Conta as engrenagens: cada uma roda no sentido contrário.',
+  },
+  'power-plant': {
+    title: 'Central elétrica',
+    goal: 'Põe a bola pesada na vagoneta e acende a lâmpada.',
+    hint: 'Aqui não há tomadas: deixa cair o peso na roda de pás e o gerador dela produz a eletricidade. Na caixa de velocidades, cada engrenagem roda no sentido contrário.',
   },
   // Chapter 4: Hot air
   'air-tailwind': {

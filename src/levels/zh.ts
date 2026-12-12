@@ -80,55 +80,55 @@ export const LEVELS_ZH: Record<string, Partial<Record<LevelField, string>>> = {
     hint: '倒着推：铁闸门需要槽里的方块，槽需要剪刀，倒挂的剪刀需要上升的东西，而要有东西上升，就得有重东西落下。',
   },
   // Chapter 3: Power up
-  'power-lights-on': {
-    title: '开灯啦',
-    goal: '点亮两个灯泡。',
-    hint: '插座上有两个插孔。从每个灯泡各拉一根电线到其中一个插孔。',
+  'power-porch-light': {
+    title: '门廊灯',
+    goal: '点亮门廊的灯。',
+    hint: '开关只有在拨杆被撞到之后才会把电传下去。把灯连到开关上，再把球送过去。',
   },
-  'power-flip-it': {
-    title: '拨开关',
+  'power-mine-shaft': {
+    title: '矿井',
+    goal: '把铁球运出矿井，送进矿车。',
+    hint: '传送带的轮子转动时，它就会运送东西。从嗡嗡作响的马达拉一条皮带，就能让轮子转起来。',
+  },
+  'power-candle-power': {
+    title: '烛光动力',
+    goal: '把网球送进篮子。',
+    hint: '烧断绳子，木箱就会掉到开关上。传送带得把球往左运。',
+  },
+  'power-gearbox': {
+    title: '齿轮箱',
     goal: '点亮灯泡。',
-    hint: '电池已经给开关供上电了。用电线把灯泡接到开关上，再让球滚过去撞它的拨杆。',
+    hint: '啮合的齿轮转向相反，而传送带必须把球往左运。也要留意骨牌中间的空缺。',
   },
-  'power-belt-drive': {
-    title: '皮带传动',
-    goal: '把铁球送进水桶。',
-    hint: '马达已经嗡嗡转了。用皮带把它的转动传给传送带。',
+  'power-going-up': {
+    title: '步步高升',
+    goal: '点亮灯。',
+    hint: '把铁球丢进水桶，秤砣就会往上升，经过开关。直接插电的话，传送带会朝错误的方向转。',
   },
-  'power-reverse': {
-    title: '倒车挡',
-    goal: '把铁球送进左边的水桶。',
-    hint: '插上电的传送带往右走。马达可以翻转过来，反着转。',
+  'power-spin-doctor': {
+    title: '转转大师',
+    goal: '点亮灯泡，并让它一直亮着。',
+    hint: '转动的叶轮能带动发电机。叶轮往哪边转，决定了球之后往哪儿去。',
   },
-  'power-gear-train': {
-    title: '齿轮列车',
-    goal: '把木箱送到右边。',
-    hint: '咬合的齿轮转向相反。数一数吧。',
-  },
-  'power-mill': {
-    title: '水车发电',
+  'power-balloon-post': {
+    title: '气球邮差',
     goal: '点亮灯泡。',
-    hint: '发电机的轮子转起来就会发电。有东西落到叶轮上，叶轮就会转。',
+    hint: '传送带下面那一面的运动方向和上面相反。',
   },
-  'power-relay': {
-    title: '接力',
-    goal: '把网球送进角落的小围栏。',
-    hint: '吊着的开关能启动马达，马达能带动叶轮。不过球得先弹上那个台子。',
+  'power-double-feature': {
+    title: '一箭双雕',
+    goal: '用一个球点亮两盏灯。',
+    hint: '开关挂得够低，铁球经过时能擦到它的拨杆。之后，这个球还有活要干。',
   },
-  'power-dynamo': {
-    title: '自己发电',
-    goal: '把铁球送进水桶。',
-    hint: '这条传送带插上电会往反方向走。把叶轮的转动变成电，再用电让一个马达朝正确的方向转。',
+  'power-fire-drill': {
+    title: '消防演习',
+    goal: '拉响警报：点亮灯。',
+    hint: '只要传送带把蜡烛往右运，蜡烛就能烧断绳子。数数齿轮：每一个都和相邻的转向相反。',
   },
-  'power-launch': {
-    title: '发射控制',
-    goal: '点亮灯泡。',
-    hint: '开关是倒挂着的，所以得有东西飞上去撞它。铁球落到跷跷板翘起的一头，就能把网球弹上去。',
-  },
-  'power-grand-tour': {
-    title: '环游一圈',
-    goal: '点亮灯泡。',
-    hint: '跟着电走：叶轮、发电机、马达、齿轮、传送带。传送带得把球往左送，而且一串齿轮里每个都和前一个转向相反。',
+  'power-plant': {
+    title: '发电站',
+    goal: '把铁球送进矿车，并点亮灯。',
+    hint: '这里没有插座：把秤砣丢到叶轮上，它的发电机就会发电。在齿轮箱里，每个齿轮都和相邻的转向相反。',
   },
   // Chapter 4: Hot air
   'air-tailwind': {

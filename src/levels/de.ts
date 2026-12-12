@@ -80,55 +80,55 @@ export const LEVELS_DE: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Denk rückwärts: Das eiserne Tor braucht den Klotz aus dem Schlitz, der Schlitz braucht eine Schere, eine Schere kopfüber braucht etwas Aufsteigendes, und damit etwas aufsteigt, muss etwas Schweres fallen.',
   },
   // Chapter 3: Power up
-  'power-lights-on': {
-    title: 'Es werde Licht',
-    goal: 'Bring beide Glühbirnen zum Leuchten.',
-    hint: 'Eine Steckdose hat zwei Buchsen. Zieh von jeder Glühbirne ein Kabel zu einer davon.',
+  'power-porch-light': {
+    title: 'Verandalicht',
+    goal: 'Bring die Glühbirne an der Veranda zum Leuchten.',
+    hint: 'Ein Schalter gibt den Strom erst weiter, wenn etwas gegen seinen Hebel stößt. Verbinde die Glühbirne per Kabel mit dem Schalter und schick dann den Ball dorthin.',
   },
-  'power-flip-it': {
-    title: 'Schalter umlegen',
+  'power-mine-shaft': {
+    title: 'Glück auf!',
+    goal: 'Hol die schwere Kugel aus dem Bergwerk und in die Lore.',
+    hint: 'Ein Förderband trägt Dinge mit, solange sich sein Rad dreht. Ein Riemen vom brummenden Motor dreht es.',
+  },
+  'power-candle-power': {
+    title: 'Kerzenkraft',
+    goal: 'Bring den Tennisball in den Korb.',
+    hint: 'Brenn das Seil durch, dann fällt die Kiste auf den Schalter. Das Förderband muss den Ball nach links tragen.',
+  },
+  'power-gearbox': {
+    title: 'Getriebe',
     goal: 'Bring die Glühbirne zum Leuchten.',
-    hint: 'Der Schalter bekommt schon Strom von der Batterie. Verbinde die Glühbirne mit dem Schalter und lass dann die Kugel gegen seinen Hebel rollen.',
+    hint: 'Ineinandergreifende Zahnräder drehen sich gegenläufig, und das Förderband muss die Kugel nach links tragen. Achte auch auf die Lücke zwischen den Dominosteinen.',
   },
-  'power-belt-drive': {
-    title: 'Riemenantrieb',
-    goal: 'Bring die schwere Kugel in den Eimer.',
-    hint: 'Der Motor brummt schon. Ein Riemen gibt seine Drehung an das Förderband weiter.',
-  },
-  'power-reverse': {
-    title: 'Rückwärtsgang',
-    goal: 'Bring die schwere Kugel in den linken Eimer.',
-    hint: 'Ein eingestecktes Förderband läuft nach rechts. Einen Motor kann man spiegeln, dann dreht er andersherum.',
-  },
-  'power-gear-train': {
-    title: 'Zahn um Zahn',
-    goal: 'Liefere die Kiste nach rechts.',
-    hint: 'Zahnräder, die sich berühren, drehen sich gegenläufig. Zähl sie.',
-  },
-  'power-mill': {
-    title: 'Mühlenkraft',
+  'power-going-up': {
+    title: 'Aufwärts!',
     goal: 'Bring die Glühbirne zum Leuchten.',
-    hint: 'Ein Generator erzeugt Strom, solange sich sein Rad dreht. Das Schaufelrad dreht sich, wenn etwas darauf fällt.',
+    hint: 'Lass die schwere Kugel in den Eimer fallen, dann fährt das Gewicht am Schalter vorbei nach oben. Eingesteckt läuft das Förderband falsch herum.',
   },
-  'power-relay': {
-    title: 'Staffelstab',
-    goal: 'Bring den Tennisball in das Gehege in der Ecke.',
-    hint: 'Der hängende Schalter startet den Motor, und der Motor dreht das Schaufelrad. Zuerst muss der Ball aber hoch auf den Sims hüpfen.',
+  'power-spin-doctor': {
+    title: 'Dreh- und Angelpunkt',
+    goal: 'Bring die Glühbirne zum Leuchten und lass sie an.',
+    hint: 'Ein drehendes Schaufelrad kann einen Generator antreiben. In welche Richtung sich das Rad dreht, entscheidet, wohin die Kugel danach rollt.',
   },
-  'power-dynamo': {
-    title: 'Dynamo',
-    goal: 'Bring die schwere Kugel in den Eimer.',
-    hint: 'Eingesteckt läuft dieses Förderband falsch herum. Mach aus dem drehenden Schaufelrad Strom und aus dem Strom einen Motor, der richtig herum dreht.',
-  },
-  'power-launch': {
-    title: 'Startrampe',
+  'power-balloon-post': {
+    title: 'Ballonpost',
     goal: 'Bring die Glühbirne zum Leuchten.',
-    hint: 'Der Schalter hängt kopfüber, also muss etwas von unten dagegenfliegen. Die Wippe kann den Tennisball hochwerfen, wenn die schwere Kugel auf ihrem hohen Ende landet.',
+    hint: 'Die Unterseite eines Förderbands läuft andersherum als die Oberseite.',
   },
-  'power-grand-tour': {
-    title: 'Die große Rundreise',
-    goal: 'Bring die Glühbirne zum Leuchten.',
-    hint: 'Folge dem Strom: Schaufelrad, Generator, Motor, Zahnräder, Förderband. Das Förderband muss die Kugel nach links bringen, und jedes Zahnrad in einer Kette dreht andersherum.',
+  'power-double-feature': {
+    title: 'Doppelvorstellung',
+    goal: 'Bring beide Glühbirnen mit einer einzigen Kugel zum Leuchten.',
+    hint: 'Der Schalter hängt so tief, dass eine schwere Kugel im Vorbeirollen seinen Hebel streift. Danach hat die Kugel noch mehr zu tun.',
+  },
+  'power-fire-drill': {
+    title: 'Feueralarm',
+    goal: 'Lös den Alarm aus: Bring die Glühbirne zum Leuchten.',
+    hint: 'Die Kerze kann das Seil durchbrennen, wenn das Förderband sie nach rechts trägt. Zähl die Zahnräder: Jedes dreht sich andersherum.',
+  },
+  'power-plant': {
+    title: 'Kraftwerk',
+    goal: 'Bring die schwere Kugel in die Lore und die Glühbirne zum Leuchten.',
+    hint: 'Hier gibt es keine Steckdosen: Lass das Gewicht auf das Schaufelrad fallen, dann erzeugt sein Generator den Strom. Im Getriebe dreht jedes Zahnrad andersherum.',
   },
   // Chapter 4: Hot air
   'air-tailwind': {

@@ -80,55 +80,55 @@ export const LEVELS_GL: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Pensa cara atrás: a comporta de ferro precisa o bloque da fenda, a fenda precisa tesoiras, unhas tesoiras boca abaixo precisan algo que suba, e para que algo suba ten que caer algo pesado.',
   },
   // Chapter 3: Power up
-  'power-lights-on': {
-    title: 'Fágase a luz',
-    goal: 'Acende as dúas lámpadas.',
-    hint: 'Un enchufe de parede ten dúas tomas. Arrastra un cable desde cada lámpada ata unha delas.',
+  'power-porch-light': {
+    title: 'Luz do alpendre',
+    goal: 'Acende a lámpada do alpendre.',
+    hint: 'Un interruptor só deixa pasar a electricidade cando algo lle bate na panca. Conecta a lámpada ao interruptor cun cable e despois manda a pelota cara a el.',
   },
-  'power-flip-it': {
-    title: 'Dálle ao interruptor',
+  'power-mine-shaft': {
+    title: 'Pozo da mina',
+    goal: 'Saca a bóla pesada da mina e métea na vagoneta.',
+    hint: 'Unha cinta transportadora leva as cousas mentres a súa roda xira. Unha correa desde o motor que zoa faraa xirar.',
+  },
+  'power-candle-power': {
+    title: 'Á luz dunha vela',
+    goal: 'Mete a pelota de tenis na cesta.',
+    hint: 'Queima a corda e a caixa caerá sobre o interruptor. A cinta ten que levar a pelota cara á esquerda.',
+  },
+  'power-gearbox': {
+    title: 'Caixa de cambios',
     goal: 'Acende a lámpada.',
-    hint: 'A pila xa alimenta o interruptor. Conecta a lámpada ao interruptor cun cable e despois fai rodar a pelota ata a súa panca.',
+    hint: 'As engrenaxes encaixadas xiran en sentidos opostos, e a cinta ten que levar a bóla cara á esquerda. Ollo tamén co oco entre as fichas de dominó.',
   },
-  'power-belt-drive': {
-    title: 'Transmisión por correa',
-    goal: 'Mete a bóla pesada no balde.',
-    hint: 'O motor xa está a zoar. Unha correa pásalle o seu xiro á cinta transportadora.',
-  },
-  'power-reverse': {
-    title: 'Marcha atrás',
-    goal: 'Mete a bóla pesada no balde da esquerda.',
-    hint: 'Unha cinta transportadora enchufada avanza cara á dereita. A un motor pódeselle dar a volta para que xire ao revés.',
-  },
-  'power-gear-train': {
-    title: 'Tren de engrenaxes',
-    goal: 'Leva a caixa cara á dereita.',
-    hint: 'As engrenaxes que se tocan xiran en sentidos opostos. Cóntaas.',
-  },
-  'power-mill': {
-    title: 'Forza de muíño',
+  'power-going-up': {
+    title: 'Sube, sube',
     goal: 'Acende a lámpada.',
-    hint: 'Un xerador produce electricidade mentres a súa roda xira. A roda de paletas xirará se algo lle cae enriba.',
+    hint: 'Deixa caer a bóla pesada no balde e a pesa subirá pasando xunto ao interruptor. Enchufada, a cinta vai no sentido equivocado.',
   },
-  'power-relay': {
-    title: 'Relevo',
-    goal: 'Mete a pelota de tenis no curro da esquina.',
-    hint: 'O interruptor colgado arrinca o motor e o motor fai xirar a roda de paletas. Primeiro a pelota ten que botar ata o rebordo.',
+  'power-spin-doctor': {
+    title: 'Dando voltas',
+    goal: 'Acende a lámpada e mantena acesa.',
+    hint: 'Unha roda de paletas que xira pode mover un xerador. O sentido no que xire a roda decide onde vai despois a bóla.',
   },
-  'power-dynamo': {
-    title: 'Dínamo',
-    goal: 'Mete a bóla pesada no balde.',
-    hint: 'Enchufada, esta cinta transportadora vai ao revés. Converte o xiro da roda de paletas en electricidade, e a electricidade nun motor que xire no sentido correcto.',
-  },
-  'power-launch': {
-    title: 'Control de lanzamento',
+  'power-balloon-post': {
+    title: 'Correo en globo',
     goal: 'Acende a lámpada.',
-    hint: 'O interruptor colga boca abaixo, así que algo ten que subir voando ata el. O balancín pode lanzar a pelota de tenis se a bóla pesada cae sobre o seu extremo levantado.',
+    hint: 'A parte de abaixo dunha cinta vai en sentido contrario á de arriba.',
   },
-  'power-grand-tour': {
-    title: 'A gran volta',
-    goal: 'Acende a lámpada.',
-    hint: 'Segue a electricidade: roda de paletas, xerador, motor, engrenaxes, cinta transportadora. A cinta ten que levar a pelota á esquerda, e cada engrenaxe dunha cadea xira ao revés ca anterior.',
+  'power-double-feature': {
+    title: 'Sesión dobre',
+    goal: 'Acende as dúas lámpadas cunha soa bóla.',
+    hint: 'O interruptor colga o bastante baixo para que unha bóla pesada lle roce a panca ao pasar. Despois, á bóla aínda lle queda traballo.',
+  },
+  'power-fire-drill': {
+    title: 'Simulacro de incendio',
+    goal: 'Fai soar a alarma: acende a lámpada.',
+    hint: 'A vela pode queimar a corda se a cinta a leva cara á dereita. Conta as engrenaxes: cada unha xira ao revés ca anterior.',
+  },
+  'power-plant': {
+    title: 'Central eléctrica',
+    goal: 'Mete a bóla pesada na vagoneta e acende a lámpada.',
+    hint: 'Aquí non hai enchufes: deixa caer a pesa sobre a roda de paletas e o seu xerador producirá a electricidade. Na caixa de cambios, cada engrenaxe xira ao revés ca anterior.',
   },
   // Chapter 4: Hot air
   'air-tailwind': {

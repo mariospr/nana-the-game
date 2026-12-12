@@ -80,55 +80,55 @@ export const LEVELS_FR: Record<string, Partial<Record<LevelField, string>>> = {
     hint: "Pars de la fin : la grille de fer a besoin du bloc de la fente, la fente a besoin des ciseaux, des ciseaux à l’envers ont besoin d’un objet qui monte, et pour monter, il faut quelque chose de lourd qui tombe.",
   },
   // Chapter 3: Power up
-  'power-lights-on': {
-    title: "Que la lumière soit",
-    goal: "Allume les deux ampoules.",
-    hint: "Une prise murale a deux prises. Tire un fil de chaque ampoule jusqu’à l’une d’elles.",
+  'power-porch-light': {
+    title: "Lumière sur le perron",
+    goal: "Allume la lampe du perron.",
+    hint: "Un interrupteur ne laisse passer le courant qu’une fois que quelque chose a heurté son levier. Relie la lampe à l’interrupteur avec un fil, puis envoie la balle sur l’interrupteur.",
   },
-  'power-flip-it': {
-    title: "Clic, clac",
+  'power-mine-shaft': {
+    title: "Au fond de la mine",
+    goal: "Sors la boule lourde de la mine et mets-la dans le wagonnet.",
+    hint: "Un tapis roulant transporte les objets tant que sa roue tourne. Une courroie partant du moteur qui ronronne la fera tourner.",
+  },
+  'power-candle-power': {
+    title: "Bougie motrice",
+    goal: "Mets la balle de tennis dans le panier.",
+    hint: "Brûle la corde, et la caisse tombe sur l’interrupteur. Le tapis doit emporter la balle vers la gauche.",
+  },
+  'power-gearbox': {
+    title: "Boîte de vitesses",
     goal: "Allume l’ampoule.",
-    hint: "L’interrupteur est déjà relié à la pile. Branche l’ampoule à l’interrupteur, puis fais rouler la balle contre son levier.",
+    hint: "Des engrenages en prise tournent en sens inverse, et le tapis doit emporter la balle vers la gauche. Attention aussi au trou dans la rangée de dominos.",
   },
-  'power-belt-drive': {
-    title: "Transmission",
-    goal: "Mets la boule lourde dans le seau.",
-    hint: "Le moteur tourne déjà. Une courroie transmet sa rotation au tapis roulant.",
+  'power-going-up': {
+    title: "Ça monte !",
+    goal: "Allume la lampe.",
+    hint: "Fais tomber la boule lourde dans le seau, et le poids monte en passant devant l’interrupteur. Branché, le tapis tourne dans le mauvais sens.",
   },
-  'power-reverse': {
-    title: "Marche arrière",
-    goal: "Mets la boule lourde dans le seau de gauche.",
-    hint: "Un tapis roulant branché avance vers la droite. On peut retourner un moteur pour qu’il tourne dans l’autre sens.",
+  'power-spin-doctor': {
+    title: "Ça tourne rond",
+    goal: "Allume l’ampoule et garde-la allumée.",
+    hint: "Une roue à aubes qui tourne peut faire tourner un générateur. Le sens dans lequel tourne la roue décide où va la balle ensuite.",
   },
-  'power-gear-train': {
-    title: "Train d’engrenages",
-    goal: "Livre la caisse à droite.",
-    hint: "Deux engrenages qui se touchent tournent en sens inverse. Compte-les.",
-  },
-  'power-mill': {
-    title: "Au moulin",
+  'power-balloon-post': {
+    title: "Courrier en ballon",
     goal: "Allume l’ampoule.",
-    hint: "Un générateur produit du courant tant que sa roue tourne. La roue à aubes tournera si quelque chose tombe dessus.",
+    hint: "Le dessous d’un tapis roulant défile dans le sens inverse du dessus.",
   },
-  'power-relay': {
-    title: "Relais",
-    goal: "Mets la balle de tennis dans l’enclos du coin.",
-    hint: "L’interrupteur suspendu démarre le moteur, et le moteur fait tourner la roue à aubes. D’abord, la balle doit rebondir jusqu’au rebord.",
+  'power-double-feature': {
+    title: "Deux pour le prix d’une",
+    goal: "Allume les deux lampes avec une seule balle.",
+    hint: "L’interrupteur pend assez bas pour qu’une boule lourde frôle son levier en passant. Ensuite, la boule a encore du travail.",
   },
-  'power-dynamo': {
-    title: "Dynamo",
-    goal: "Mets la boule lourde dans le seau.",
-    hint: "Branché, ce tapis roulant avance dans le mauvais sens. Transforme la rotation de la roue à aubes en courant, et le courant en un moteur qui tourne dans le bon sens.",
+  'power-fire-drill': {
+    title: "Alerte au feu",
+    goal: "Donne l’alerte : allume la lampe.",
+    hint: "La bougie peut brûler la corde si le tapis l’emporte vers la droite. Compte les engrenages : chacun tourne dans l’autre sens.",
   },
-  'power-launch': {
-    title: "Décollage",
-    goal: "Allume l’ampoule.",
-    hint: "L’interrupteur est à l’envers : il faut que quelque chose monte le toucher. La bascule peut lancer la balle de tennis si la boule lourde tombe sur son bout levé.",
-  },
-  'power-grand-tour': {
-    title: "Le grand tour",
-    goal: "Allume l’ampoule.",
-    hint: "Suis le courant : roue à aubes, générateur, moteur, engrenages, tapis roulant. Le tapis doit emmener la balle à gauche, et chaque engrenage d’une chaîne tourne dans l’autre sens.",
+  'power-plant': {
+    title: "Centrale électrique",
+    goal: "Mets la boule lourde dans le wagonnet et allume la lampe.",
+    hint: "Pas de prise ici : fais tomber le poids sur la roue à aubes, et son générateur produit le courant. Dans la boîte de vitesses, chaque engrenage tourne dans l’autre sens.",
   },
   // Chapter 4: Hot air
   'air-tailwind': {

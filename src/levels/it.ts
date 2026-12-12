@@ -80,55 +80,55 @@ export const LEVELS_IT: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Parti dalla fine: il cancello di ferro ha bisogno del blocco nella fessura, la fessura ha bisogno delle forbici, le forbici a testa in giù hanno bisogno di qualcosa che sale, e per salire serve qualcosa di pesante che cade.',
   },
   // Chapter 3: Power up
-  'power-lights-on': {
-    title: 'Sia la luce',
-    goal: 'Accendi tutte e due le lampadine.',
-    hint: 'Una presa a muro ha due attacchi. Trascina un cavo da ogni lampadina a uno dei due.',
+  'power-porch-light': {
+    title: 'Luce in veranda',
+    goal: 'Accendi la lampada della veranda.',
+    hint: "Un interruttore fa passare la corrente solo dopo che qualcosa ha urtato la sua levetta. Collega la lampada all'interruttore con un cavo, poi manda la palla contro l'interruttore.",
   },
-  'power-flip-it': {
-    title: "Clic sull'interruttore",
+  'power-mine-shaft': {
+    title: 'In fondo alla miniera',
+    goal: 'Porta la palla pesante fuori dalla miniera e dentro il carrello.',
+    hint: 'Un nastro trasportatore porta avanti le cose finché la sua ruota gira. Una cinghia dal motore che ronza la farà girare.',
+  },
+  'power-candle-power': {
+    title: 'Energia a candela',
+    goal: 'Fai finire la pallina da tennis nel cestino.',
+    hint: "Brucia la corda e la cassa cade sull'interruttore. Il nastro deve portare la pallina verso sinistra.",
+  },
+  'power-gearbox': {
+    title: 'Cambio',
     goal: 'Accendi la lampadina.',
-    hint: "La pila alimenta già l'interruttore. Collega la lampadina all'interruttore con un cavo, poi fai rotolare la palla contro la sua levetta.",
+    hint: 'Gli ingranaggi che si incastrano girano in versi opposti, e il nastro deve portare la palla verso sinistra. Occhio anche al buco nella fila del domino.',
   },
-  'power-belt-drive': {
-    title: 'Trasmissione a cinghia',
-    goal: 'Fai finire la palla pesante nel secchio.',
-    hint: 'Il motore sta già ronzando. Una cinghia passa la sua rotazione al nastro trasportatore.',
+  'power-going-up': {
+    title: 'Si sale!',
+    goal: 'Accendi la lampada.',
+    hint: "Fai cadere la palla pesante nel secchio e il peso sale passando accanto all'interruttore. Collegato alla corrente, il nastro gira nel verso sbagliato.",
   },
-  'power-reverse': {
-    title: 'Retromarcia',
-    goal: 'Fai finire la palla pesante nel secchio a sinistra.',
-    hint: 'Un nastro trasportatore collegato alla corrente va verso destra. Un motore si può capovolgere per farlo girare al contrario.',
+  'power-spin-doctor': {
+    title: 'Gira che ti rigira',
+    goal: 'Accendi la lampadina e tienila accesa.',
+    hint: 'Una ruota a pale che gira può far girare un generatore. Il verso in cui gira la ruota decide dove va la palla dopo.',
   },
-  'power-gear-train': {
-    title: 'Treno di ingranaggi',
-    goal: 'Porta la cassa a destra.',
-    hint: 'Gli ingranaggi che si toccano girano in versi opposti. Contali.',
-  },
-  'power-mill': {
-    title: 'Forza del mulino',
+  'power-balloon-post': {
+    title: 'Posta in palloncino',
     goal: 'Accendi la lampadina.',
-    hint: 'Un generatore produce corrente mentre la sua ruota gira. La ruota a pale girerà se qualcosa le cade sopra.',
+    hint: 'La parte di sotto di un nastro trasportatore scorre nel verso opposto a quella di sopra.',
   },
-  'power-relay': {
-    title: 'Staffetta',
-    goal: "Porta la pallina da tennis nel recinto nell'angolo.",
-    hint: "L'interruttore appeso avvia il motore e il motore fa girare la ruota a pale. Prima però la pallina deve rimbalzare fino alla sporgenza.",
+  'power-double-feature': {
+    title: 'Due piccioni con una fava',
+    goal: 'Accendi tutte e due le lampade con una palla sola.',
+    hint: "L'interruttore pende abbastanza in basso perché una palla pesante ne sfiori la levetta passando. Dopo, la palla ha ancora del lavoro da fare.",
   },
-  'power-dynamo': {
-    title: 'Dinamo',
-    goal: 'Fai finire la palla pesante nel secchio.',
-    hint: 'Collegato alla corrente, questo nastro trasportatore va nel verso sbagliato. Trasforma la rotazione della ruota a pale in corrente, e la corrente in un motore che gira nel verso giusto.',
+  'power-fire-drill': {
+    title: 'Esercitazione antincendio',
+    goal: "Dai l'allarme: accendi la lampada.",
+    hint: 'La candela può bruciare la corda se il nastro la porta verso destra. Conta gli ingranaggi: ognuno gira nel verso opposto.',
   },
-  'power-launch': {
-    title: 'Centro di lancio',
-    goal: 'Accendi la lampadina.',
-    hint: "L'interruttore è appeso a testa in giù, quindi qualcosa deve volarci contro. L'altalena può lanciare la pallina da tennis se la palla pesante atterra sul suo lato alzato.",
-  },
-  'power-grand-tour': {
-    title: 'Il giro completo',
-    goal: 'Accendi la lampadina.',
-    hint: 'Segui la corrente: ruota a pale, generatore, motore, ingranaggi, nastro trasportatore. Il nastro deve portare la palla a sinistra, e ogni ingranaggio di una catena gira al contrario del precedente.',
+  'power-plant': {
+    title: 'Centrale elettrica',
+    goal: 'Porta la palla pesante nel carrello e accendi la lampada.',
+    hint: 'Qui non ci sono prese: fai cadere il peso sulla ruota a pale e il suo generatore produce la corrente. Nel cambio ogni ingranaggio gira nel verso opposto.',
   },
   // Chapter 4: Hot air
   'air-tailwind': {

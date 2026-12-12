@@ -80,55 +80,55 @@ export const LEVELS_ES: Record<string, Partial<Record<LevelField, string>>> = {
     hint: 'Piensa hacia atrás: la compuerta de hierro necesita el bloque de la ranura, la ranura necesita tijeras, unas tijeras boca abajo necesitan algo que suba, y para que algo suba tiene que caer algo pesado.',
   },
   // Chapter 3: Power up
-  'power-lights-on': {
-    title: 'Que se haga la luz',
-    goal: 'Enciende las dos bombillas.',
-    hint: 'Un enchufe de pared tiene dos tomas. Arrastra un cable desde cada bombilla hasta una de ellas.',
+  'power-porch-light': {
+    title: 'Luz del porche',
+    goal: 'Enciende la lámpara del porche.',
+    hint: 'Un interruptor solo deja pasar la electricidad cuando algo golpea su palanca. Conecta la lámpara al interruptor con un cable y luego manda la pelota hacia él.',
   },
-  'power-flip-it': {
-    title: 'Dale al interruptor',
+  'power-mine-shaft': {
+    title: 'Pozo de mina',
+    goal: 'Saca la bola pesada de la mina y métela en la vagoneta.',
+    hint: 'Una cinta transportadora lleva las cosas mientras su rueda gira. Una correa desde el motor que zumba la hará girar.',
+  },
+  'power-candle-power': {
+    title: 'A la luz de una vela',
+    goal: 'Mete la pelota de tenis en la cesta.',
+    hint: 'Quema la cuerda y la caja caerá sobre el interruptor. La cinta tiene que llevar la pelota hacia la izquierda.',
+  },
+  'power-gearbox': {
+    title: 'Caja de cambios',
     goal: 'Enciende la bombilla.',
-    hint: 'La pila ya alimenta el interruptor. Conecta la bombilla al interruptor con un cable y luego haz rodar la pelota hasta su palanca.',
+    hint: 'Los engranajes que encajan giran en sentidos opuestos, y la cinta tiene que llevar la bola hacia la izquierda. Ojo también con el hueco entre las fichas de dominó.',
   },
-  'power-belt-drive': {
-    title: 'Transmisión por correa',
-    goal: 'Mete la bola pesada en el cubo.',
-    hint: 'El motor ya está zumbando. Una correa le pasa su giro a la cinta transportadora.',
+  'power-going-up': {
+    title: 'Sube, sube',
+    goal: 'Enciende la lámpara.',
+    hint: 'Deja caer la bola pesada en el cubo y la pesa subirá pasando junto al interruptor. Enchufada, la cinta va en el sentido equivocado.',
   },
-  'power-reverse': {
-    title: 'Marcha atrás',
-    goal: 'Mete la bola pesada en el cubo de la izquierda.',
-    hint: 'Una cinta transportadora enchufada avanza hacia la derecha. Un motor se puede voltear para que gire al revés.',
+  'power-spin-doctor': {
+    title: 'Dando vueltas',
+    goal: 'Enciende la bombilla y mantenla encendida.',
+    hint: 'Una rueda de paletas que gira puede mover un generador. El sentido en que gire la rueda decide adónde va luego la bola.',
   },
-  'power-gear-train': {
-    title: 'Tren de engranajes',
-    goal: 'Lleva la caja hacia la derecha.',
-    hint: 'Los engranajes que se tocan giran en sentidos opuestos. Cuéntalos.',
-  },
-  'power-mill': {
-    title: 'Fuerza de molino',
+  'power-balloon-post': {
+    title: 'Correo en globo',
     goal: 'Enciende la bombilla.',
-    hint: 'Un generador produce electricidad mientras su rueda gira. La rueda de paletas girará si algo le cae encima.',
+    hint: 'La parte de abajo de una cinta va en sentido contrario a la de arriba.',
   },
-  'power-relay': {
-    title: 'Relevo',
-    goal: 'Mete la pelota de tenis en el corral de la esquina.',
-    hint: 'El interruptor colgante arranca el motor y el motor hace girar la rueda de paletas. Primero la pelota tiene que botar hasta la repisa.',
+  'power-double-feature': {
+    title: 'Sesión doble',
+    goal: 'Enciende las dos lámparas con una sola bola.',
+    hint: 'El interruptor cuelga lo bastante bajo como para que una bola pesada roce su palanca al pasar. Después, a la bola aún le queda trabajo.',
   },
-  'power-dynamo': {
-    title: 'Dinamo',
-    goal: 'Mete la bola pesada en el cubo.',
-    hint: 'Enchufada, esta cinta transportadora va en sentido contrario. Convierte el giro de la rueda de paletas en electricidad, y la electricidad en un motor que gire en el sentido correcto.',
+  'power-fire-drill': {
+    title: 'Simulacro de incendio',
+    goal: 'Haz sonar la alarma: enciende la lámpara.',
+    hint: 'La vela puede quemar la cuerda si la cinta la lleva hacia la derecha. Cuenta los engranajes: cada uno gira al revés que el anterior.',
   },
-  'power-launch': {
-    title: 'Control de lanzamiento',
-    goal: 'Enciende la bombilla.',
-    hint: 'El interruptor cuelga boca abajo, así que algo tiene que subir volando hasta él. El balancín puede lanzar la pelota de tenis si la bola pesada cae sobre su extremo levantado.',
-  },
-  'power-grand-tour': {
-    title: 'La gran vuelta',
-    goal: 'Enciende la bombilla.',
-    hint: 'Sigue la electricidad: rueda de paletas, generador, motor, engranajes, cinta transportadora. La cinta tiene que llevar la pelota a la izquierda, y cada engranaje de una cadena gira al revés que el anterior.',
+  'power-plant': {
+    title: 'Central eléctrica',
+    goal: 'Mete la bola pesada en la vagoneta y enciende la lámpara.',
+    hint: 'Aquí no hay enchufes: deja caer la pesa sobre la rueda de paletas y su generador producirá la electricidad. En la caja de cambios, cada engranaje gira al revés que el anterior.',
   },
   // Chapter 4: Hot air
   'air-tailwind': {
