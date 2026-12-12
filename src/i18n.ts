@@ -1,4 +1,5 @@
 import { ES } from './locales/es';
+import { FR } from './locales/fr';
 import { GL } from './locales/gl';
 import { settings, type Lang } from './ui/settings';
 
@@ -8,6 +9,7 @@ import { settings, type Lang } from './ui/settings';
 const DICTS: Record<Exclude<Lang, 'en'>, Record<string, string>> = {
   es: ES,
   gl: GL,
+  fr: FR,
 };
 
 export function t(en: string, vars: Record<string, string | number> = {}): string {
