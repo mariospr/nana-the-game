@@ -5,9 +5,10 @@ import { DE } from '../src/locales/de';
 import { ES } from '../src/locales/es';
 import { FR } from '../src/locales/fr';
 import { GL } from '../src/locales/gl';
+import { IT } from '../src/locales/it';
 
 // Spanish was the first translation: every language has the same texts.
-const UI = { es: ES, gl: GL, fr: FR, de: DE };
+const UI = { es: ES, gl: GL, fr: FR, de: DE, it: IT };
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 

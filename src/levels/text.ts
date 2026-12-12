@@ -3,6 +3,7 @@ import { LEVELS_DE } from './de';
 import { LEVELS_ES } from './es';
 import { LEVELS_FR } from './fr';
 import { LEVELS_GL } from './gl';
+import { LEVELS_IT } from './it';
 import type { Level } from './types';
 
 export type LevelField = 'title' | 'goal' | 'hint';
@@ -13,6 +14,7 @@ export const LEVEL_TEXTS: Record<Exclude<Lang, 'en'>, Record<string, Partial<Rec
   gl: LEVELS_GL,
   fr: LEVELS_FR,
   de: LEVELS_DE,
+  it: LEVELS_IT,
 };
 
 /** A level's title, goal or hint in the current language (English if untranslated). */
