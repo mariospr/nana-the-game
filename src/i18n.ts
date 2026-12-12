@@ -4,6 +4,7 @@ import { ES } from './locales/es';
 import { FA } from './locales/fa';
 import { FR } from './locales/fr';
 import { GL } from './locales/gl';
+import { HE } from './locales/he';
 import { IT } from './locales/it';
 import { JA } from './locales/ja';
 import { KO } from './locales/ko';
@@ -26,6 +27,7 @@ const DICTS: Record<Exclude<Lang, 'en'>, Record<string, string>> = {
   ko: KO,
   fa: FA,
   ar: AR,
+  he: HE,
 };
 
 export function t(en: string, vars: Record<string, string | number> = {}): string {

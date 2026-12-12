@@ -4,7 +4,8 @@
 The game's pixel fonts (Silkscreen, VT323) only have Latin letters, so other
 scripts use clean fonts:
 - Chinese, Japanese and Korean: Noto Sans CJK, in its variant for each language;
-- Persian and Arabic: Vazirmatn.
+- Persian and Arabic: Vazirmatn;
+- Hebrew: Noto Sans Hebrew.
 All are under the SIL Open Font License, with no Reserved Font Names, so
 they may be cut down and bundled; their licences travel with them.
 
@@ -45,6 +46,10 @@ SOURCES = {
         'https://github.com/rastikerdar/vazirmatn/releases/download/v33.003/vazirmatn-v33.003.zip',
         '0a9afd41967e6f57096a56a181a23f81a2b999b62f1f2a4e4b26736580854fdb',
     ),
+    'noto-hebrew': (
+        'https://github.com/notofonts/hebrew/releases/download/NotoSansHebrew-v3.001/NotoSansHebrew-v3.001.zip',
+        'df0a71814b4e63644cf40fcc4529111b61266b7a2dafbe95068b29a7520cc3cb',
+    ),
 }
 
 # Each font to make: (file name, source, font file in the archive or None,
@@ -58,6 +63,8 @@ FONTS = [
     ('nana-cjk-ko-700', 'noto-kr-700', None, ['ko']),
     ('nana-arabic-400', 'vazirmatn', 'fonts/ttf/Vazirmatn-Regular.ttf', ['fa', 'ar']),
     ('nana-arabic-700', 'vazirmatn', 'fonts/ttf/Vazirmatn-Bold.ttf', ['fa', 'ar']),
+    ('nana-hebrew-400', 'noto-hebrew', 'NotoSansHebrew/unhinted/ttf/NotoSansHebrew-Regular.ttf', ['he']),
+    ('nana-hebrew-700', 'noto-hebrew', 'NotoSansHebrew/unhinted/ttf/NotoSansHebrew-Bold.ttf', ['he']),
 ]
 
 # The licences to ship: (source, file in the archive or None, name in src/fonts,
@@ -65,10 +72,11 @@ FONTS = [
 LICENCES = [
     ('noto-cjk-licence', None, 'LICENSE-noto-sans-cjk.txt', 'Noto Sans CJK: © 2014-2021 Adobe (http://www.adobe.com/).\n\n'),
     ('vazirmatn', 'OFL.txt', 'LICENSE-vazirmatn.txt', ''),
+    ('noto-hebrew', 'OFL.txt', 'LICENSE-noto-sans-hebrew.txt', ''),
 ]
 
 # Each language's own name, shown in the language picker whatever the game's language.
-NAMES = {'zh': '中文', 'ja': '日本語', 'ko': '한국어', 'fa': 'فارسی', 'ar': 'العربية'}
+NAMES = {'zh': '中文', 'ja': '日本語', 'ko': '한국어', 'fa': 'فارسی', 'ar': 'العربية', 'he': 'עברית'}
 
 
 def foreign(ch):

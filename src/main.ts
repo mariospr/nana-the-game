@@ -21,11 +21,11 @@ import { WorkshopScreen } from './ui/workshop';
 const root = document.getElementById('app')!;
 
 // The page speaks the game's language (for screen readers and hyphenation),
-// right to left for Persian and Arabic.
+// right to left for Persian, Arabic and Hebrew.
 const setLang = () => {
   const { lang } = settings();
   document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'fa' || lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = lang === 'fa' || lang === 'ar' || lang === 'he' ? 'rtl' : 'ltr';
 };
 setLang();
 onSettings(setLang);
