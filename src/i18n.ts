@@ -1,3 +1,4 @@
+import { AR } from './locales/ar';
 import { DE } from './locales/de';
 import { ES } from './locales/es';
 import { FA } from './locales/fa';
@@ -24,6 +25,7 @@ const DICTS: Record<Exclude<Lang, 'en'>, Record<string, string>> = {
   ja: JA,
   ko: KO,
   fa: FA,
+  ar: AR,
 };
 
 export function t(en: string, vars: Record<string, string | number> = {}): string {

@@ -4,7 +4,7 @@
 The game's pixel fonts (Silkscreen, VT323) only have Latin letters, so other
 scripts use clean fonts:
 - Chinese, Japanese and Korean: Noto Sans CJK, in its variant for each language;
-- Persian: Vazirmatn.
+- Persian and Arabic: Vazirmatn.
 All are under the SIL Open Font License, with no Reserved Font Names, so
 they may be cut down and bundled; their licences travel with them.
 
@@ -56,8 +56,8 @@ FONTS = [
     ('nana-cjk-ja-700', 'noto-jp-700', None, ['ja']),
     ('nana-cjk-ko-400', 'noto-kr-400', None, ['ko']),
     ('nana-cjk-ko-700', 'noto-kr-700', None, ['ko']),
-    ('nana-arabic-400', 'vazirmatn', 'fonts/ttf/Vazirmatn-Regular.ttf', ['fa']),
-    ('nana-arabic-700', 'vazirmatn', 'fonts/ttf/Vazirmatn-Bold.ttf', ['fa']),
+    ('nana-arabic-400', 'vazirmatn', 'fonts/ttf/Vazirmatn-Regular.ttf', ['fa', 'ar']),
+    ('nana-arabic-700', 'vazirmatn', 'fonts/ttf/Vazirmatn-Bold.ttf', ['fa', 'ar']),
 ]
 
 # The licences to ship: (source, file in the archive or None, name in src/fonts,
@@ -68,7 +68,7 @@ LICENCES = [
 ]
 
 # Each language's own name, shown in the language picker whatever the game's language.
-NAMES = {'zh': '中文', 'ja': '日本語', 'ko': '한국어', 'fa': 'فارسی'}
+NAMES = {'zh': '中文', 'ja': '日本語', 'ko': '한국어', 'fa': 'فارسی', 'ar': 'العربية'}
 
 
 def foreign(ch):
