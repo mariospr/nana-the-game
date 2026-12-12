@@ -3,6 +3,7 @@ import { ES } from './locales/es';
 import { FR } from './locales/fr';
 import { GL } from './locales/gl';
 import { IT } from './locales/it';
+import { JA } from './locales/ja';
 import { PT } from './locales/pt';
 import { ZH } from './locales/zh';
 import { settings, type Lang } from './ui/settings';
@@ -18,6 +19,7 @@ const DICTS: Record<Exclude<Lang, 'en'>, Record<string, string>> = {
   it: IT,
   pt: PT,
   zh: ZH,
+  ja: JA,
 };
 
 export function t(en: string, vars: Record<string, string | number> = {}): string {

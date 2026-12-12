@@ -3,7 +3,7 @@
 
 The game's pixel fonts (Silkscreen, VT323) only have Latin letters, so other
 scripts use clean fonts:
-- Chinese: Noto Sans CJK.
+- Chinese and Japanese: Noto Sans CJK, in its variant for each language.
 All are under the SIL Open Font License, with no Reserved Font Names, so
 they may be cut down and bundled; their licences travel with them.
 
@@ -35,6 +35,8 @@ NOTO_CJK = 'https://github.com/notofonts/noto-cjk/raw/Sans2.004'
 SOURCES = {
     'noto-sc-400': (f'{NOTO_CJK}/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf', 'faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9'),
     'noto-sc-700': (f'{NOTO_CJK}/Sans/SubsetOTF/SC/NotoSansSC-Bold.otf', 'c6cb5a93abaa9edc8ee7463b7ebb7f42d618d40e6ed2f7a5371c97b0b64767c0'),
+    'noto-jp-400': (f'{NOTO_CJK}/Sans/SubsetOTF/JP/NotoSansJP-Regular.otf', 'dff723ba59d57d136764a04b9b2d03205544f7cd785a711442d6d2d085ac5073'),
+    'noto-jp-700': (f'{NOTO_CJK}/Sans/SubsetOTF/JP/NotoSansJP-Bold.otf', '1b0edfb500b73a4fa8a4fcaae1bbbd403994e08e73e3e0da37e70d3853f42c5f'),
     'noto-cjk-licence': (f'{NOTO_CJK}/LICENSE', '6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2'),
 }
 
@@ -43,6 +45,8 @@ SOURCES = {
 FONTS = [
     ('nana-cjk-zh-400', 'noto-sc-400', None, ['zh']),
     ('nana-cjk-zh-700', 'noto-sc-700', None, ['zh']),
+    ('nana-cjk-ja-400', 'noto-jp-400', None, ['ja']),
+    ('nana-cjk-ja-700', 'noto-jp-700', None, ['ja']),
 ]
 
 # The licences to ship: (source, file in the archive or None, name in src/fonts,
@@ -52,7 +56,7 @@ LICENCES = [
 ]
 
 # Each language's own name, shown in the language picker whatever the game's language.
-NAMES = {'zh': '中文'}
+NAMES = {'zh': '中文', 'ja': '日本語'}
 
 
 def foreign(ch):

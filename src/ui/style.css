@@ -5,9 +5,11 @@
  */
 @font-face { font-family: 'Nana CJK zh'; src: url('../fonts/nana-cjk-zh-400.woff2') format('woff2'); font-weight: 400; unicode-range: U+2E80-FFFF; font-display: swap; }
 @font-face { font-family: 'Nana CJK zh'; src: url('../fonts/nana-cjk-zh-700.woff2') format('woff2'); font-weight: 700; unicode-range: U+2E80-FFFF; font-display: swap; }
+@font-face { font-family: 'Nana CJK ja'; src: url('../fonts/nana-cjk-ja-400.woff2') format('woff2'); font-weight: 400; unicode-range: U+2E80-FFFF; font-display: swap; }
+@font-face { font-family: 'Nana CJK ja'; src: url('../fonts/nana-cjk-ja-700.woff2') format('woff2'); font-weight: 700; unicode-range: U+2E80-FFFF; font-display: swap; }
 
 :root {
-  --intl: 'Nana CJK zh';
+  --intl: 'Nana CJK zh', 'Nana CJK ja';
   --ink: #1a1c2c;
   --panel: #333c57;
   --panel-hi: #566c86;
@@ -20,6 +22,7 @@
   --bevel: inset -4px -4px 0 rgba(0, 0, 0, 0.35), inset 4px 4px 0 rgba(255, 255, 255, 0.25);
 }
 
+:root:lang(ja) { --intl: 'Nana CJK ja', 'Nana CJK zh'; }
 
 * { box-sizing: border-box; }
 
