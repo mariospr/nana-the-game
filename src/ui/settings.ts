@@ -9,6 +9,7 @@ export const LANGS = [
   ['de', 'Deutsch'],
   ['it', 'Italiano'],
   ['pt', 'Português'],
+  ['pl', 'Polski'],
   ['zh', '中文'],
   ['ja', '日本語'],
   ['ko', '한국어'],

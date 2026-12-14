@@ -13,11 +13,12 @@ import { HE } from '../src/locales/he';
 import { IT } from '../src/locales/it';
 import { JA } from '../src/locales/ja';
 import { KO } from '../src/locales/ko';
+import { PL } from '../src/locales/pl';
 import { PT } from '../src/locales/pt';
 import { ZH } from '../src/locales/zh';
 
 // Spanish was the first translation: every language has the same texts.
-const UI = { es: ES, gl: GL, fr: FR, de: DE, it: IT, pt: PT, zh: ZH, ja: JA, ko: KO, fa: FA, ar: AR, he: HE };
+const UI = { es: ES, gl: GL, fr: FR, de: DE, it: IT, pt: PT, pl: PL, zh: ZH, ja: JA, ko: KO, fa: FA, ar: AR, he: HE };
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
@@ -42,7 +43,7 @@ describe.each(Object.entries(UI))('%s', (lang, dict) => {
   });
 });
 
-const LATIN = { es: ES, gl: GL, fr: FR, de: DE, it: IT, pt: PT };
+const LATIN = { es: ES, gl: GL, fr: FR, de: DE, it: IT, pt: PT, pl: PL };
 
 /** Every text of a Latin-script language, interface and puzzles. */
 const latinTexts = (lang: string, dict: Record<string, string>) =>

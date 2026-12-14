@@ -9,6 +9,7 @@ import { LEVELS_HE } from './he';
 import { LEVELS_IT } from './it';
 import { LEVELS_JA } from './ja';
 import { LEVELS_KO } from './ko';
+import { LEVELS_PL } from './pl';
 import { LEVELS_PT } from './pt';
 import { LEVELS_ZH } from './zh';
 import type { Level } from './types';
@@ -23,6 +24,7 @@ export const LEVEL_TEXTS: Record<Exclude<Lang, 'en'>, Record<string, Partial<Rec
   de: LEVELS_DE,
   it: LEVELS_IT,
   pt: LEVELS_PT,
+  pl: LEVELS_PL,
   zh: LEVELS_ZH,
   ja: LEVELS_JA,
   ko: LEVELS_KO,

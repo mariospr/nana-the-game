@@ -8,9 +8,9 @@ ropes, gears, motors, fans, balloons or dynamite, press **Start**, and watch.
   share your own.
 - Nana, a small beagle, supervises your machines, and stars in the
   ending: a parade of every puzzle, with its own tune and fireworks.
-- Mouse, keyboard, touch and gamepad; desktop and phone; in 13 languages:
-  English, Spanish, Galician, French, German, Italian, Portuguese, Chinese,
-  Japanese, Korean, Persian, Arabic and Hebrew.
+- Mouse, keyboard, touch and gamepad; desktop and phone; in 14 languages:
+  English, Spanish, Galician, French, German, Italian, Portuguese, Polish,
+  Chinese, Japanese, Korean, Persian, Arabic and Hebrew.
 
 It runs in any modern browser, and natively on Linux through a small
 launcher built on WPE WebKit.

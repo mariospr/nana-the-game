@@ -8,6 +8,7 @@ import { HE } from './locales/he';
 import { IT } from './locales/it';
 import { JA } from './locales/ja';
 import { KO } from './locales/ko';
+import { PL } from './locales/pl';
 import { PT } from './locales/pt';
 import { ZH } from './locales/zh';
 import { settings, type Lang } from './ui/settings';
@@ -22,6 +23,7 @@ const DICTS: Record<Exclude<Lang, 'en'>, Record<string, string>> = {
   de: DE,
   it: IT,
   pt: PT,
+  pl: PL,
   zh: ZH,
   ja: JA,
   ko: KO,
