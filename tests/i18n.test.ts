@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FONT_CHARS } from '../src/fonts/font-chars';
+import { PIXEL_LETTERS } from '../src/fonts/pixel-letters';
 import { allLevels } from '../src/levels/index';
 import { LEVEL_TEXTS } from '../src/levels/text';
 import { AR } from '../src/locales/ar';
@@ -41,6 +42,12 @@ describe.each(Object.entries(UI))('%s', (lang, dict) => {
   });
 });
 
+const LATIN = { es: ES, gl: GL, fr: FR, de: DE, it: IT, pt: PT };
+
+/** Every text of a Latin-script language, interface and puzzles. */
+const latinTexts = (lang: string, dict: Record<string, string>) =>
+  [...Object.values(dict), ...Object.values(LEVEL_TEXTS[lang as 'es']).flatMap((l) => Object.values(l))].join('');
+
 /** Characters the Latin pixel fonts lack (as in tools/make-fonts.py). */
 const foreign = (ch: string) => {
   const o = ch.codePointAt(0)!;
@@ -57,9 +64,17 @@ describe('fonts for non-Latin scripts', () => {
   });
 
   it('are not needed by any Latin-script language', () => {
-    for (const [lang, dict] of Object.entries({ es: ES, gl: GL, fr: FR, de: DE, it: IT, pt: PT })) {
-      const texts = [...Object.values(dict), ...Object.values(LEVEL_TEXTS[lang as 'es']).flatMap((l) => Object.values(l))].join('');
-      expect([...texts].filter(foreign).join(''), lang).toBe('');
+    for (const [lang, dict] of Object.entries(LATIN)) {
+      expect([...latinTexts(lang, dict)].filter(foreign).join(''), lang).toBe('');
+    }
+  });
+});
+
+describe('pixel fonts', () => {
+  it('have every letter the Latin-script languages use (else run tools/make-pixel-font.py)', () => {
+    for (const [lang, dict] of Object.entries(LATIN)) {
+      const missing = [...new Set([...latinTexts(lang, dict)].filter((ch) => /\p{L}/u.test(ch) && !PIXEL_LETTERS.includes(ch)))];
+      expect(missing.join(''), lang).toBe('');
     }
   });
 });

@@ -13,6 +13,9 @@
 @font-face { font-family: 'Nana Arabic'; src: url('../fonts/nana-arabic-700.woff2') format('woff2'); font-weight: 700; unicode-range: U+0600-08FF, U+200C-200F, U+FB50-FEFF; font-display: swap; }
 @font-face { font-family: 'Nana Hebrew'; src: url('../fonts/nana-hebrew-400.woff2') format('woff2'); font-weight: 400; unicode-range: U+0590-05FF, U+FB1D-FB4F; font-display: swap; }
 @font-face { font-family: 'Nana Hebrew'; src: url('../fonts/nana-hebrew-700.woff2') format('woff2'); font-weight: 700; unicode-range: U+0590-05FF, U+FB1D-FB4F; font-display: swap; }
+/* Silkscreen's missing Polish letters (tools/make-pixel-font.py), in its style. */
+@font-face { font-family: 'Nana Pixel'; src: url('../fonts/nana-pixel-400.woff2') format('woff2'); font-weight: 400; unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C; font-display: swap; }
+@font-face { font-family: 'Nana Pixel'; src: url('../fonts/nana-pixel-700.woff2') format('woff2'); font-weight: 700; unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C; font-display: swap; }
 
 :root {
   --intl: 'Nana Arabic', 'Nana Hebrew', 'Nana CJK zh', 'Nana CJK ja', 'Nana CJK ko';
@@ -66,11 +69,11 @@ html, body {
 
 /* Blocky display face for anything that is a title or a control. */
 button, h1, h2, h3, #logo b, #status, .level-card .num {
-  font-family: 'Silkscreen', var(--intl), ui-monospace, monospace;
+  font-family: 'Nana Pixel', 'Silkscreen', var(--intl), ui-monospace, monospace;
 }
 
 button {
-  font-family: 'Silkscreen', var(--intl), ui-monospace, monospace;
+  font-family: 'Nana Pixel', 'Silkscreen', var(--intl), ui-monospace, monospace;
   font-size: 14px;
   font-weight: 400;
   color: var(--text);

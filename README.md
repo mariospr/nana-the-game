@@ -76,5 +76,5 @@ catalogue and the level lab.
 
 ## Licence
 
-MIT. The bundled Silkscreen and VT323 fonts are under the SIL Open Font
-License 1.1.
+MIT. The bundled Silkscreen and VT323 fonts, and Nana Pixel (letters
+drawn from Silkscreen), are under the SIL Open Font License 1.1.
