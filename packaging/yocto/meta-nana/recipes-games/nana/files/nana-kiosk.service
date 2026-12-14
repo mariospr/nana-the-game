@@ -1,0 +1,25 @@
+[Unit]
+Description=N.A.N.A. kiosk: the game, full screen on the display
+# The root filesystem is read-only: the game's progress and WebKit's caches
+# live on the persistent data partition.
+RequiresMountsFor=/data
+After=systemd-udev-settle.service systemd-user-sessions.service
+Conflicts=getty@tty1.service
+
+[Service]
+# WPE's DRM platform drives the display and reads input devices directly,
+# with no compositor.
+Environment=WPE_DISPLAY=wpe-display-drm
+Environment=HOME=/data/nana
+Environment=XDG_DATA_HOME=/data/nana/data
+Environment=XDG_CACHE_HOME=/data/nana/cache
+Environment=XDG_RUNTIME_DIR=/run/nana
+RuntimeDirectory=nana
+RuntimeDirectoryMode=0700
+ExecStartPre=/bin/mkdir -p /data/nana/data /data/nana/cache
+ExecStart=/usr/bin/nana --fullscreen
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

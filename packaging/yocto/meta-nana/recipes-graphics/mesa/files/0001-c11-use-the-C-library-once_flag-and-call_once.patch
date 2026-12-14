@@ -1,0 +1,41 @@
+From: Mario Sanchez Prada <mario@igalia.com>
+Subject: [PATCH] c11: use the C library once_flag and call_once when it has them
+
+glibc 2.41 and later declare once_flag and call_once in <stdlib.h> for C23
+and _GNU_SOURCE, which conflicts with the definitions here (seen building
+mesa-native on a glibc 2.43 host).
+
+Upstream-Status: Inappropriate [build host compatibility for this Mesa version]
+---
+diff -ru a/src/c11/impl/threads_posix.c b/src/c11/impl/threads_posix.c
+--- a/src/c11/impl/threads_posix.c	2026-11-06 16:56:51.852588144 +0100
++++ b/src/c11/impl/threads_posix.c	2026-11-06 16:56:51.900266128 +0100
+@@ -46,11 +46,13 @@
+ 
+ /*--------------- 7.25.2 Initialization functions ---------------*/
+ // 7.25.2.1
++#ifndef __once_flag_defined
+ void
+ call_once(once_flag *flag, void (*func)(void))
+ {
+     pthread_once(flag, func);
+ }
++#endif
+ 
+ 
+ /*------------- 7.25.3 Condition variable functions -------------*/
+diff -ru a/src/c11/threads.h b/src/c11/threads.h
+--- a/src/c11/threads.h	2026-11-06 16:56:51.850936830 +0100
++++ b/src/c11/threads.h	2026-11-06 16:56:51.900211768 +0100
+@@ -118,8 +118,11 @@
+ typedef pthread_t       thrd_t;
+ typedef pthread_key_t   tss_t;
+ typedef pthread_mutex_t mtx_t;
++/* glibc 2.41 and later declare once_flag and call_once in <stdlib.h> for C23 (and _GNU_SOURCE). */
++#  ifndef __once_flag_defined
+ typedef pthread_once_t  once_flag;
+ #  define ONCE_FLAG_INIT PTHREAD_ONCE_INIT
++#  endif
+ #  ifdef PTHREAD_DESTRUCTOR_ITERATIONS
+ #    define TSS_DTOR_ITERATIONS PTHREAD_DESTRUCTOR_ITERATIONS
+ #  else

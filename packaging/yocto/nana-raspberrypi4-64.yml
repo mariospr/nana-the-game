@@ -1,0 +1,50 @@
+# kas configuration: a Raspberry Pi 4 (64-bit) image that boots straight into
+# N.A.N.A., on WPE WebKit built from its main branch. Igalia's meta-wpe-image
+# provides the machine, distro and nightly (main) WebKit; meta-nana adds the
+# game and the kiosk image. See README.md.
+header:
+  version: 16
+  includes:
+    - repo: meta-wpe-image
+      file: kas/demos-image-raspberrypi4-64.yml
+    - repo: meta-wpe-image
+      file: kas/common/wpe-nightly.yml
+
+repos:
+  # This repository.
+  nana:
+    layers:
+      packaging/yocto/meta-nana:
+  meta-wpe-image:
+    url: https://github.com/Igalia/meta-wpe-image.git
+    commit: 6af45ef117f4c055dfe8698b466f890ff96aed59
+    branch: main
+    layers:
+      meta-wpe-distro:
+      meta-wpe-backport:
+
+target: nana-image
+
+env:
+  # A local WebKit checkout to build instead of fetching main from GitHub
+  # (a full clone is over 10 GB); empty to fetch.
+  NANA_WEBKIT_SRC: ""
+
+local_conf_header:
+  # After the machine's own settings (99_machine), which these override.
+  zz_nana: |
+    # The game needs little room for its data: no 4 GB data partition.
+    IMAGE_DATA_MIN_SIZE = "256M"
+
+    NANA_WEBKIT_SRC ?= ""
+    INHERIT += "externalsrc"
+    EXTERNALSRC:pn-wpewebkit = "${NANA_WEBKIT_SRC}"
+    # Out of tree, no oe-workdir/oe-logs links in the checkout, and no search of
+    # the whole tree for build files (WebKit's ninja reruns CMake by itself).
+    EXTERNALSRC_BUILD:pn-wpewebkit = "${WORKDIR}/build"
+    EXTERNALSRC_SYMLINKS:pn-wpewebkit = ""
+    CONFIGURE_FILES:pn-wpewebkit = "${NANA_WEBKIT_SRC}/CMakeLists.txt"
+
+    # Disk space: only keep the work directories rebuilt incrementally.
+    INHERIT += "rm_work"
+    RM_WORK_EXCLUDE += "wpewebkit nana"
