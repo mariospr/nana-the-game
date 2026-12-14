@@ -7,7 +7,7 @@ import type { Level } from '../levels/types';
 import { Nana } from '../mascot/nana';
 import { pawPrints } from '../mascot/sprites';
 import { CanvasRenderer } from '../render/canvas';
-import { h } from './dom';
+import { h, toggleFullscreen } from './dom';
 import { settings } from './settings';
 import { loadProgress } from './storage';
 
@@ -58,18 +58,8 @@ export class TitleScreen implements Screen {
           h('button', { type: 'button', class: 'big', onclick: () => actions.freePlay() }, t('Free play')),
           h('button', { type: 'button', class: 'big', onclick: () => actions.workshop() }, t('Workshop')),
           h('button', { type: 'button', class: 'big', onclick: () => actions.settings() }, t('Settings')),
-          matchMedia('(pointer: coarse)').matches && document.fullscreenEnabled
-            ? h(
-                'button',
-                {
-                  type: 'button',
-                  class: 'big',
-                  onclick: () => {
-                    void document.documentElement.requestFullscreen().catch(() => {});
-                  },
-                },
-                t('Fullscreen'),
-              )
+          document.fullscreenEnabled
+            ? h('button', { type: 'button', class: 'big', onclick: toggleFullscreen }, t('Fullscreen'))
             : null,
         ),
       ),

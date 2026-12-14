@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import { h } from './dom';
+import { h, toggleFullscreen } from './dom';
 import { showModal } from './modal';
 import type { Screen } from './screens';
 import { LANGS, settings, updateSettings, type Lang } from './settings';
@@ -76,17 +76,7 @@ export class SettingsScreen implements Screen {
           'div',
           { class: 'settings-actions' },
           document.fullscreenEnabled
-            ? h(
-                'button',
-                {
-                  type: 'button',
-                  onclick: () => {
-                    if (document.fullscreenElement) void document.exitFullscreen();
-                    else void document.documentElement.requestFullscreen().catch(() => {});
-                  },
-                },
-                t('Fullscreen'),
-              )
+            ? h('button', { type: 'button', onclick: toggleFullscreen }, t('Fullscreen'))
             : null,
           h('button', { type: 'button', onclick: () => this.confirmReset() }, t('Reset progress')),
         ),
