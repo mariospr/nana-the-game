@@ -39,7 +39,9 @@ FILES:${PN} += "${datadir}/icons ${datadir}/metainfo ${datadir}/licenses"
 # compositor (WPE's DRM platform); install it only in kiosk images.
 PACKAGES =+ "${PN}-kiosk"
 FILES:${PN}-kiosk = "${systemd_system_unitdir}/nana-kiosk.service"
-RDEPENDS:${PN}-kiosk = "${PN}"
+# On DRM, WPE reads keyboards through libxkbcommon, which needs the layout
+# data; without it WPE crashes on start.
+RDEPENDS:${PN}-kiosk = "${PN} xkeyboard-config"
 SYSTEMD_PACKAGES = "${PN}-kiosk"
 SYSTEMD_SERVICE:${PN}-kiosk = "nana-kiosk.service"
 
