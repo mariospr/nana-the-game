@@ -17,7 +17,10 @@ Environment=XDG_RUNTIME_DIR=/run/nana
 RuntimeDirectory=nana
 RuntimeDirectoryMode=0700
 ExecStartPre=/bin/mkdir -p /data/nana/data /data/nana/cache
-ExecStart=/usr/bin/nana --fullscreen
+# Each HDMI port is its own ALSA card (vc4hdmi0, vc4hdmi1), and ALSA's default
+# is the first one, silent when the screen is on the other port: send the
+# sound to the port with a screen connected, the one WPE draws on.
+ExecStart=/bin/sh -c 'for n in 1 2; do grep -qx connected /sys/class/drm/card*-HDMI-A-$$n/status 2>/dev/null && export ALSA_CARD=vc4hdmi$$((n - 1)) && break; done; exec /usr/bin/nana --fullscreen'
 Restart=always
 RestartSec=2
 

@@ -39,7 +39,7 @@ WebKit is most of the work: about 35 minutes on 12 cores.
 
 ## On the Pi
 
-The game starts at boot (`systemctl status nana-kiosk`). Sound goes to the
-first HDMI port, through ALSA. To try a new build of the game without
-reflashing, copy `dist/` over `/usr/share/nana` after
+The game starts at boot (`systemctl status nana-kiosk`). Sound goes through
+ALSA to the HDMI port the screen is on. To try a new build of the game
+without reflashing, copy `dist/` over `/usr/share/nana` after
 `mount -o remount,rw /`.
