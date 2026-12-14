@@ -44,6 +44,10 @@ local_conf_header:
     EXTERNALSRC_BUILD:pn-wpewebkit = "${WORKDIR}/build"
     EXTERNALSRC_SYMLINKS:pn-wpewebkit = ""
     CONFIGURE_FILES:pn-wpewebkit = "${NANA_WEBKIT_SRC}/CMakeLists.txt"
+    # The nightly preset follows WebKit main with AUTOREV. With a local tree
+    # that revision is never fetched, but each new upstream commit would still
+    # change the configure signature and wipe the build: pin it instead.
+    SRCREV:class-devupstream:pn-wpewebkit = "${@'0' * 40 if d.getVar('NANA_WEBKIT_SRC') else d.getVar('AUTOREV')}"
 
     # Disk space: only keep the work directories rebuilt incrementally.
     INHERIT += "rm_work"
